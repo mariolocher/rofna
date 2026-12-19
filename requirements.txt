@@ -1,0 +1,5 @@
+pdfplumber
+numpy
+opencv-python-headless
+scipy
+playwright   # tools only; then: python -m playwright install chromium

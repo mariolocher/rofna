@@ -1,0 +1,3492 @@
+{
+ "source": "https://assets.caisy.io/assets/551e9be6-4efc-46d0-85a5-cad97ca9e6eb/36f61581-a579-4685-817b-d240983ac109/18bea14f-031a-4610-b52f-f5b104e98b00/ModernStyle2026Einzelseiten150dpi.pdf",
+ "note": "LEICHT Modern Style 2026, pp.140-176; swatches ~150 dpi",
+ "swatches": [
+  {
+   "code": "227",
+   "name": "japanese pine",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#e3ceb6",
+   "px": [
+    112,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/227_japanese-pine.png"
+  },
+  {
+   "code": "228",
+   "name": "weather oak",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#916943",
+   "px": [
+    112,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/228_weather-oak.png"
+  },
+  {
+   "code": "232",
+   "name": "olmo grigio",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#948269",
+   "px": [
+    111,
+    350
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/232_olmo-grigio.png"
+  },
+  {
+   "code": "234",
+   "name": "highland oak",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#bc987e",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/234_highland-oak.png"
+  },
+  {
+   "code": "239",
+   "name": "karst oak",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#c1aa8b",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/239_karst-oak.png"
+  },
+  {
+   "code": "240",
+   "name": "walnut le midi",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#613e24",
+   "px": [
+    112,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/240_walnut-le-midi.png"
+  },
+  {
+   "code": "241",
+   "name": "black walnut",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#31251c",
+   "px": [
+    111,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/241_black-walnut.png"
+  },
+  {
+   "code": "247",
+   "name": "summer oak",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#b89069",
+   "px": [
+    111,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/247_summer-oak.png"
+  },
+  {
+   "code": "256",
+   "name": "celano walnut",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#9d7c5b",
+   "px": [
+    111,
+    351
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/256_celano-walnut.png"
+  },
+  {
+   "code": "288",
+   "name": "basaltino",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#58514a",
+   "px": [
+    348,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/288_basaltino.png"
+  },
+  {
+   "code": "289",
+   "name": "dolomita",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#b1a595",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/289_dolomita.png"
+  },
+  {
+   "code": "345",
+   "name": "mountain robinia",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#3e3a31",
+   "px": [
+    112,
+    352
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/345_mountain-robinia.png"
+  },
+  {
+   "code": "450",
+   "name": "pietra serena",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#6c6453",
+   "px": [
+    351,
+    109
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/450_pietra-serena.png"
+  },
+  {
+   "code": "451",
+   "name": "botticino terrazzo",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#ada290",
+   "px": [
+    351,
+    109
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/451_botticino-terrazzo.png"
+  },
+  {
+   "code": "453",
+   "name": "ouro preto",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#4a423d",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/453_ouro-preto.png"
+  },
+  {
+   "code": "456",
+   "name": "oxide brown",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#4e3e39",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/456_oxide-brown.png"
+  },
+  {
+   "code": "457",
+   "name": "turco argento",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#b6ada7",
+   "px": [
+    351,
+    109
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/457_turco-argento.png"
+  },
+  {
+   "code": "462",
+   "name": "nero portoro",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#423b36",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/462_nero-portoro.png"
+  },
+  {
+   "code": "464",
+   "name": "alba serena",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#e5dbd4",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/464_alba-serena.png"
+  },
+  {
+   "code": "471",
+   "name": "grigio velluto",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#6b6054",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/471_grigio-velluto.png"
+  },
+  {
+   "code": "481",
+   "name": "dark concrete",
+   "section": "WORKTOPS LAMINATE",
+   "page": 140,
+   "mean": "#5e4e49",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-laminate/481_dark-concrete.png"
+  },
+  {
+   "code": "535",
+   "name": "namib",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#c4bdb7",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/535_namib.png"
+  },
+  {
+   "code": "539",
+   "name": "askja",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#585857",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/539_askja.png"
+  },
+  {
+   "code": "540",
+   "name": "pamir",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#47423e",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/540_pamir.png"
+  },
+  {
+   "code": "541",
+   "name": "marés",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#e2ded9",
+   "px": [
+    350,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/541_mar-s.png"
+  },
+  {
+   "code": "542",
+   "name": "cordillera",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#9fa09f",
+   "px": [
+    350,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/542_cordillera.png"
+  },
+  {
+   "code": "544",
+   "name": "nasca",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#3e362d",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/544_nasca.png"
+  },
+  {
+   "code": "545",
+   "name": "iguazu",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#101414",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/545_iguazu.png"
+  },
+  {
+   "code": "550",
+   "name": "antarctica",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#fcfbf5",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/550_antarctica.png"
+  },
+  {
+   "code": "551",
+   "name": "pietra di piombo",
+   "section": "WORKTOPS CERAMIC",
+   "page": 142,
+   "mean": "#837e7f",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-ceramic/551_pietra-di-piombo.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/103_merino.png"
+  },
+  {
+   "code": "120",
+   "name": "frosty white",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#f4f2f0",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/120_frosty-white.png"
+  },
+  {
+   "code": "126",
+   "name": "cahsmere",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/126_cahsmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#d8d5c9",
+   "px": [
+    347,
+    113
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/130_mohair.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#a39382",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/134_olive-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#696461",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/138_fossil-grey.png"
+  },
+  {
+   "code": "177",
+   "name": "trentino porphyr",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#341f12",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/177_trentino-porphyr.png"
+  },
+  {
+   "code": "288",
+   "name": "basaltino",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#575049",
+   "px": [
+    350,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/288_basaltino.png"
+  },
+  {
+   "code": "289",
+   "name": "dolomita",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#b1a595",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/289_dolomita.png"
+  },
+  {
+   "code": "450",
+   "name": "pietra serena",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#6c6554",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/450_pietra-serena.png"
+  },
+  {
+   "code": "451",
+   "name": "botticino terrazzo",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#aca18f",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/451_botticino-terrazzo.png"
+  },
+  {
+   "code": "453",
+   "name": "ouro preto",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#49423c",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/453_ouro-preto.png"
+  },
+  {
+   "code": "457",
+   "name": "turco argento",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#b7ada7",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/457_turco-argento.png"
+  },
+  {
+   "code": "462",
+   "name": "nero portoro",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#423c37",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/462_nero-portoro.png"
+  },
+  {
+   "code": "464",
+   "name": "alba serena",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#e5dbd4",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/464_alba-serena.png"
+  },
+  {
+   "code": "471",
+   "name": "grigio velluto",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#685d51",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/471_grigio-velluto.png"
+  },
+  {
+   "code": "472",
+   "name": "acciaio inox",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#b5aea8",
+   "px": [
+    321,
+    102
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/472_acciaio-inox.png"
+  },
+  {
+   "code": "482",
+   "name": "corvo",
+   "section": "WORKTOPS COMPACT MATERIAL",
+   "page": 144,
+   "mean": "#2b2622",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-compact-material/482_corvo.png"
+  },
+  {
+   "code": "116",
+   "name": "walnut",
+   "section": "WORKTOPS GLASS SOLID WOOD",
+   "page": 146,
+   "mean": "#6d4020",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-glass-solid-wood/116_walnut.png"
+  },
+  {
+   "code": "117",
+   "name": "oak distinctive",
+   "section": "WORKTOPS GLASS SOLID WOOD",
+   "page": 146,
+   "mean": "#be9463",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-glass-solid-wood/117_oak-distinctive.png"
+  },
+  {
+   "code": "118",
+   "name": "limed oak",
+   "section": "WORKTOPS GLASS SOLID WOOD",
+   "page": 146,
+   "mean": "#b58c5f",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-glass-solid-wood/118_limed-oak.png"
+  },
+  {
+   "code": "683",
+   "name": "taj mahal sanded",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#e9e1d6",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/683_taj-mahal-sanded.png"
+  },
+  {
+   "code": "684",
+   "name": "white fantasy sanded",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#cccccc",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/684_white-fantasy-sanded.png"
+  },
+  {
+   "code": "685",
+   "name": "nero san marcos satined",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#332f36",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/685_nero-san-marcos-satined.png"
+  },
+  {
+   "code": "686",
+   "name": "steel grey satined",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#3d4540",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/686_steel-grey-satined.png"
+  },
+  {
+   "code": "687",
+   "name": "nero assoluto waterjet",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#36322e",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/687_nero-assoluto-waterjet.png"
+  },
+  {
+   "code": "689",
+   "name": "negresco satined",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#2f2f31",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/689_negresco-satined.png"
+  },
+  {
+   "code": "690",
+   "name": "breccia imperiale satined",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#3e3936",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/690_breccia-imperiale-satined.png"
+  },
+  {
+   "code": "691",
+   "name": "black musk waterjet",
+   "section": "WORKTOPS NATURAL STONE",
+   "page": 148,
+   "mean": "#3a4137",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "",
+   "file": "source/kitchen/materials/leicht_swatches/worktops-natural-stone/691_black-musk-waterjet.png"
+  },
+  {
+   "code": "032",
+   "name": "magnolia",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#f0e7d4",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 02, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/032_magnolia.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*01, 02, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 02, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/103_merino.png"
+  },
+  {
+   "code": "120",
+   "name": "frosty white",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#f8f6f2",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 02, 03, 09, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/120_frosty-white.png"
+  },
+  {
+   "code": "122",
+   "name": "nimbus",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#fbfbfb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/122_nimbus.png"
+  },
+  {
+   "code": "126",
+   "name": "cashmere",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*01, 03, 09, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/126_cashmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#d7d4c8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 02, 03, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/130_mohair.png"
+  },
+  {
+   "code": "131",
+   "name": "sander",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#a89888",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*04",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/131_sander.png"
+  },
+  {
+   "code": "133",
+   "name": "ember",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#504c46",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*04",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/133_ember.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#c2b8a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*01, 02, 03, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/134_olive-grey.png"
+  },
+  {
+   "code": "136",
+   "name": "sand grey",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#a29387",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/136_sand-grey.png"
+  },
+  {
+   "code": "137",
+   "name": "taupe grey",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#a2927f",
+   "px": [
+    352,
+    109
+   ],
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/137_taupe-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#696461",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*01, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/138_fossil-grey.png"
+  },
+  {
+   "code": "140",
+   "name": "boreal green",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#46544f",
+   "px": [
+    352,
+    109
+   ],
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/140_boreal-green.png"
+  },
+  {
+   "code": "152",
+   "name": "kiruna",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#605a56",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*10",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/152_kiruna.png"
+  },
+  {
+   "code": "201",
+   "name": "keraton",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#e0dad6",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*06",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/201_keraton.png"
+  },
+  {
+   "code": "202",
+   "name": "liton",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#938b88",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*06",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/202_liton.png"
+  },
+  {
+   "code": "205",
+   "name": "neroton",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#56565c",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*06",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/205_neroton.png"
+  },
+  {
+   "code": "273",
+   "name": "platinum",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#d3d6d1",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*01, 02",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/273_platinum.png"
+  },
+  {
+   "code": "279",
+   "name": "midnight blue",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#102d3e",
+   "px": [
+    352,
+    109
+   ],
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/279_midnight-blue.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES LAMINATE",
+   "page": 151,
+   "mean": "#362d30",
+   "px": [
+    348,
+    111
+   ],
+   "footnote": "*03, 09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/284_carbon-grey.png"
+  },
+  {
+   "code": "227",
+   "name": "japanese pine",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#e1cbb2",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*07",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/227_japanese-pine.png"
+  },
+  {
+   "code": "228",
+   "name": "weather oak",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#9b7550",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*07",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/228_weather-oak.png"
+  },
+  {
+   "code": "232",
+   "name": "olmo grigio",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#9b8973",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*07",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/232_olmo-grigio.png"
+  },
+  {
+   "code": "234",
+   "name": "highland oak",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#bb967b",
+   "px": [
+    350,
+    107
+   ],
+   "footnote": "*07",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/234_highland-oak.png"
+  },
+  {
+   "code": "239",
+   "name": "karst oak",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#c1aa8b",
+   "px": [
+    350,
+    107
+   ],
+   "footnote": "*08",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/239_karst-oak.png"
+  },
+  {
+   "code": "240",
+   "name": "walnut le midi",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#5d3a22",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*08",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/240_walnut-le-midi.png"
+  },
+  {
+   "code": "241",
+   "name": "black walnut",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#32261d",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*08",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/241_black-walnut.png"
+  },
+  {
+   "code": "247",
+   "name": "summer oak",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#b58d67",
+   "px": [
+    350,
+    109
+   ],
+   "footnote": "*07",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/247_summer-oak.png"
+  },
+  {
+   "code": "256",
+   "name": "celano walnut",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#9d7d5b",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*08",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/256_celano-walnut.png"
+  },
+  {
+   "code": "286",
+   "name": "black slate",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#272727",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*09, 11, 12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/286_black-slate.png"
+  },
+  {
+   "code": "288",
+   "name": "basaltino",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#575049",
+   "px": [
+    351,
+    109
+   ],
+   "footnote": "*05",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/288_basaltino.png"
+  },
+  {
+   "code": "289",
+   "name": "dolomita",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#b1a596",
+   "px": [
+    351,
+    109
+   ],
+   "footnote": "*05",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/289_dolomita.png"
+  },
+  {
+   "code": "345",
+   "name": "mountain robinia",
+   "section": "SURFACES LAMINATE",
+   "page": 152,
+   "mean": "#423e34",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*08",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laminate/345_mountain-robinia.png"
+  },
+  {
+   "code": "163",
+   "name": "cuprum",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#c4a998",
+   "px": [
+    112,
+    352
+   ],
+   "footnote": "*13",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/163_cuprum.png"
+  },
+  {
+   "code": "164",
+   "name": "auren",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#bfb6a6",
+   "px": [
+    111,
+    352
+   ],
+   "footnote": "*13",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/164_auren.png"
+  },
+  {
+   "code": "165",
+   "name": "feron",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#9a8e84",
+   "px": [
+    111,
+    351
+   ],
+   "footnote": "*13",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/165_feron.png"
+  },
+  {
+   "code": "166",
+   "name": "tanor",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#7c7671",
+   "px": [
+    111,
+    352
+   ],
+   "footnote": "*13",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/166_tanor.png"
+  },
+  {
+   "code": "170",
+   "name": "sandy white",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#f8f7f5",
+   "px": [
+    348,
+    111
+   ],
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/170_sandy-white.png"
+  },
+  {
+   "code": "171",
+   "name": "almond grey",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#b1a29d",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/171_almond-grey.png"
+  },
+  {
+   "code": "172",
+   "name": "sage green",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#898972",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/172_sage-green.png"
+  },
+  {
+   "code": "173",
+   "name": "crimson",
+   "section": "SURFACES IDEA AMETIS",
+   "page": 154,
+   "mean": "#62322f",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*12",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-idea-ametis/173_crimson.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/103_merino.png"
+  },
+  {
+   "code": "122",
+   "name": "nimbus",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/122_nimbus.png"
+  },
+  {
+   "code": "126",
+   "name": "cashmere",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/126_cashmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#d7d4c8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/130_mohair.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#c2b8a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/134_olive-grey.png"
+  },
+  {
+   "code": "137",
+   "name": "taupe grey",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#a39382",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/137_taupe-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#696461",
+   "px": [
+    352,
+    112
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/138_fossil-grey.png"
+  },
+  {
+   "code": "140",
+   "name": "boreal green",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#495855",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/140_boreal-green.png"
+  },
+  {
+   "code": "279",
+   "name": "midnight blue",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#132636",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/279_midnight-blue.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#464c4b",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/284_carbon-grey.png"
+  },
+  {
+   "code": "286",
+   "name": "black slate",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#272727",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*14",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/286_black-slate.png"
+  },
+  {
+   "code": "297",
+   "name": "corten",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#7c5133",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*15",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/297_corten.png"
+  },
+  {
+   "code": "298",
+   "name": "ferro",
+   "section": "SURFACES FENIX STEEL",
+   "page": 156,
+   "mean": "#625c56",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*15",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-fenix-steel/298_ferro.png"
+  },
+  {
+   "code": "075",
+   "name": "satin platinum",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#acaaae",
+   "px": [
+    352,
+    111
+   ],
+   "footnote": "*32",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/075_satin-platinum.png"
+  },
+  {
+   "code": "076",
+   "name": "satin copper",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#a58979",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*32",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/076_satin-copper.png"
+  },
+  {
+   "code": "077",
+   "name": "satin graphite",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#61605d",
+   "px": [
+    350,
+    111
+   ],
+   "footnote": "*32",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/077_satin-graphite.png"
+  },
+  {
+   "code": "193",
+   "name": "copper shadow",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#906447",
+   "px": [
+    351,
+    108
+   ],
+   "footnote": "*16",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/193_copper-shadow.png"
+  },
+  {
+   "code": "194",
+   "name": "lava shadow",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#767165",
+   "px": [
+    351,
+    108
+   ],
+   "footnote": "*16",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/194_lava-shadow.png"
+  },
+  {
+   "code": "199",
+   "name": "steel shadow",
+   "section": "SURFACES LAIKA METURO",
+   "page": 158,
+   "mean": "#333333",
+   "px": [
+    351,
+    108
+   ],
+   "footnote": "*16",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-laika-meturo/199_steel-shadow.png"
+  },
+  {
+   "code": "011",
+   "name": "gris moyen (32012)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#b0adaa",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/011_gris-moyen-32012.png"
+  },
+  {
+   "code": "012",
+   "name": "gris 31 (32011)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#929494",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/012_gris-31-32011.png"
+  },
+  {
+   "code": "013",
+   "name": "gris foncé 31(32010)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#5e6061",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/013_gris-fonc-31-32010.png"
+  },
+  {
+   "code": "015",
+   "name": "céruléen pâle (32034)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#c5d4cb",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/015_c-rul-en-p-le-32034.png"
+  },
+  {
+   "code": "016",
+   "name": "céruléen moyen (32032)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#89b5ba",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/016_c-rul-en-moyen-32032.png"
+  },
+  {
+   "code": "017",
+   "name": "bleu céruléen 31 (32030)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#3f6f91",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/017_bleu-c-rul-en-31-32030.png"
+  },
+  {
+   "code": "019",
+   "name": "vert anglais pâle (32042)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#bdcab7",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/019_vert-anglais-p-le-32042.png"
+  },
+  {
+   "code": "020",
+   "name": "vert anglais clair (32041)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#91afa1",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/020_vert-anglais-clair-32041.png"
+  },
+  {
+   "code": "021",
+   "name": "vert anglais (32040)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#3f6f59",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/021_vert-anglais-32040.png"
+  },
+  {
+   "code": "023",
+   "name": "ombre naturelle claire (32142)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#b7ac9d",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/023_ombre-naturelle-claire-32142.png"
+  },
+  {
+   "code": "024",
+   "name": "ombre naturelle moyenne (32141)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#928c80",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/024_ombre-naturelle-moyenne-32141.png"
+  },
+  {
+   "code": "025",
+   "name": "ombre naturelle 31 (32140)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#55524d",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/025_ombre-naturelle-31-32140.png"
+  },
+  {
+   "code": "027",
+   "name": "terre sienne claire 31 (32122)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#d7b19a",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/027_terre-sienne-claire-31-32122.png"
+  },
+  {
+   "code": "028",
+   "name": "terre sienne brique (32121)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#b67a65",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/028_terre-sienne-brique-32121.png"
+  },
+  {
+   "code": "029",
+   "name": "l‘ocre rouge (32110)",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 160,
+   "mean": "#8b4c3e",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*06, 07, 08, 09, 10, 11",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/029_l-ocre-rouge-32110.png"
+  },
+  {
+   "code": "032",
+   "name": "magnolia",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#f0e7d4",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/032_magnolia.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/103_merino.png"
+  },
+  {
+   "code": "106",
+   "name": "brilliant white",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#eceef0",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/106_brilliant-white.png"
+  },
+  {
+   "code": "120",
+   "name": "frosty white",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#f8f6f2",
+   "px": [
+    352,
+    108
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/120_frosty-white.png"
+  },
+  {
+   "code": "122",
+   "name": "nimbus",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*14, 15, 16, 17",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/122_nimbus.png"
+  },
+  {
+   "code": "126",
+   "name": "cashmere",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/126_cashmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#d7d4c8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/130_mohair.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#c2b8a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/134_olive-grey.png"
+  },
+  {
+   "code": "136",
+   "name": "sand grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#a29387",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/136_sand-grey.png"
+  },
+  {
+   "code": "137",
+   "name": "taupe grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#a39382",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/137_taupe-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#696461",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/138_fossil-grey.png"
+  },
+  {
+   "code": "139",
+   "name": "lava",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#514d47",
+   "px": [
+    352,
+    109
+   ],
+   "footnote": "* 13, 14, 15, 16, 17",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/139_lava.png"
+  },
+  {
+   "code": "142",
+   "name": "jade green",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#46544f",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*13, 14, 15, 16, 17",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/142_jade-green.png"
+  },
+  {
+   "code": "270",
+   "name": "graphite grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#565d58",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/270_graphite-grey.png"
+  },
+  {
+   "code": "273",
+   "name": "platinum",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#d3d6d1",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/273_platinum.png"
+  },
+  {
+   "code": "277",
+   "name": "black",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#17140e",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/277_black.png"
+  },
+  {
+   "code": "279",
+   "name": "midnight blue",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 161,
+   "mean": "#132636",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/279_midnight-blue.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 162,
+   "mean": "#464c4b",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/284_carbon-grey.png"
+  },
+  {
+   "code": "285",
+   "name": "basalt grey",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 162,
+   "mean": "#321f29",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*13, 14, 15, 16, 17",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/285_basalt-grey.png"
+  },
+  {
+   "code": "286",
+   "name": "black slate",
+   "section": "SURFACES COLOUR LACQUERED",
+   "page": 162,
+   "mean": "#272727",
+   "px": [
+    347,
+    107
+   ],
+   "footnote": "*14, 15, 16, 17, 18",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-colour-lacquered/286_black-slate.png"
+  },
+  {
+   "code": "079",
+   "name": "wood texture midnight blue",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#143043",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/079_wood-texture-midnight-blue.png"
+  },
+  {
+   "code": "084",
+   "name": "wood texture carbon grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#3f3f44",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/084_wood-texture-carbon-grey.png"
+  },
+  {
+   "code": "085",
+   "name": "wood texture basalt grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#3b3235",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/085_wood-texture-basalt-grey.png"
+  },
+  {
+   "code": "086",
+   "name": "wood texture black slate",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#26262a",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/086_wood-texture-black-slate.png"
+  },
+  {
+   "code": "400",
+   "name": "wood texture arctic",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#f9f8fa",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/400_wood-texture-arctic.png"
+  },
+  {
+   "code": "403",
+   "name": "wood texture merino",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#f4f6f6",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/403_wood-texture-merino.png"
+  },
+  {
+   "code": "420",
+   "name": "wood texture frosty white",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#fbfcf8",
+   "px": [
+    350,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/420_wood-texture-frosty-white.png"
+  },
+  {
+   "code": "426",
+   "name": "wood texture cashmere",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#d2d0c9",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/426_wood-texture-cashmere.png"
+  },
+  {
+   "code": "430",
+   "name": "wood texture mohair",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#ddd5cf",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/430_wood-texture-mohair.png"
+  },
+  {
+   "code": "432",
+   "name": "wood texture magnolia",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#fcf4e8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/432_wood-texture-magnolia.png"
+  },
+  {
+   "code": "434",
+   "name": "wood texture olive grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#bbb4ab",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/434_wood-texture-olive-grey.png"
+  },
+  {
+   "code": "436",
+   "name": "wood texture sand grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#ae9f92",
+   "px": [
+    348,
+    111
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/436_wood-texture-sand-grey.png"
+  },
+  {
+   "code": "437",
+   "name": "wood texture taupe grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#ae9f92",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/437_wood-texture-taupe-grey.png"
+  },
+  {
+   "code": "438",
+   "name": "wood texture fossil grey",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#78746f",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/438_wood-texture-fossil-grey.png"
+  },
+  {
+   "code": "439",
+   "name": "wood texture lava",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#554f4d",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/439_wood-texture-lava.png"
+  },
+  {
+   "code": "442",
+   "name": "wood texture jade green",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#4a5955",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/442_wood-texture-jade-green.png"
+  },
+  {
+   "code": "473",
+   "name": "wood texture platinum",
+   "section": "SURFACES WOOD VENEER",
+   "page": 163,
+   "mean": "#d8dcd9",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*18, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/473_wood-texture-platinum.png"
+  },
+  {
+   "code": "218",
+   "name": "elm natural",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#daa883",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/218_elm-natural.png"
+  },
+  {
+   "code": "221",
+   "name": "textured oak abruzzo",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#92785d",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/221_textured-oak-abruzzo.png"
+  },
+  {
+   "code": "222",
+   "name": "textured natural oak",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#e0c5a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/222_textured-natural-oak.png"
+  },
+  {
+   "code": "223",
+   "name": "textured oak barrique",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#4e4735",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/223_textured-oak-barrique.png"
+  },
+  {
+   "code": "262",
+   "name": "wild oak alpine",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#be9362",
+   "px": [
+    348,
+    111
+   ],
+   "footnote": "*21",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/262_wild-oak-alpine.png"
+  },
+  {
+   "code": "263",
+   "name": "wild oak copper",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#b57f3c",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*21",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/263_wild-oak-copper.png"
+  },
+  {
+   "code": "264",
+   "name": "wild oak abruzzen",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#8e6234",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*21",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/264_wild-oak-abruzzen.png"
+  },
+  {
+   "code": "266",
+   "name": "wild oak barrique",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#504430",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*21",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/266_wild-oak-barrique.png"
+  },
+  {
+   "code": "267",
+   "name": "wild oak marsh",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#342e2a",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*21",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/267_wild-oak-marsh.png"
+  },
+  {
+   "code": "309",
+   "name": "bergamo elm",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#322c25",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/309_bergamo-elm.png"
+  },
+  {
+   "code": "310",
+   "name": "ash madeira",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#7a6854",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/310_ash-madeira.png"
+  },
+  {
+   "code": "312",
+   "name": "walnut",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#503320",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/312_walnut.png"
+  },
+  {
+   "code": "313",
+   "name": "textured oak copper",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#bc8e4f",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/313_textured-oak-copper.png"
+  },
+  {
+   "code": "315",
+   "name": "northern oak",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#c3a681",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/315_northern-oak.png"
+  },
+  {
+   "code": "316",
+   "name": "textured oak marsh",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#25201a",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/316_textured-oak-marsh.png"
+  },
+  {
+   "code": "319",
+   "name": "alpine natural oak",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#d2a873",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/319_alpine-natural-oak.png"
+  },
+  {
+   "code": "320",
+   "name": "walnut natural",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#513124",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*19, 24",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/320_walnut-natural.png"
+  },
+  {
+   "code": "360",
+   "name": "maraval chesnut",
+   "section": "SURFACES WOOD VENEER",
+   "page": 164,
+   "mean": "#3a2718",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*22",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-wood-veneer/360_maraval-chesnut.png"
+  },
+  {
+   "code": "309",
+   "name": "bergamo elm",
+   "section": "SURFACES BOSSA BAHIA",
+   "page": 166,
+   "mean": "#322c29",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*30",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-bossa-bahia/309_bergamo-elm.png"
+  },
+  {
+   "code": "310",
+   "name": "ash madeira",
+   "section": "SURFACES BOSSA BAHIA",
+   "page": 166,
+   "mean": "#574b43",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*30",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-bossa-bahia/310_ash-madeira.png"
+  },
+  {
+   "code": "320",
+   "name": "walnut natural",
+   "section": "SURFACES BOSSA BAHIA",
+   "page": 166,
+   "mean": "#422b20",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*30",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-bossa-bahia/320_walnut-natural.png"
+  },
+  {
+   "code": "350",
+   "name": "alpine oak lined",
+   "section": "SURFACES BOSSA BAHIA",
+   "page": 166,
+   "mean": "#aa896a",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-bossa-bahia/350_alpine-oak-lined.png"
+  },
+  {
+   "code": "352",
+   "name": "walnut lined",
+   "section": "SURFACES BOSSA BAHIA",
+   "page": 166,
+   "mean": "#534136",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-bossa-bahia/352_walnut-lined.png"
+  },
+  {
+   "code": "032",
+   "name": "magnolia",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#f0e7d4",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/032_magnolia.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#f6f7f9",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/103_merino.png"
+  },
+  {
+   "code": "120",
+   "name": "frosty white",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#f8f6f2",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/120_frosty-white.png"
+  },
+  {
+   "code": "126",
+   "name": "cashmere",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/126_cashmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#d7d4c8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/130_mohair.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#c2b8a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/134_olive-grey.png"
+  },
+  {
+   "code": "136",
+   "name": "sand grey",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#a6998a",
+   "px": [
+    352,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/136_sand-grey.png"
+  },
+  {
+   "code": "137",
+   "name": "taupe grey",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#a39382",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/137_taupe-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#696461",
+   "px": [
+    348,
+    112
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/138_fossil-grey.png"
+  },
+  {
+   "code": "273",
+   "name": "platinum",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#d3d6d1",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/273_platinum.png"
+  },
+  {
+   "code": "277",
+   "name": "black",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#17140e",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/277_black.png"
+  },
+  {
+   "code": "279",
+   "name": "midnight blue",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#132636",
+   "px": [
+    351,
+    111
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/279_midnight-blue.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#535351",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/284_carbon-grey.png"
+  },
+  {
+   "code": "286",
+   "name": "black slate",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#272727",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*24, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/286_black-slate.png"
+  },
+  {
+   "code": "292",
+   "name": "silver",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#bcbcb4",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/292_silver.png"
+  },
+  {
+   "code": "293",
+   "name": "metal",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#86837e",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/293_metal.png"
+  },
+  {
+   "code": "294",
+   "name": "anthracite",
+   "section": "SURFACES GLASS",
+   "page": 168,
+   "mean": "#474745",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-glass/294_anthracite.png"
+  },
+  {
+   "code": "032",
+   "name": "magnolia",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#f0e7d4",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/032_magnolia.png"
+  },
+  {
+   "code": "100",
+   "name": "arctic",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*26, 28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/100_arctic.png"
+  },
+  {
+   "code": "103",
+   "name": "merino",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#f0f1f5",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/103_merino.png"
+  },
+  {
+   "code": "120",
+   "name": "frosty white",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#f8f6f2",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26, 28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/120_frosty-white.png"
+  },
+  {
+   "code": "122",
+   "name": "nimbus",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#ffffff",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/122_nimbus.png"
+  },
+  {
+   "code": "126",
+   "name": "cashmere",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#cecabb",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*26, 25",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/126_cashmere.png"
+  },
+  {
+   "code": "130",
+   "name": "mohair",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#d7d4c8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26, 28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/130_mohair.png"
+  },
+  {
+   "code": "134",
+   "name": "olive grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#c2b8a8",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/134_olive-grey.png"
+  },
+  {
+   "code": "136",
+   "name": "sand grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#a29387",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/136_sand-grey.png"
+  },
+  {
+   "code": "137",
+   "name": "taupe grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#a39382",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/137_taupe-grey.png"
+  },
+  {
+   "code": "138",
+   "name": "fossil grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#696461",
+   "px": [
+    351,
+    112
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/138_fossil-grey.png"
+  },
+  {
+   "code": "139",
+   "name": "lava",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#514d47",
+   "px": [
+    352,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/139_lava.png"
+  },
+  {
+   "code": "142",
+   "name": "jade green",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#46544f",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/142_jade-green.png"
+  },
+  {
+   "code": "167",
+   "name": "oxid silver",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#c0bfc2",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*27",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/167_oxid-silver.png"
+  },
+  {
+   "code": "168",
+   "name": "oxid bronze",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#896c50",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*27",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/168_oxid-bronze.png"
+  },
+  {
+   "code": "169",
+   "name": "oxid titan",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#403f45",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*27",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/169_oxid-titan.png"
+  },
+  {
+   "code": "273",
+   "name": "platinum",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#d3d6d1",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/273_platinum.png"
+  },
+  {
+   "code": "279",
+   "name": "midnight blue",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#102d3e",
+   "px": [
+    352,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/279_midnight-blue.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#535351",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*26, 28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/284_carbon-grey.png"
+  },
+  {
+   "code": "284",
+   "name": "carbon grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#8d908f",
+   "px": [
+    352,
+    107
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/284_carbon-grey.png"
+  },
+  {
+   "code": "285",
+   "name": "basalt grey",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#37302c",
+   "px": [
+    352,
+    109
+   ],
+   "footnote": "*26",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/285_basalt-grey.png"
+  },
+  {
+   "code": "286",
+   "name": "black slate",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#272727",
+   "px": [
+    347,
+    107
+   ],
+   "footnote": "*26, 28",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/286_black-slate.png"
+  },
+  {
+   "code": "309",
+   "name": "bergamo elm",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#3d3226",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*29",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/309_bergamo-elm.png"
+  },
+  {
+   "code": "310",
+   "name": "ash madeira",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#736353",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*29",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/310_ash-madeira.png"
+  },
+  {
+   "code": "319",
+   "name": "alpine natural oak",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#cca06b",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*29",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/319_alpine-natural-oak.png"
+  },
+  {
+   "code": "320",
+   "name": "walnut natural",
+   "section": "SURFACES CONTINO Ξ12",
+   "page": 170,
+   "mean": "#52331f",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*29",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-contino-12/320_walnut-natural.png"
+  },
+  {
+   "code": "188",
+   "name": "dakar",
+   "section": "SURFACES CONCRETE",
+   "page": 172,
+   "mean": "#d3d4d9",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*31",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-concrete/188_dakar.png"
+  },
+  {
+   "code": "189",
+   "name": "manhattan",
+   "section": "SURFACES CONCRETE",
+   "page": 172,
+   "mean": "#a5a5a8",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*31",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-concrete/189_manhattan.png"
+  },
+  {
+   "code": "191",
+   "name": "le havre",
+   "section": "SURFACES CONCRETE",
+   "page": 172,
+   "mean": "#7c655c",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*31",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-concrete/191_le-havre.png"
+  },
+  {
+   "code": "192",
+   "name": "brasilia",
+   "section": "SURFACES CONCRETE",
+   "page": 172,
+   "mean": "#515358",
+   "px": [
+    351,
+    107
+   ],
+   "footnote": "*31",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-concrete/192_brasilia.png"
+  },
+  {
+   "code": "070",
+   "name": "citrine",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#b4b09b",
+   "px": [
+    64,
+    64
+   ],
+   "flat": true,
+   "footnote": "*33",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/070_citrine.png"
+  },
+  {
+   "code": "071",
+   "name": "opal",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#3d423b",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*33",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/071_opal.png"
+  },
+  {
+   "code": "072",
+   "name": "crystal",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#f3f5f2",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*33",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/072_crystal.png"
+  },
+  {
+   "code": "073",
+   "name": "agate",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#313133",
+   "px": [
+    347,
+    111
+   ],
+   "footnote": "*33",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/073_agate.png"
+  },
+  {
+   "code": "167",
+   "name": "oxid silver",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#c0bfc2",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*34",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/167_oxid-silver.png"
+  },
+  {
+   "code": "168",
+   "name": "oxid bronze",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#896c50",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*34",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/168_oxid-bronze.png"
+  },
+  {
+   "code": "169",
+   "name": "oxid titan",
+   "section": "SURFACES PEARL ALURO",
+   "page": 174,
+   "mean": "#403f45",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*34",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-pearl-aluro/169_oxid-titan.png"
+  },
+  {
+   "code": "540",
+   "name": "pamir",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#2e2e30",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*35",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/540_pamir.png"
+  },
+  {
+   "code": "541",
+   "name": "marés",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#d3cbbe",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*35",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/541_mar-s.png"
+  },
+  {
+   "code": "542",
+   "name": "cordillera",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#9f9f9e",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*35",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/542_cordillera.png"
+  },
+  {
+   "code": "544",
+   "name": "nasca",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#3e352d",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*35",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/544_nasca.png"
+  },
+  {
+   "code": "545",
+   "name": "iguazu",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#111515",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*35",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/545_iguazu.png"
+  },
+  {
+   "code": "683",
+   "name": "taj mahal sanded",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#e9e1d6",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*40",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/683_taj-mahal-sanded.png"
+  },
+  {
+   "code": "684",
+   "name": "white fantasy sanded",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#cccccc",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*40",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/684_white-fantasy-sanded.png"
+  },
+  {
+   "code": "685",
+   "name": "nero san marcos satined",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#332f36",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*36",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/685_nero-san-marcos-satined.png"
+  },
+  {
+   "code": "686",
+   "name": "steel grey satined",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#3d4540",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*37",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/686_steel-grey-satined.png"
+  },
+  {
+   "code": "687",
+   "name": "nero assoluto waterjet",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#36322e",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*38",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/687_nero-assoluto-waterjet.png"
+  },
+  {
+   "code": "689",
+   "name": "negresco satined",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#2f2f31",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*39",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/689_negresco-satined.png"
+  },
+  {
+   "code": "690",
+   "name": "breccia imperiale satined",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#3e3936",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*39",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/690_breccia-imperiale-satined.png"
+  },
+  {
+   "code": "691",
+   "name": "black musk waterjet",
+   "section": "SURFACES KERA ROCCA",
+   "page": 176,
+   "mean": "#3a4137",
+   "px": [
+    347,
+    112
+   ],
+   "footnote": "*39",
+   "file": "source/kitchen/materials/leicht_swatches/surfaces-kera-rocca/691_black-musk-waterjet.png"
+  }
+ ]
+}

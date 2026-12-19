@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rofna kitchen studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF0EF;--ink:#1E1F1D;--mute:#62645F;--line:rgba(30,31,29,.14);--brass:#A8834F;--panel:rgba(238,240,239,.96);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E1F1D;--ink:#ECEDEA;--mute:#A3A59F;--line:rgba(236,237,234,.16);--panel:rgba(30,31,29,.95);}}
+:root[data-theme="dark"]{--paper:#1E1F1D;--ink:#ECEDEA;--mute:#A3A59F;--line:rgba(236,237,234,.16);--panel:rgba(30,31,29,.95);}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--paper);overflow:hidden;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:372px 1fr;grid-template-rows:auto 1fr}
+header{grid-column:1/3;display:flex;gap:12px;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
+header h1{margin:0;font-size:17px;font-weight:650;font-stretch:88%;letter-spacing:-.01em;margin-right:auto}
+header h1 small{display:block;font-size:11.5px;font-weight:450;color:var(--mute);letter-spacing:0}
+.seg{display:flex;background:var(--line);border-radius:11px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:550;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.seg button:disabled{opacity:.4;cursor:default}
+.btn{border:0;background:var(--ink);color:var(--paper);border-radius:11px;padding:8px 13px;font-size:13px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+aside{overflow:auto;border-right:1px solid var(--line);background:var(--paper);padding:12px 14px 20px;overscroll-behavior:contain}
+aside h2{font-size:12px;margin:14px 0 6px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+aside h2:first-child{margin-top:2px}
+.roles{display:flex;flex-direction:column;gap:4px}
+.role{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;border-radius:11px;padding:7px 9px;text-align:left}
+.role[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 2px rgba(168,131,79,.28)}
+.chip{flex:none;width:34px;height:22px;border-radius:6px;border:1px solid var(--line);background-size:cover;background-position:center}
+.role b{display:block;font-size:13.5px;font-weight:600}
+.role span{display:block;font-size:11.5px;color:var(--mute)}
+.tools{display:flex;gap:8px;align-items:center;margin:10px 0 4px}
+.tools input[type=search]{flex:1;min-width:0;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px}
+.tools label{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.tools input[type=range]{width:90px}
+.sec{font-size:11.5px;color:var(--mute);margin:12px 0 5px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.sw{border:1px solid var(--line);background:transparent;border-radius:9px;padding:3px;text-align:left}
+.sw[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 2px rgba(168,131,79,.45)}
+.sw i{display:block;height:34px;border-radius:6px;background-size:cover;background-position:center}
+.sw span{display:block;font-size:10.5px;line-height:1.2;margin-top:3px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+main{position:relative;min-width:0;min-height:0}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;background:#ddd}
+.hud{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;pointer-events:none}
+.hud>*{pointer-events:auto}
+.note{background:var(--panel);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mute);max-width:560px;backdrop-filter:blur(8px)}
+.note b{color:var(--ink)}
+.bar{background:var(--panel);padding:5px;border-radius:14px;display:flex;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}
+@media (max-width:800px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 46vh 1fr}
+  aside{grid-row:3;border-right:0;border-top:1px solid var(--line)}
+  main{grid-row:2}
+  header h1 small{display:none}
+}
+#still{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#frame{position:absolute;border:1px dashed rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;display:none}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);padding:18px 20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 6px;font-size:17px}
+dialog .hint{font-size:12.5px;color:var(--mute);margin:0 0 12px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;margin:8px 0}
+dialog select{font:inherit;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+dialog progress{width:100%;margin-top:10px}
+dialog menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:14px 0 0}
+#ref{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none;opacity:.5}
+.op{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;padding:0 8px}
+.op input{width:80px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Kitchen studio<small>LEICHT surfaces on the Rofna kitchens – plan geometry, owner's composition</small></h1>
+    <div class="seg" id="kitchens"></div>
+    <div class="seg" id="lights" aria-label="Lighting"></div>
+    <div class="seg" id="presets" aria-label="Presets"></div>
+    <button class="btn" id="render">Render still…</button>
+    <button class="btn ghost" id="save">Save view</button>
+    <button class="btn ghost" id="exp" title="Copy the selection as JSON">Export</button>
+    <button class="btn ghost" id="imp">Import</button>
+  </header>
+  <aside>
+    <h2>Surface</h2>
+    <div class="roles" id="roles"></div>
+    <h2 id="mh">Material</h2>
+    <div class="tools"><input type="search" id="q" placeholder="Search colour / decor" aria-label="Search materials"><label>Scale <input type="range" id="scale" min="0.4" max="2.5" step="0.05" value="1" aria-label="Texture scale"></label></div>
+    <div id="mats"></div>
+  </aside>
+  <main>
+    <canvas id="c"></canvas>
+    <canvas id="still" aria-hidden="true"></canvas>
+    <div id="frame" aria-hidden="true"></div>
+    <img id="ref" alt="" aria-hidden="true">
+    <div class="hud">
+      <div class="bar seg" id="views" aria-label="Camera views"></div>
+      <div class="bar"><div class="seg" id="refs" aria-label="Reference renders"></div><label class="op">Opacity <input type="range" id="refop" min="0.1" max="1" step="0.05" value="0.5" aria-label="Reference opacity"></label></div>
+      <div class="note" id="note"></div>
+    </div>
+  </main>
+</div>
+<dialog id="dlg"><form method="dialog">
+  <h3>Render still</h3>
+  <p class="hint">Renders the current camera, materials and lighting in 16:9 with anti-aliasing, soft sun shadows and ambient occlusion (several jittered passes, tiled). The dashed frame in the view shows the crop.</p>
+  <label>Size <select id="rsize"><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3840x2160" selected>3840 × 2160 (4K)</option><option value="5120x2880">5120 × 2880 (5K)</option></select></label>
+  <label>Quality <select id="rq"><option value="8">Draft · 8 passes</option><option value="32" selected>Good · 32 passes</option><option value="96">Best · 96 passes</option></select></label>
+  <div id="prog" hidden><progress id="pbar" max="1" value="0"></progress> <span id="ptxt"></span></div>
+  <menu><button class="btn" id="rgo" value="go">Render</button><button class="btn ghost" id="rclose" value="cancel">Close</button></menu>
+</form></dialog>
+<script>window.MATLIB=__MATLIB__;window.REFS=__REFS__;</script>
+<script>__ENGINE__</script>
+<script>__KIT__</script>
+<script>__SCENE__</script>
+<script>__SCENE2__</script>
+<script>
+'use strict';
+(function(){
+const LIB=window.MATLIB, BYID={}; LIB.forEach(m=>BYID[m.id]=m);
+const find=(label,groups)=>LIB.find(m=>m.label===label&&(!groups||groups.indexOf(m.group)>=0))||LIB.find(m=>m.label===label);
+const E=Studio(document.getElementById('c')); window.__studio=E;
+const KITCHENS={OG:window.__sceneOG,EG:window.__sceneEG};
+const TITLES={OG:'OG main kitchen',EG:'EG rental galley'};
+const $=id=>document.getElementById(id);
+let sc, ROLE, state, KID;
+const states={};
+const skey=id=>'rofna.kitchenStudio.'+id+'.v1';
+
+function applyRole(id){ const r=ROLE[id], m=BYID[state.sel[id]]; if(!m) return;
+  E.setSlot(id,{mat:m,want:r.want,scale:state.scale[id],noise:m.flat?0.05:0.0}); }
+function loadKitchen(id){
+  KID=id; sc=KITCHENS[id](); ROLE={}; sc.roles.forEach(r=>ROLE[r.id]=r);
+  if(!states[id]){ const st={sel:{},scale:{},active:sc.roles[0].id,view:Object.keys(sc.views)[0]};
+    sc.roles.forEach(r=>{ const m=find(sc.defaults[r.id],r.groups); st.sel[r.id]=m?m.id:null; st.scale[r.id]=1; });
+    try{ const s=JSON.parse(localStorage.getItem(skey(id))||'null'); if(s&&s.sel){ for(const k in s.sel) if(ROLE[k]&&BYID[s.sel[k]]) st.sel[k]=s.sel[k]; Object.assign(st.scale,s.scale||{}); } }catch(e){}
+    states[id]=st; }
+  state=states[id];
+  E.slots={}; E.setMesh(sc.mesh);
+  for(const k in sc.fixed) E.setSlot(k,sc.fixed[k]);
+  sc.roles.forEach(r=>applyRole(r.id));
+  setLight(curLight);
+  seg($('views'),Object.keys(sc.views),state.view,n=>{ state.view=n; E.setView(sc.views[n]); });
+  E.setView(sc.views[state.view]);
+  const rl=(window.REFS[id]||[]); refImg.style.display='none';
+  seg($('refs'),['Off'].concat(rl.map(r=>r.name)),'Off',n=>{ const r=rl.find(q=>q.name===n); if(r){ refImg.src=r.uri; refImg.style.display='block'; } else refImg.style.display='none'; placeFrame(); });
+  seg($('kitchens'),Object.keys(KITCHENS).map(k=>TITLES[k]),TITLES[id],n=>{ loadKitchen(Object.keys(TITLES).find(k=>TITLES[k]===n)); });
+  renderRoles(); renderMats(); note();
+}
+const save=()=>{ try{ localStorage.setItem(skey(KID),JSON.stringify({sel:state.sel,scale:state.scale})); }catch(e){} };
+
+// ---------- UI ----------
+const bg=m=>m.flat?`background:${m.color}`:`background-image:url(${m.thumb})`;
+function renderRoles(){ $('roles').innerHTML=sc.roles.map(r=>{ const m=BYID[state.sel[r.id]];
+  return `<button class="role" data-r="${r.id}" aria-pressed="${r.id===state.active}"><span class="chip" style="${m?bg(m):''}"></span><div><b>${r.label}</b><span>${m?m.label:'–'}</span></div></button>`; }).join('');
+  $('roles').querySelectorAll('.role').forEach(b=>b.onclick=()=>{ state.active=b.dataset.r; renderRoles(); renderMats(); note(); }); }
+function renderMats(){ const r=ROLE[state.active], q=$('q').value.trim().toLowerCase();
+  $('mh').textContent='Material – '+r.label; $('scale').value=state.scale[r.id];
+  const bySec={}; LIB.forEach(m=>{ if(r.groups.indexOf(m.group)<0) return; if(q&&(m.label+' '+m.section).toLowerCase().indexOf(q)<0) return; (bySec[m.section]=bySec[m.section]||[]).push(m); });
+  const rank=sec=>Math.min(...bySec[sec].map(m=>r.groups.indexOf(m.group)));
+  const secs=Object.keys(bySec).sort((x,y)=>rank(x)-rank(y));   // sections follow the role's group order (lacquer first for fronts)
+  $('mats').innerHTML=secs.map(s=>`<div class="sec">${s.replace(/^SURFACES |^WORKTOPS /,'')} · ${bySec[s].length}</div><div class="grid">`+
+    bySec[s].map(m=>`<button class="sw" data-m="${m.id}" aria-pressed="${state.sel[r.id]===m.id}" title="${m.label}"><i style="${bg(m)}"></i><span>${m.label}</span></button>`).join('')+'</div>').join('')||'<p class="sec">No match</p>';
+  $('mats').querySelectorAll('.sw').forEach(b=>b.onclick=()=>choose(state.active,b.dataset.m)); }
+function choose(role,id){ state.sel[role]=id; applyRole(role); save(); renderRoles(); renderMats(); note(); }
+function note(){ const m=BYID[state.sel[state.active]]; $('note').innerHTML=m?`<b>${ROLE[state.active].label}:</b> ${m.label} <span>(${m.section.replace(/^SURFACES |^WORKTOPS /,'')} · ${m.src})</span>. Click any surface in the view to select it.`:''; }
+$('q').oninput=renderMats;
+$('scale').oninput=e=>{ state.scale[state.active]=+e.target.value; applyRole(state.active); save(); };
+E.onpick=id=>{ if(id&&ROLE[id]){ state.active=id; renderRoles(); renderMats(); note(); } };
+
+function seg(el,items,cur,fn){ el.innerHTML=items.map(n=>`<button aria-pressed="${n===cur}">${n}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ fn(b.textContent); el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); }); }
+
+const LIGHTS={
+  Day:{sunOn:true,sunC:[1.8,1.65,1.45],sun:[0.80,0.55,0.42],amb:0.72,exp:0.85,fillC:[0.9,0.9,0.95],sky:{color:'#dfeaf7',emis:3.2},led:1.0},
+  Overcast:{sunOn:false,sunC:[0,0,0],sun:[0.80,0.55,0.42],amb:1.0,exp:0.9,fillC:[1.3,1.3,1.35],sky:{color:'#e6ebf0',emis:3.6},led:1.0},
+  Evening:{sunOn:true,sunC:[2.6,1.2,0.45],sun:[0.92,0.16,0.35],amb:0.20,exp:1.25,fillC:[0.35,0.30,0.34],sky:{color:'#46567a',emis:0.9},led:3.2}
+};
+let curLight='Day';
+function setLight(n){ curLight=n; const L=LIGHTS[n], l=E.light; l.sunOn=L.sunOn; l.sunC=L.sunC; const s=L.sun,h=Math.hypot(...s); l.sun=[s[0]/h,s[1]/h,s[2]/h]; l.amb=L.amb; l.exp=L.exp; l.fillC=L.fillC;
+  E.setSlot('sky',Object.assign({},sc.fixed.sky,L.sky)); E.setSlot('led',Object.assign({},sc.fixed.led,{emis:2.2*L.led})); E.request(); }
+seg($('lights'),Object.keys(LIGHTS),curLight,setLight);
+
+const PRESETS={
+  'Owner design':null,
+  'Light & bright':{front:'032 magnolia',tall:'032 magnolia',wallcab:'319 alpine natural oak',worktop:'684 white fantasy sanded',backsplash:'684 white fantasy sanded',carcass:'100 arctic',floor:'315 northern oak',walls:'106 brilliant white'},
+  'Dark & wood':{front:'139 lava',tall:'139 lava',wallcab:'312 walnut',worktop:'685 nero san marcos satined',backsplash:'685 nero san marcos satined',carcass:'284 carbon grey',floor:'266 wild oak barrique',walls:'130 mohair'},
+  'Concrete':{front:'189 manhattan',tall:'189 manhattan',wallcab:'316 textured oak marsh',worktop:'188 dakar',backsplash:'188 dakar',carcass:'273 platinum',floor:'223 textured oak barrique',walls:'122 nimbus'}
+};
+seg($('presets'),Object.keys(PRESETS),'',n=>{ const p=PRESETS[n]||sc.defaults; sc.roles.forEach(r=>{ const m=find((r.id==='kfloor'?p.floor:p[r.id])||sc.defaults[r.id],r.groups); if(m){ state.sel[r.id]=m.id; state.scale[r.id]=1; applyRole(r.id); } }); save(); renderRoles(); renderMats(); note(); });
+
+$('save').onclick=()=>{ const src=still.style.display==='block'?still:(E.render(),$('c')); src.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='rofna-kitchen-'+KID.toLowerCase()+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }); };
+$('exp').onclick=()=>{ const t=JSON.stringify({kitchen:KID,sel:Object.fromEntries(Object.entries(state.sel).map(([k,v])=>[k,BYID[v]&&BYID[v].label])),scale:state.scale},null,1); try{ navigator.clipboard.writeText(t); $('note').textContent='Selection copied to clipboard.'; }catch(e){ prompt('Selection',t); } };
+$('imp').onclick=()=>{ const t=prompt('Paste a selection JSON'); if(!t) return; try{ const j=JSON.parse(t); for(const k in j.sel){ const m=ROLE[k]&&find(j.sel[k],ROLE[k].groups); if(m){ state.sel[k]=m.id; } } Object.assign(state.scale,j.scale||{}); sc.roles.forEach(r=>applyRole(r.id)); save(); renderRoles(); renderMats(); note(); }catch(e){ $('note').textContent='Could not read that JSON.'; } };
+
+
+// ---------- still render + progressive preview ----------
+const still=$('still'), frame=$('frame'), dlg=$('dlg'), refImg=$('ref');
+let exporting=false, refine=null, idleT=0, expCancel=null;
+function placeFrame(){ const m=document.querySelector('main'), W=m.clientWidth, H=m.clientHeight, ar=dlg.open?16/9:4/3; let w=W,h=W/ar; if(h>H){ h=H; w=H*ar; }
+  Object.assign(frame.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px',display:(dlg.open||refImg.style.display==='block')?'block':'none'}); }
+window.addEventListener('resize',placeFrame);
+async function doRefine(){ if(window.__norefine||exporting||E.busy||dlg.open) return; const cancel={stop:false}; refine=cancel;
+  const w=Math.min(1600,E.canvas.width), h=Math.round(w*E.canvas.height/E.canvas.width);
+  const cv=await E.still(w,h,10,null,{cancel}); if(cv&&!cancel.stop){ still.width=w; still.height=h; still.getContext('2d').drawImage(cv,0,0); still.style.display='block'; } }
+E.onchange=()=>{ if(refine) refine.stop=true; still.style.display='none'; clearTimeout(idleT); if(!exporting&&!E.busy) idleT=setTimeout(doRefine,900); };
+$('render').onclick=()=>{ $('prog').hidden=true; $('rgo').disabled=false; dlg.showModal(); placeFrame(); };
+dlg.addEventListener('close',()=>{ if(expCancel) expCancel.stop=true; placeFrame(); });
+$('rgo').onclick=async ev=>{ ev.preventDefault(); const [W,H]=$('rsize').value.split('x').map(Number), passes=+$('rq').value;
+  if(refine) refine.stop=true; exporting=true; expCancel={stop:false}; $('rgo').disabled=true; $('prog').hidden=false; const t0=performance.now();
+  const cv=await E.still(W,H,passes,f=>{ $('pbar').value=f; $('ptxt').textContent=Math.round(f*100)+'% · '+Math.round((performance.now()-t0)/1000)+' s'; },{cancel:expCancel});
+  exporting=false; expCancel=null; $('rgo').disabled=false;
+  if(cv){ $('ptxt').textContent='Done – saving PNG'; cv.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='rofna-kitchen-'+KID.toLowerCase()+'-'+W+'x'+H+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),8000); }); }
+  else $('ptxt').textContent='Cancelled'; };
+
+$('refop').oninput=e=>{ refImg.style.opacity=e.target.value; };
+loadKitchen('OG'); E.loop();
+window.__ui={get state(){return state;},choose,setLight,find,loadKitchen,get sc(){return sc;}};
+})();
+</script>
+</body>
+</html>

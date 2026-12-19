@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rofna house – walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF0EF;--ink:#1E1F1D;--mute:#62645F;--line:rgba(30,31,29,.14);--brass:#A8834F;--oak:#4A3A2E;--panel:rgba(238,240,239,.94);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E1F1D;--ink:#ECEDEA;--mute:#A3A59F;--line:rgba(236,237,234,.16);--panel:rgba(30,31,29,.92);}}
+:root[data-theme="dark"]{--paper:#1E1F1D;--ink:#ECEDEA;--mute:#A3A59F;--line:rgba(236,237,234,.16);--panel:rgba(30,31,29,.92);}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#B8CCDA;overflow:hidden;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.title{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--panel);border-radius:14px;padding:10px 14px;max-width:62vw;backdrop-filter:blur(8px)}
+.title h1{margin:0;font-size:17px;font-weight:650;font-stretch:88%;letter-spacing:-.01em}
+.title p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+/* lift panel */
+.lift{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--ink);border-radius:22px;padding:10px 8px;display:flex;flex-direction:column;gap:7px;align-items:center}
+.lift button{width:44px;height:44px;border-radius:50%;border:1.5px solid #5a5b57;background:#2b2c29;color:#e9e7e1;font-size:12.5px;font-weight:600;font-stretch:90%}
+.lift button[aria-pressed="true"]{border-color:var(--brass);color:#fff;box-shadow:0 0 0 2px rgba(168,131,79,.35),inset 0 0 10px rgba(255,190,110,.55);background:#3a3326}
+.lift .all{font-size:11px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;background:var(--panel);padding:6px;border-radius:16px;backdrop-filter:blur(8px);max-width:calc(100vw - 16px)}
+.seg{display:flex;background:var(--line);border-radius:11px;padding:2px}
+.seg button{border:0;background:transparent;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:550;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.icon{border:0;background:var(--ink);color:var(--paper);border-radius:11px;padding:9px 13px;font-size:13.5px;font-weight:600}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:78vh;visibility:hidden;overscroll-behavior:contain;background:var(--paper);border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .28s ease,visibility 0s .28s;overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet.open{transform:none;visibility:visible;transition-delay:0s}
+@media (min-width:760px){.sheet{left:auto;right:84px;bottom:76px;top:12px;width:380px;border-radius:18px;max-height:none;transform:translateX(30px);opacity:0;transition:transform .28s ease,opacity .28s ease,visibility 0s .28s}.sheet.open{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.card{transition:none}}
+.sheet h2{font-size:15px;margin:18px 0 8px;font-weight:650;font-stretch:90%}
+.sheet h2:first-child{margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+.sw{width:46px;height:28px;border-radius:14px;border:0;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.sw[aria-checked="true"]{background:var(--brass)}
+.sw[aria-checked="true"]::after{left:21px}
+.chips{display:flex;gap:6px}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:9px;padding:6px 10px;font-size:13px}
+.chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.rooms button{display:flex;width:100%;justify-content:space-between;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-size:14px;text-align:left}
+.rooms small{color:var(--mute);font-variant-numeric:tabular-nums}
+.lvlabel{font-size:12px;color:var(--mute);margin:12px 0 2px}
+.oq li{font-size:13.5px;line-height:1.45;margin:0 0 8px;color:var(--ink)}
+.oq{padding-left:18px;margin:4px 0}
+.key{font-size:12.5px;color:var(--mute);line-height:1.5}
+.card{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 24px));background:var(--paper);border-radius:16px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.22);transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
+.card.show{transform:none;opacity:1;pointer-events:auto}
+.card h3{margin:0 0 2px;font-size:18px;font-weight:650;font-stretch:88%}
+.card .lv{font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:13.5px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+.doc{background:rgba(64,120,80,.16);color:#2f6a3f}.usr{background:rgba(168,131,79,.2);color:#7a5a2c}.asm{background:rgba(160,70,50,.15);color:#8a3a28}
+@media (prefers-color-scheme: dark){.doc{color:#8fd0a0}.usr{color:#e0bd88}.asm{color:#f0a08c}}
+.card .note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.card .go{margin-top:10px;border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 12px;font-weight:600;font-size:13.5px}
+.card .x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:20px;color:var(--mute);width:34px;height:34px}
+.hud{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top,0px));background:var(--panel);border-radius:12px;padding:7px 12px;font-size:13px;display:none;white-space:nowrap}
+.hud b{font-weight:650}
+#joy{position:fixed;left:22px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:rgba(30,31,29,.28);border:1.5px solid rgba(255,255,255,.45);display:none;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85);transform:translate(-50%,-50%)}
+.hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);padding:12px 16px;border-radius:14px;font-size:13.5px;max-width:300px;text-align:center;pointer-events:none;transition:opacity .4s}
+#nogl[hidden]{display:none}
+#nogl{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper);padding:30px;text-align:center}
+@media (max-width:520px){.title{max-width:calc(100vw - 100px)}.seg button{padding:9px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="nogl" hidden><p>This walkthrough needs WebGL. Open the link in a current browser such as Safari, Chrome or Firefox, with hardware acceleration switched on.</p></div>
+<div class="title"><h1>Neubau MFH Rofna, Tomils</h1><p>Parz. 4248 · plans of 29.08.2026 at 1:100</p></div>
+<nav class="lift" aria-label="Level">
+  <button data-l="DT">DT</button><button data-l="DG">DG</button><button data-l="OG">OG</button><button data-l="EG">EG</button><button data-l="UG">UG</button><button data-l="all" class="all" aria-pressed="true">All</button>
+</nav>
+<div class="hud" id="hud"></div>
+<div class="bar">
+  <div class="seg" id="modeSeg"><button data-m="orbit" aria-pressed="true">Orbit</button><button data-m="walk">Walk</button></div>
+  <div class="seg" id="stateSeg"><button data-d="0">Plan</button><button data-d="1" aria-pressed="true">Designed</button></div>
+  <button class="icon" id="more" aria-expanded="false" aria-controls="sheet">Layers</button>
+</div>
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+<div class="hint" id="hint">Drag to turn the house. Pinch or scroll to zoom. Tap a room for its data.</div>
+<section class="card" id="card" aria-live="polite"></section>
+<section class="sheet" id="sheet" aria-label="Layers and information">
+  <h2>View</h2>
+  <div class="row">Ceilings and upper floors<button class="sw" role="switch" data-k="ceilings" aria-checked="true" aria-label="Ceilings"></button></div>
+  <div class="row">Roof<button class="sw" role="switch" data-k="roof" aria-checked="true" aria-label="Roof"></button></div>
+  <div class="row">Evening light<button class="sw" role="switch" data-k="evening" aria-checked="false" aria-label="Evening light"></button></div>
+  <h2>Material variants</h2>
+  <div class="row">Oak floor<div class="chips" data-k="oak"><button data-v="smoked" aria-pressed="true">Smoked</button><button data-v="natural">Natural</button></div></div>
+  <div class="row">Kitchen fronts<div class="chips" data-k="fronts"><button data-v="greige" aria-pressed="true">Greige</button><button data-v="walnut">Walnut</button></div></div>
+  <div class="row">Facade<div class="chips" data-k="facade"><button data-v="current" aria-pressed="true">Current</button><button data-v="white">White</button></div></div>
+  <h2>Rooms</h2>
+  <div class="rooms" id="rooms"></div>
+  <h2>Open questions in the plans</h2>
+  <ol class="oq">
+    <li>Stair: the plans say “Treppe siehe Spezialplan”. The U-stair with 4 winders shown here is fitted into the documented 1.94 × 2.50 m stair box.</li>
+    <li>Height datum: plans state ±0.00 = 923.35, the sections 923.65. Roof and terrain use 923.65.</li>
+    <li>No roof plan. Roof built from the sections: ridge +10.36, pitches 33.6° (valley) and 19.9° (slope), two 4.16 m cut-outs read from the south-west façade.</li>
+    <li>DT and DG sheets are marked Vorabzug; DT fireplace position is marked “noch genau zu definieren”.</li>
+    <li>UG split level: the link between −6.45 and the −5.57 stair landing and −5.75 Keller/GIM is not drawn.</li>
+    <li>Balcony outlines are simplified; documented areas (OG 59.31, DG 48.15 m²) are larger than modelled.</li>
+    <li>Door leaves and swing directions are not modelled; openings and frames are.</li>
+    <li>DT pool rim height and the glass partitions around the lounge are read from plan lines without dimensions.</li>
+  </ol>
+  <h2>How to read the tags</h2>
+  <p class="key"><span class="tag doc">Plan</span> read from the plan set · <span class="tag usr">You</span> specified by you · <span class="tag asm">Assumed</span> my assumption or design proposal</p>
+</section>
+<script>window.MODEL=__MODEL__;</script>
+<script>
+window.UI=(function(){
+  const card=document.getElementById('card'), hud=document.getElementById('hud');
+  const tag=(t)=>t==='doc'?'<span class="tag doc">Plan</span>':t==='usr'?'<span class="tag usr">You</span>':'<span class="tag asm">Assumed</span>';
+  function finTag(f){ return (f==='concrete'||f==='rubber')?'asm':'usr'; }
+  return {
+    hud(r,lv){ if(!window.HOUSE||HOUSE.S.mode!=='walk'){hud.style.display='none';return;} hud.style.display='block';
+      hud.innerHTML=`<b>${lv}</b>&ensp;${r?r.name:'Between rooms'}`; },
+    card(r){
+      if(!r){ card.classList.remove('show'); return; }
+      const H=window.HOUSE; const fin=H.FINNAME[r.finish]||r.finish;
+      card.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${r.name}</h3><div class="lv">${H.LVNAME[r.level]} (${r.level})</div>
+      <dl><dt>Area on plan</dt><dd>${r.bf!=null?r.bf.toFixed(2)+' m² '+tag('doc'):'not labelled'}</dd>
+      <dt>Modelled area</dt><dd>${r.area.toFixed(2)} m² ${tag('asm')}</dd>
+      <dt>Floor level</dt><dd>${(r.ffl>=0?'+':'−')+Math.abs(r.ffl).toFixed(2)} ${tag('doc')}</dd>
+      <dt>Clear height</dt><dd>${H.CLEARH[r.level]} ${tag('doc')}</dd>
+      <dt>Floor finish</dt><dd>${fin.replace(/ \(.*\)/,'')} ${tag(finTag(r.finish))}</dd></dl>
+      ${r.note?`<div class="note">${r.note}</div>`:''}
+      <button class="go">Walk here</button>`;
+      card.querySelector('.x').onclick=()=>card.classList.remove('show');
+      card.querySelector('.go').onclick=()=>{ H.gotoRoom(r); setMode('walk',true); card.classList.remove('show'); };
+      card.classList.add('show');
+    }
+  };
+})();
+</script>
+<script>__DESIGN__</script>
+<script>__APP__</script>
+<script>
+(function(){
+  const H=window.HOUSE; if(!H) return;
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const hint=$('#hint'); setTimeout(()=>hint.style.opacity=0,5000);
+  function press(list,btn){ list.forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false')); }
+  $$('.lift button').forEach(b=>b.onclick=()=>{ press($$('.lift button'),b); H.setLevel(b.dataset.l); UI.card(null); });
+  window.setMode=function(m,keep){ press($$('#modeSeg button'),$(`#modeSeg [data-m="${m}"]`)); if(!keep) H.setMode(m); else H.S.mode=m;
+    $('#joy').style.display=m==='walk'?'block':'none'; $('#hud').style.display=m==='walk'?'block':'none';
+    hint.textContent=m==='walk'?'Move with the pad or W A S D. Drag to look around. The lift buttons jump between floors.':'Drag to turn the house. Pinch or scroll to zoom. Tap a room for its data.';
+    hint.style.opacity=1; clearTimeout(window.__ht); window.__ht=setTimeout(()=>hint.style.opacity=0,4500); UI.card(null); };
+  $$('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  $$('#stateSeg button').forEach(b=>b.onclick=()=>{ press($$('#stateSeg button'),b); H.set('design',b.dataset.d==='1'); });
+  const sheet=$('#sheet'), more=$('#more');
+  more.onclick=()=>{ const o=!sheet.classList.contains('open'); sheet.classList.toggle('open',o); more.setAttribute('aria-expanded',o); more.textContent=o?'Close':'Layers'; };
+  $$('.sw').forEach(s=>s.onclick=()=>{ const v=s.getAttribute('aria-checked')!=='true'; s.setAttribute('aria-checked',v); H.set(s.dataset.k,v); });
+  $$('.chips').forEach(ch=>ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{ press([...ch.querySelectorAll('button')],b); H.set(ch.dataset.k,b.dataset.v); }));
+  const rl=$('#rooms'); const seen=new Set();
+  H.ORDER.slice().reverse().forEach(lv=>{
+    const rs=H.M.rooms.filter(r=>r.level===lv && !/Lift|Schacht|Nische/.test(r.name)); if(!rs.length) return;
+    const d=document.createElement('div'); d.className='lvlabel'; d.textContent=H.LVNAME[lv]; rl.appendChild(d);
+    rs.forEach(r=>{ const k=lv+r.name; if(seen.has(k)) return; seen.add(k);
+      const b=document.createElement('button'); b.innerHTML=`<span>${r.name}</span><small>${r.bf!=null?r.bf.toFixed(2)+' m²':''}</small>`;
+      b.onclick=()=>{ sheet.classList.remove('open'); more.textContent='Layers'; UI.card(r); }; rl.appendChild(b); });
+  });
+  window.__startLoop();
+})();
+</script>
+</body>
+</html>

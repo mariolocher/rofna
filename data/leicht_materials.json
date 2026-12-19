@@ -1,0 +1,1347 @@
+{
+ "source": "https://www.boehm-interieur.com/kueche/leicht-kuechen-programm/",
+ "note": "Site lists colour NAMES only; per-series front image, no per-colour swatches or hex values.",
+ "fronts": [
+  {
+   "series": "METURO",
+   "price_group": "2",
+   "category": "acrylic",
+   "description": "Acrylfront mit seidenmatter Lackierung Vorder- und Rückseite in satinierter Metalloptik mit Speziallackierung und Antifingerprintfreundlicher, angenehmer Oberflächenhaptik. Umlaufend gerundete Kunststoffdickkanten in gleicher Frontfarbe.",
+   "colours": [
+    "satin platin",
+    "satin kupfer",
+    "satin graphit"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-meturo.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-meturo.jpg"
+  },
+  {
+   "series": "IDEA",
+   "price_group": "3",
+   "category": "acrylic",
+   "description": "Polymerverbund-Beschichtung mit matt-transparentem Acrylglas Frontvorderseite mit 1,2 mm starker Polymerverbund-Beschichtung bestehend aus Unifarbschicht und matt-transparentem Acrylglas. Die Antifingerprint-freundliche Acryloberfläche lässt den unifarbenen Unterton makellos zur Geltung kommen.",
+   "colours": [
+    "uni sandweiss",
+    "uni mandelgrau",
+    "uni salbeigruen",
+    "uni karminrot"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-idea.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-idea.jpg"
+  },
+  {
+   "series": "AMETIS",
+   "price_group": "4",
+   "category": "metal",
+   "description": "Lackfront auf hochwertiger MDF-Trägerplatte Kanten ringsum leicht gerundet. Vorderseite seidenmatter Metalliclack. Rückseite farblich angepasst lackiert.",
+   "colours": [
+    "cuprum",
+    "auren",
+    "feron",
+    "tanor"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-ametis.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-ametis.jpg"
+  },
+  {
+   "series": "WAKUU-FS",
+   "price_group": "4",
+   "category": "veneer",
+   "description": "Lackfront auf hochwertiger MDF-Trägerplatte Furniert in Eiche, Esche, Nussbaum oder Ulme. Ausführungen in markant gebürsteter Holzstruktur und transparent wirkenden Farbstellungen. Rahmen auf Gehrung gearbeitet. Blenden und Frontbreiten bis 10 cm ohne Rahmen. Oberfläche mit PUR-Lack versiegelt. Rückseite glatt furniert.",
+   "colours": [
+    "uni nimbus",
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni carbongrau",
+    "uni basaltgrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni ral"
+   ],
+   "features": [
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-wakuu-fs.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-wakuu-fs.jpg"
+  },
+  {
+   "series": "WAKUU",
+   "price_group": "6",
+   "category": "veneer",
+   "description": "Echtholzfront mit filigraner 10 mm Rahmenoptik Furniert in Eiche, Esche, Nussbaum oder Ulme. Ausführungen in markant gebürsteter Holzstruktur und transparent wirkenden Farbstellungen. Rahmen auf Gehrung gearbeitet. Blenden und Frontbreiten bis 10 cm ohne Rahmen. Oberfläche mit PUR-Lack versiegelt. Rückseite glatt furniert.",
+   "colours": [
+    "ulme natur",
+    "struktureiche abruzzen",
+    "struktureiche natur",
+    "bergamo ulme",
+    "esche madeira",
+    "walnuss_h",
+    "struktureiche kupfer",
+    "nordeiche",
+    "struktureiche moor",
+    "alpineiche_v_natur",
+    "walnuss-natur"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-wakuu.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-wakuu.jpg"
+  },
+  {
+   "series": "BOSSA-FS",
+   "price_group": "7",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront mit 2 mm tief geprägten Kanälen in vertikaler Ausrichtung. Die Rasterbreite beträgt 12,5 mm. Rückseite angepasst liniert geprägt. Umlaufend massive Holzanleimer. Vorderseite unifarbiger Mattlack mit feiner Porenstruktur. Rückseite in samtmatter, lackierter Oberfläche.",
+   "colours": [
+    "holzstruktur arktis",
+    "holzstruktur merino",
+    "holzstruktur firn",
+    "holzstruktur kaschmir",
+    "holzstruktur mohair",
+    "holzstruktur magnolie",
+    "holzstruktur olivgrau",
+    "holzstruktur sandgrau",
+    "holzstruktur taupegrau",
+    "holzstruktur fossilgrau",
+    "holzstruktur lava",
+    "holzstruktur jadegruen",
+    "holzstruktur platin",
+    "holzstruktur nachtblau",
+    "holzstruktur carbongrau",
+    "holzstruktur basaltgrau",
+    "holzstruktur schieferschwarz",
+    "holzstruktur ral"
+   ],
+   "features": [
+    "mit Rundwangen in Frontausführung erhältlich",
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2025/11/leicht_kuechen_farben_fronten-bossa-fs.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-bossa-fs.jpg"
+  },
+  {
+   "series": "MIRO",
+   "price_group": "1",
+   "category": "laminate",
+   "description": "Kunststofffront mit Melaminharzbeschichtung MIRO ist beidseitig mit HPL-Schichtstoff, in der Stärke von 0,6 mm belegt. Die Vorderseite ist in softmatter Ausführung für eine angenehme Haptik und Optik. Die Rückseite ist matt strukturiert und farbgleich zur Vorderseite.",
+   "colours": [
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/11/leicht_kuechen_farben_fronten-miro.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-miro.jpg"
+  },
+  {
+   "series": "GEO",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Kunststofffront mit Melaminharzbeschichtung GEO beeindruckt mit spannender Reliefstruktur, deren Wechselspiel zwischen matten und glänzenden Flächen eine lebendige optische Wirkung erzeugt.",
+   "colours": [
+    "sander",
+    "ember"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-geo-1.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-geo-1.jpg"
+  },
+  {
+   "series": "CERES",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Kunststofffront mit Melaminharzbeschichtung Vorder- und Rückseite sind unifarbig matt strukturiert. Umlaufend gerundete Kunststoffdickkanten werden in gleicher Frontfarbe ausgeführt. Die Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni fossilgrau",
+    "uni platin"
+   ],
+   "features": [
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-ceres-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-ceres-w.webp"
+  },
+  {
+   "series": "SIRIUS",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Front mit Brillantoberfläche Hochglänzend auf der Vorderseite, Rückseite Melamin weiß. Umlaufend gerundete Kunststoffdickkanten in gleicher Frontfarbe. Die Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni mohair",
+    "uni olivgrau",
+    "uni platin"
+   ],
+   "features": [
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-sirius-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-sirius-w.webp"
+  },
+  {
+   "series": "TERRA",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Melaminharzbeschichtete Front TERRA umfasst wohnlich mineralische sowie natürliche Steinstrukturen in melaminharzbeschichteten Dekoren. Die Gesteinsstrukturen der 19mm starken Front werden sehr realistisch dargestellt. Die Vorderseite ist sanft angeraut und verfügt über eine angenehme Haptik.",
+   "colours": [
+    "basaltino",
+    "dolomita"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-terra.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-terra.jpg"
+  },
+  {
+   "series": "IKONO",
+   "price_group": "1",
+   "category": "concrete",
+   "description": "Melaminharzbeschichtete Front Vorder- und Rückseite sind mit Betondekor und Spachtelstruktur. Umlaufend verlaufen gerundete Kunststoffdickkanten in gleicher Frontfarbe. Die Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "keraton",
+    "liton",
+    "neroton"
+   ],
+   "features": [
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-ikono-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-ikono-w.webp"
+  },
+  {
+   "series": "SYNTHIA",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Kunststofffront mit Melaminharzbeschichtung Vorder- und Rückseite sind dekorgleich. Die Vorlagen für die Oberflächen in der Ausführung KI werden digital erzeugt und im Premiumdruckverfahren produziert. Die authentische Wirkung der Holzreproduktion wird durch die deckungsgleich zum Dekor angelegte Porenstruktur besonders hervorgehoben. Eine umlaufend gerundete Kunststoffdickkante wird ausgeführt.",
+   "colours": [
+    "japanese pine",
+    "wettereiche",
+    "fjordeiche",
+    "highlands eiche",
+    "olmo-grigio"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-synthia-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-synthia-w.webp"
+  },
+  {
+   "series": "ORLANDO",
+   "price_group": "1",
+   "category": "melamine",
+   "description": "Kunststofffront mit Melaminharzbeschichtung. Vorder- und Rückseite sind dekorgleich. Die Vorlagen für die Oberflächen in der Ausführung KI werden digital erzeugt und im Premiumdruckverfahren produziert. Die authentische Wirkung der Holzreproduktion wird durch die deckungsgleich zum Dekor angelegte Porenstruktur besonders hervorgehoben. Eine umlaufend gerundete Kunststoffdickkante wird ausgeführt.",
+   "colours": [
+    "walnuss schwarz",
+    "karsteiche",
+    "bergrobinie",
+    "nussbaum_le_midi",
+    "celano_nussbaum"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-orlando-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-orlando-w.webp"
+  },
+  {
+   "series": "BONDI",
+   "price_group": "2",
+   "category": "melamine",
+   "description": "Front mit Melaminharzbeschichtung und Supermattlackierung Die Speziallackierung auf der Front bewirkt eine angenehme Oberflächenhaptik mit zusätzlichem Antifingerprinteffekt. Rückseitig befindet sich eine dekorgleiche Melaminharzbeschichtung. Umlaufend werden gerundete Kunststoffdickkanten ausgeführt. Alle Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni fossilgrau",
+    "uni carbongrau",
+    "uni schieferschwarz"
+   ],
+   "features": [
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-bondi-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-bondi-w.webp"
+  },
+  {
+   "series": "MINERA",
+   "price_group": "2",
+   "category": "melamine",
+   "description": "Front mit Melaminharzbeschichtung und Supermattlackierung Die Speziallackierung auf der Front bewirkt eine angenehme Oberflächenhaptik mit zusätzlichem Antifingerprinteffekt. Rückseitig befindet sich eine dekorgleiche Melaminharzbeschichtung. Umlaufend werden gerundete Kunststoffdickkanten ausgeführt. Alle Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "kiruna"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-minera-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-minera-w.webp"
+  },
+  {
+   "series": "SELVA",
+   "price_group": "2",
+   "category": "laminate",
+   "description": "Schichtstoff-Verbundfront mit Holzstruktur. Natürlich wirkende und dabei ausdrucksstarke Front mit markanter vertikaler Prägung. Ideal für eine elegante und seriöse Wirkung.",
+   "colours": [
+    "virginiaeiche"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-selva-h.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-selva-h.webp"
+  },
+  {
+   "series": "CLASSIC-FF",
+   "price_group": "3",
+   "category": "lacquer",
+   "description": "Lackfront auf hochwertiger MDF-Trägerplatte. Vorder- und Rückseite werden unifarbig in feinstrukturierter Oberfläche lackiert. Die Kanten ringsum sind leicht gerundet.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni schwarz",
+    "uni alpingrau",
+    "uni basaltgrau",
+    "uni carbongrau",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni ral"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "mit Rundwangen in Frontausführung erhältlich",
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-classic-ff-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-classic-ff-w.webp"
+  },
+  {
+   "series": "TOCCO",
+   "price_group": "3",
+   "category": "laminate",
+   "description": "Kunststofffront mit hochwertiger RESOPAL-Schichtstoffauflage Die Vorderseite besitzt eine softmatte Oberfläche. Die Rückseite ist dekorgleich und matt strukturiert. Seitliche Kanten werden in Postformingausführung (Radius 2 mm) produziert. Waagrechte Kanten in Frontfarbe werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni mohair",
+    "uni olivgrau",
+    "uni fossilgrau",
+    "uni sandgrau",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni schieferschwarz"
+   ],
+   "features": [
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-tocco-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-tocco-w.webp"
+  },
+  {
+   "series": "TOCCO-C12",
+   "price_group": "4",
+   "category": "laminate",
+   "description": "Kunststofffront mit hochwertiger RESOPAL-Schichtstoffauflage Die Vorderseite besitzt eine softmatte Oberfläche. Die Rückseite ist dekorgleich und matt strukturiert. Seitliche Kanten werden in Postformingausführung (Radius 2 mm) produziert. Waagrechte Kanten in Frontfarbe werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni arktis",
+    "uni firn",
+    "uni mohair",
+    "uni carbongrau",
+    "uni schieferschwarz"
+   ],
+   "features": [
+    "Frontstärke nur 12 mm",
+    "fugenlos",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "nicht mit 35° Schrägkante erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-tocco-c12.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-tocco-c12.jpg"
+  },
+  {
+   "series": "F 45",
+   "price_group": "4",
+   "category": "laminate",
+   "description": "Schichtstofffront aus original FENIX® Material Die Rückseite wird unifarbig matt angepasst. Umlaufend werden 45° gefaste Kunststoffdickkanten ausgeführt. Die Kanten werden durch Lasertechnik mit einer optischen Nullfuge verschweißt.",
+   "colours": [
+    "uni nimbus",
+    "uni arktis",
+    "uni merino",
+    "uni mohair",
+    "uni olivgrau",
+    "uni carbongrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni borealgruen"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-f_45-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-f_45-w.webp"
+  },
+  {
+   "series": "AVENIDA",
+   "price_group": "4",
+   "category": "veneer",
+   "description": "Echtholz Rahmenfront in Esche Während die Rahmenfront aus Echtholz ist, ist die Füllung glatt furniert. Die Oberflächen werden beidseitig deckend in seidenmatten Unifarben lackiert. Die Vorderseite besitzt eine markante Porenstruktur.",
+   "colours": [
+    "esche arktis",
+    "esche merino",
+    "esche firn",
+    "uni kaschmir",
+    "esche magnolie",
+    "esche mohair",
+    "esche olivgrau",
+    "esche sandgrau",
+    "esche taupegrau",
+    "esche fossilgrau",
+    "esche lava",
+    "esche jadegruen",
+    "esche platin",
+    "esche nachtblau",
+    "esche alpingrau",
+    "esche carbongrau",
+    "esche basaltgrau",
+    "esche schieferschwarz",
+    "relief_ral_v"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-avenida-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-avenida-w.webp"
+  },
+  {
+   "series": "PEARL",
+   "price_group": "4",
+   "category": "acrylic",
+   "description": "Acrylglasfront auf hochwertigem MDF-Träger Robuste, pflegeleichte Vorderseite mit matter 2mm starker Acrylglasschicht und metallischen Untergrundfarben. Die besondere Bekantung des Glases erzeugt einen hochwertig wirkenden Lichtbrechungseffekt. Die Rückseite wird im farbgleichem Gegenzug ausgeführt.",
+   "colours": [
+    "uni citrin",
+    "uni opal",
+    "uni crystal",
+    "uni crystal",
+    "uni achat"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "nicht mit 35° Schrägkante erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-pearl-1.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-pearl-1.webp"
+  },
+  {
+   "series": "CLASSIC-FS",
+   "price_group": "4",
+   "category": "lacquer",
+   "description": "Lackfront auf hochwertiger MDF-Trägerplatte Die Vorderseite ist mit einem uni farbigen Mattlack ausgeführt. Die Rückseite verfügt über eine samtmatte, lackierte Oberfläche. Die Kanten sind ringsum leicht gerundet.",
+   "colours": [
+    "uni nimbus",
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni basaltgrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "mit Rundwangen in Frontausführung erhältlich",
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-classic-fs-w-1.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-classic-fs-w-1.webp"
+  },
+  {
+   "series": "CARRÉ-FS",
+   "price_group": "4",
+   "category": "lacquer",
+   "description": "Supermatte Lackfront auf hochwertiger MDF-Platte in Rahmenoptik Auf der Vorderseite in Rahmenoptik wurde ein unifarbener Mattlack aufgetragen. Die Rückseite ist samtmatt lackiert. Vorder- und Hinterkanten sind umlaufend leicht gerundet.",
+   "colours": [
+    "uni nimbus",
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni basaltgrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-carre-fs-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-carre-fs-w.webp"
+  },
+  {
+   "series": "VERVE-FS",
+   "price_group": "4",
+   "category": "lacquer",
+   "description": "Supermatte Lackfront auf hochwertiger MDF-Platte in zweifacher Rahmenoptik Schubkastenvorderstücke, Blenden und Frontbreiten bis 19,5 cm sind ausschließlich mit Außenrahmen erhältlich. Die Vorderseite der Fronten sind in unifarbigen Mattlack ausgeführt, die Rückseiten in samtmatt lackiert. Die Außenkanten sind vorne mit kleinem Hohlprofil versehen und hinten gerundet.",
+   "colours": [
+    "uni nimbus",
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni basaltgrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun",
+    "uni jadegruen"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-verve_fs-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-verve_fs-w.webp"
+  },
+  {
+   "series": "CLASSIC-FS-C12",
+   "price_group": "5",
+   "category": "lacquer",
+   "description": "Lackfront auf hochdichter Faserplatte in 12 mm stärke Vorderseite und Rückseite in Supermattlack, mit haptisch angenehm samtiger Oberfläche. Kanten ringsum mit engem Radius.",
+   "colours": [
+    "uni nimbus",
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni basaltgrau",
+    "uni schieferschwarz",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun"
+   ],
+   "features": [
+    "Frontstärke nur 12 mm",
+    "nur für Unterschränke",
+    "nicht mit 35° Schrägkante erhältlich",
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-classic-fs-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-classic-fs-w.webp"
+  },
+  {
+   "series": "LARGO-FG",
+   "price_group": "5",
+   "category": "lacquer",
+   "description": "Glänzende Lackfront auf hochwertiger MDF-Trägerplatte Die Vorderseite wird in unifarbenen Hochglanzlack ausgeführt. Die Rückseite ist samtmatt lackiert. Die Kanten verlaufen ringsum leicht gerundet.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni brillantweiss",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni platin",
+    "uni schwarz",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni graphitgrau",
+    "uni jadegruen",
+    "uni schieferschwarz",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-largo-fg-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-largo-fg-w.webp"
+  },
+  {
+   "series": "TOPOS",
+   "price_group": "5",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront Die markante Echtholzfront ist furniert in Eiche, Esche, Nussbaum oder Ulme verfügbar und mit PUR-Lack versiegelt. Charakteristisch ist die auffällig gebürstete Holzstruktur in Kombination mit transparent wirkenden Farbstellungen. Das Holz ist versetzt geplankt und wirkt damit sehr natürlich. Die Kanten sind umlaufend massiv geleimt.",
+   "colours": [
+    "ulme natur",
+    "struktureiche abruzzen",
+    "struktureiche natur",
+    "struktureiche barrique",
+    "bergamo ulme",
+    "esche madeira",
+    "walnuss_h",
+    "struktureiche kupfer",
+    "nordeiche",
+    "struktureiche moor",
+    "alpineiche_v_natur",
+    "walnuss-natur"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "mit Rundwangen in Frontausführung erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-topos-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-topos-w.webp"
+  },
+  {
+   "series": "MADERO",
+   "price_group": "5",
+   "category": "veneer",
+   "description": "Authentische Eiche-Echtholzfront mit Altholzcharakter vertikal auf Bild verarbeitet Beidseitig mit ausdrucksstarken und blumig gemaserten Starkfurnieren auf schwarzem Leimuntergrund. Insbesondere auf der Vorderseite mit verwachsenen oder auch offenen Ästen und nicht gekitteten Rissen gefertigt. Durch den teils lebhaft fladrigen Wuchs mit Spiegeln im Wechsel mit schlichteren Furnierblättern entsteht der ausgeprägt brettartige Charakter dieses Programms. Umlaufend Echtholzkante, naturmatte Oberflächenversiegelung durch wasserbasiertes Beiz- und Lacksystem.",
+   "colours": [
+    "wildeiche_v alpin",
+    "wildeiche_v kupfer",
+    "wildeiche_v abruzzen",
+    "wildeiche_v barrique",
+    "wildeiche_v moor"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-madero-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-madero-w.webp"
+  },
+  {
+   "series": "TOPOS-C12",
+   "price_group": "6",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront in 12 mm stärke Die markante Echtholzfront ist furniert in Eiche, Esche, Nussbaum oder Ulme verfügbar und mit PUR-Lack versiegelt. Charakteristisch ist die auffällig gebürstete Holzstruktur in Kombination mit transparent wirkenden Farbstellungen. Das Holz ist versetzt geplankt und wirkt damit sehr natürlich. Die Kanten sind umlaufend massiv geleimt.",
+   "colours": [
+    "bergamo ulme",
+    "esche madeira",
+    "alpineiche_v_natur",
+    "walnuss-natur"
+   ],
+   "features": [
+    "Frontstärke nur 12 mm",
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "nicht mit 35° Schrägkante erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-topos-c12.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-topos-c12.jpg"
+  },
+  {
+   "series": "TERMA",
+   "price_group": "6",
+   "category": "veneer",
+   "description": "Echtholzfront beidseitig mit thermisch veredeltem Furnier Durch die kontrollierte Behandlung des Rohholzes mit Hitze und Wasserdampf entsteht die einzigartige, dunkle Holztönung des Furniers mit schönen Kontrasten und warmen Farbnuancen. Das schlichte, nur stellenweise blumige Furnierbild wird wirkungsvoll durch die vertikale Bildverarbeitung unterstützt.",
+   "colours": [
+    "maraval kastanie"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich",
+    "mit Rundwangen in Frontausführung erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-terma-w.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-terma-w.jpg"
+  },
+  {
+   "series": "KYOTO",
+   "price_group": "6",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront mit natürlich lebhafter Maserung wahlweise in Eiche gebürstet oder Nussbaum, in vertikaler Bildabwicklung. Umlaufend Echtholzkante, naturmatte, transparente Oberflächenversiegelung durch wasserbasiertes Lacksystem.",
+   "colours": [
+    "alpineiche_v_natur",
+    "walnuss-natur",
+    "uni ral",
+    "lecorbusier grau_schwarz",
+    "lecorbusier blau",
+    "lecorbusier gruen",
+    "lecorbusier umbra",
+    "lecorbusier rotocker_braun"
+   ],
+   "features": [
+    "RAL-Farben",
+    "Les Couleurs® Le Corbusier"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-kyoto.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-kyoto.jpg"
+  },
+  {
+   "series": "IOS-M",
+   "price_group": "6",
+   "category": "glass",
+   "description": "Matte Glasfront in hochwertig verarbeiteter Glas-Rahmenkombination Die matte Vorderseite besteht aus vergütetem Weißglas (ESG). Die Rückseite verfügt über einen folienummantelten Trägerrahmen. Umlaufend werden massive Metallkanten in Edelstahloptik mit Überdeckung der Glaskante ausgeführt. Ein klassisches Designmerkmal ist der fließende Fasenübergang zwischen Glas- und Metallkante. Das Glas wird rückseitig blickdicht lackiert.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni kaschmir",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni schwarz",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni schieferschwarz",
+    "uni ral"
+   ],
+   "features": [
+    "nicht mit 35° Schrägkante erhältlich",
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-ios-m-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-ios-m-w.webp"
+  },
+  {
+   "series": "IOS",
+   "price_group": "6",
+   "category": "glass",
+   "description": "Hochglänzende Glasfront in hochwertig verarbeiteter Glas-Rahmenkombination Hochglänzende Vorderseite aus vergütetem Weißglas (ESG). Die Rückseite verfügt über einen folienummantelten Trägerrahmen. Umlaufend werden massive Metallkanten in Edelstahloptik mit Überdeckung der Glaskante ausgeführt. Ein klassisches Designmerkmal ist der fließende Fasenübergang zwischen Glas- und Metallkante. Das Glas wird rückseitig blickdicht lackiert.",
+   "colours": [
+    "uni magnolie",
+    "uni arktis",
+    "uni merino",
+    "uni firn",
+    "uni mohair",
+    "uni olivgrau",
+    "uni sandgrau",
+    "uni lava",
+    "uni platin",
+    "uni schwarz",
+    "uni alpingrau",
+    "uni carbongrau",
+    "uni silber",
+    "uni metall",
+    "uni anthrazit",
+    "uni taupegrau",
+    "uni fossilgrau",
+    "uni nachtblau",
+    "uni jadegruen",
+    "uni schieferschwarz",
+    "uni ral"
+   ],
+   "features": [
+    "nicht mit 35° Schrägkante erhältlich",
+    "RAL-Farben"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-ios-m-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-ios-m-w.webp"
+  },
+  {
+   "series": "LAIKA",
+   "price_group": "6",
+   "category": "metal",
+   "description": "Front in besonderer Metallic-Ausführung mit changierender, schattenartiger Wirkung. Durch die spezielle Kombination aus Schliffbild und Lackierverfahren entsteht bei jeder Front ein individueller Charakter der Oberfläche.",
+   "colours": [
+    "copper shadow",
+    "lava shadow",
+    "steel shadow"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-laika-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-laika-w.webp"
+  },
+  {
+   "series": "CONCRETE",
+   "price_group": "7",
+   "category": "concrete",
+   "description": "Betonfront auf hochwertiger MDF-Trägerplatte Die Vorderseite wird mit Feinbetonauftrag in Spachteltechnik und mit Mattlack versiegelt. Die Rückseite in samtmatter Lackierung, unifarben angepasst. Umlaufende Kanten in Spritzbetonoptik werden unregelmäßig gefast. Das handwerkliche Herstellungsverfahren verleiht jeder einzelnen Front einen individuellen Charakter und ein unikales Aussehen. Das abwechslungsreiche Strukturbild von Beton wird bewusst in die Küche übertragen.",
+   "colours": [
+    "concrete dakar",
+    "concrete manhattan",
+    "concrete lehavre",
+    "concrete braslilia"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-concrete-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-concrete-w.webp"
+  },
+  {
+   "series": "BOSSA",
+   "price_group": "7",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront Eine 2 mm tief geprägte Kannelierung mit einer Rasterbreite von 12,5 mm in vertikaler Ausrichtung bewirkt ein italienisches Flair der Front. Die Rückseite ist angepasst liniert geprägt. Umlaufend finden sich massive Holzanleimer. Die Elemente sind mit einem umweltschonenden PUR-Lack auf Wasserbasis versiegelt. Das Umfeld ist glatt furniert und besitzt dieselben Oberflächenmerkmale wie die Front.",
+   "colours": [
+    "walnuss-bossa",
+    "bossa-alpineiche"
+   ],
+   "features": [
+    "mit Rundwangen in Frontausführung erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-bossa.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-bossa.webp"
+  },
+  {
+   "series": "STEEL",
+   "price_group": "7",
+   "category": "metal",
+   "description": "Front mit Echtmetallbeschichtung auf hochwertiger MDF-Trägerplatte Auf Vorderseite und Kanten wird ein Speziallack mit pulverisierten Eisenbestandteilen aufgetragen. Die Rückseite wird mit Strukturlack unifarben angepasst. Die Vorder- und Hinterkanten sind umlaufend leicht gerundet.",
+   "colours": [
+    "corten",
+    "ferro"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-steel-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-steel-w.webp"
+  },
+  {
+   "series": "STONE",
+   "price_group": "7",
+   "category": "lacquer",
+   "description": "Steinoptikfront auf hochwertiger MDF-Trägerplatte Die Vorderseite wird handwerklich mit einem Lackauftrag ausgeführt, der mit speziellen Komponenten angereichert ist. Die Rückseite wird mit einem unifarbenen Strukturlack angepasst. Umlaufende Kanten werden unregelmäßig gefast.",
+   "colours": [
+    "cotta",
+    "fossena"
+   ],
+   "features": [
+    "mit Glasausschnitt (Klar-, oder Milchglas) erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-stone-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-stone-w.webp"
+  },
+  {
+   "series": "ALURO",
+   "price_group": "8",
+   "category": "metal",
+   "description": "Front mit Aluminiumblechbeschichtung Trägermaterial ist eine 18 mm Spanplatte, die beidseitig mit 0,8 mm starkem Aluminiumblech in eloxierter Farbausführung beschichtet ist. Umlaufend verläuft eine gefaste Aluminiumkante.",
+   "colours": [
+    "oxid silver",
+    "oxid bronze",
+    "oxid titan"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-aluro-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-aluro-w.webp"
+  },
+  {
+   "series": "BAHIA",
+   "price_group": "8",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront Träger der Echtholzfront ist eine schwarze, hochverdichtete Platte auf die vorder- und rückseitig jeweils 0,5 cm starkes Echtholzfurnier fixiert ist.",
+   "colours": [
+    "bergamo ulme",
+    "esche madeira",
+    "walnuss-natur"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-bahia.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-bahia.jpg"
+  },
+  {
+   "series": "VALAIS",
+   "price_group": "8",
+   "category": "veneer",
+   "description": "Furnierte Echtholzfront in Eiche Das Furnier wird aus unterschiedlichen Brettbreiten und sichtbar gestuften Brettstärken horizontal zusammengesetzt. Die Vorderseite ist brettweise gestuft, die Rückseite glatt. Umlaufend werden massive Holzanleimer ausgeführt. Die vertikalen Kanten sind mit Hirnholzanleimern versehen. Die Oberflächen werden mit umweltschonenden PUR-Lack auf Wasserbasis versiegelt.",
+   "colours": [
+    "alpineiche-natur"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-valais-w.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-valais-w.webp"
+  },
+  {
+   "series": "ALURO-C12",
+   "price_group": "8+",
+   "category": "metal",
+   "description": "Front mit Aluminiumblechbeschichtung Beidseitig 0,8 mm stark in eloxierter Farbausführung. Träger MDF umlaufend mit materialgleicher, gefaster Aluminiumkante",
+   "colours": [
+    "oxid silver",
+    "oxid bronze",
+    "oxid titan"
+   ],
+   "features": [
+    "Frontstärke nur 12 mm",
+    "nicht mit 35° Schrägkante erhältlich"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-aluro-c12.jpg",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-aluro-c12.jpg"
+  },
+  {
+   "series": "KERA",
+   "price_group": "8+",
+   "category": "ceramic",
+   "description": "Keramikfront im Verbund Trägermaterial ist eine 16 mm starke, melaminbeschichtete Spanplatte, die mit einer ca. 3,5 mm starken Keramik verklebt ist. Die Rückseite ist farblich angepasst. Die Frontkanten sind umseitig mit original Keramikstreifen belegt und entlang der Kanten gefast.",
+   "colours": [
+    "pamir",
+    "mares",
+    "cordillera",
+    "nasca",
+    "iguazu"
+   ],
+   "features": [],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-kera.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-kera.webp"
+  },
+  {
+   "series": "ROCCA",
+   "price_group": "8+",
+   "category": "stone",
+   "description": "Natursteinfront im Verbund Trägermaterial ist eine ca. 8 mm starke melaminbeschichtete CDF-Platte, die mit einem 12 mm starken Naturstein verklebt wird. Die Frontkanten sind umseitig mit original Naturstein belegt und entlang der Kanten gefast.",
+   "colours": [
+    "taj mahal",
+    "white fantasy",
+    "nero_san_marcos",
+    "steel gray",
+    "nero assoluto",
+    "negresco",
+    "breccia imperiale",
+    "black musk"
+   ],
+   "features": [
+    "Analytik",
+    "Optimierung",
+    "Cookies",
+    "Referrer-URL",
+    "Besuchte Unterseiten",
+    "Häufigkeit und Dauer der Unterseitenbesuche",
+    "Art. 6 (1) (a) GDPR",
+    "Referrer-URL",
+    "Besuchte Unterseiten",
+    "Häufigkeit und Dauer der Unterseitenbesuche",
+    "Karten anzeigen",
+    "Geokodierung",
+    "Routen berechnen & anzeigen",
+    "Referrer-URL",
+    "IP Adresse",
+    "Videos anzeigen",
+    "Cookies",
+    "Art. 6 (1) (a) GDPR"
+   ],
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_farben_fronten-rocca.webp",
+   "file": "source/kitchen/materials/fronts/leicht_kuechen_farben_fronten-rocca.webp"
+  }
+ ],
+ "carcass": [
+  {
+   "name": "platin",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_Korpusausfuehrung-platin.jpg",
+   "file": "source/kitchen/materials/carcass/leicht_kuechen_Korpusausfuehrung-platin.jpg"
+  },
+  {
+   "name": "carbongrau",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2024/09/leicht_kuechen_Korpusausfuehrung-carbongrau.jpg",
+   "file": "source/kitchen/materials/carcass/leicht_kuechen_Korpusausfuehrung-carbongrau.jpg"
+  }
+ ],
+ "worktops_xxl_keramik": [
+  {
+   "name": "VS 6041p / 6042 ice",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs6042_ice_pure.jpg",
+   "file": "source/kitchen/materials/worktops/vs6042_ice_pure.jpg"
+  },
+  {
+   "name": "VS6084 bianco.calacatta",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6084_bianco.calacatta_MARMOR-e1534856745303.jpg",
+   "file": "source/kitchen/materials/worktops/VS6084_bianco.calacatta_MARMOR-e1534856745303.jpg"
+  },
+  {
+   "name": "VS6091r piombo.beton",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6091_piombo.beton_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6091_piombo.beton_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6002 cement",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6002_cement_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6002_cement_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6085 / VS6185s  basalt.dark",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6085_basalt.dark_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6085_basalt.dark_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6001 black",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6001_black_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6001_black_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6089 / VS6189g basalt.white",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6089_basalt.white_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6089_basalt.white_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6013 beige",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6013_beige_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6013_beige_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6066 crema.marfil",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6066_crema.marfil_MARMOR-e1534856641282.jpg",
+   "file": "source/kitchen/materials/worktops/VS6066_crema.marfil_MARMOR-e1534856641282.jpg"
+  },
+  {
+   "name": "VS6099p / VS6100 pulpis.brown",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs6099_poliert_marmor-e1534849123784.jpg",
+   "file": "source/kitchen/materials/worktops/vs6099_poliert_marmor-e1534849123784.jpg"
+  },
+  {
+   "name": "VS 6043 / 6044 nero",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs6044_nero_pure.jpg",
+   "file": "source/kitchen/materials/worktops/vs6044_nero_pure.jpg"
+  },
+  {
+   "name": "VS138 old.snow",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs138-old-snow-pure-e1534856843982.jpg",
+   "file": "source/kitchen/materials/worktops/vs138-old-snow-pure-e1534856843982.jpg"
+  },
+  {
+   "name": "VS021 ivory",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS021_ivory_PURE.jpg",
+   "file": "source/kitchen/materials/worktops/VS021_ivory_PURE.jpg"
+  },
+  {
+   "name": "VS016 pearl",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS016_pearl_PURE.jpg",
+   "file": "source/kitchen/materials/worktops/VS016_pearl_PURE.jpg"
+  },
+  {
+   "name": "VS020 light.chocolate",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs020light-chocolatepure-j-e1534838926505.jpg",
+   "file": "source/kitchen/materials/worktops/vs020light-chocolatepure-j-e1534838926505.jpg"
+  },
+  {
+   "name": "VS017 smoke",
+   "collection": "PURE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS017-smoke-PURE.jpg",
+   "file": "source/kitchen/materials/worktops/VS017-smoke-PURE.jpg"
+  },
+  {
+   "name": "VS6092r piombo.sand",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6092_piombo.sand_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6092_piombo.sand_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6087 / VS6187s basalt.beige",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6087_basalt.beige_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6087_basalt.beige_CONCRETE.jpg"
+  },
+  {
+   "name": "VS181 new.cement",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS181_new-cement_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS181_new-cement_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6095 pietra.cement",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6095_pietra.cement_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6095_pietra.cement_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6088 basalt.grey",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6088_basalt.grey_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6088_basalt.grey_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6086 / VS6186s basalt.brown",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6086_basalt.brown_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6086_basalt.brown_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6093 piombo.lava",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6093_piombo.lava_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6093_piombo.lava_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6090r piombo.rock",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6090_piombo.rock_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6090_piombo.rock_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6096 pietra.dark",
+   "collection": "CONCRETE",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6096_pietra.dark_CONCRETE.jpg",
+   "file": "source/kitchen/materials/worktops/VS6096_pietra.dark_CONCRETE.jpg"
+  },
+  {
+   "name": "VS6030 calacatta",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6030_calacatta_MARMOR-e1534856621400.jpg",
+   "file": "source/kitchen/materials/worktops/VS6030_calacatta_MARMOR-e1534856621400.jpg"
+  },
+  {
+   "name": "VS6070 vena.oro",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6070_vena.oro_MARMOR-e1534856679822.jpg",
+   "file": "source/kitchen/materials/worktops/VS6070_vena.oro_MARMOR-e1534856679822.jpg"
+  },
+  {
+   "name": "VS6026 thassos",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6026_thassos_MARMOR-e1534856581332.jpg",
+   "file": "source/kitchen/materials/worktops/VS6026_thassos_MARMOR-e1534856581332.jpg"
+  },
+  {
+   "name": "VS6074 estremoz.creme",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6074_estremoz.creme_MARMOR-e1534856706287.jpg",
+   "file": "source/kitchen/materials/worktops/VS6074_estremoz.creme_MARMOR-e1534856706287.jpg"
+  },
+  {
+   "name": "VS6072 agate.gold",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6072_agate.gold_MARMOR-e1534856693815.jpg",
+   "file": "source/kitchen/materials/worktops/VS6072_agate.gold_MARMOR-e1534856693815.jpg"
+  },
+  {
+   "name": "VS6068 travertin.classic",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS6068_travertin.classic_MARMOR-e1534856659985.jpg",
+   "file": "source/kitchen/materials/worktops/VS6068_travertin.classic_MARMOR-e1534856659985.jpg"
+  },
+  {
+   "name": "VS6197p / VS6198 pulpis.bronze",
+   "collection": "MARMOR",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs6197-6198-pulpis-bronze-marmor-e1534849098662.jpg",
+   "file": "source/kitchen/materials/worktops/vs6197-6198-pulpis-bronze-marmor-e1534849098662.jpg"
+  },
+  {
+   "name": "VS237 white",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs237-white-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs237-white-patina.jpg"
+  },
+  {
+   "name": "VS067 pearl",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs067-pearl-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs067-pearl-patina.jpg"
+  },
+  {
+   "name": "VS066 cream",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs066-cream-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs066-cream-patina.jpg"
+  },
+  {
+   "name": "VS170 grey",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs170-grey-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs170-grey-patina.jpg"
+  },
+  {
+   "name": "VS068 coffee",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs068-coffee-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs068-coffee-patina.jpg"
+  },
+  {
+   "name": "VS203 ore.brown",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS203_ore-brown_PATINA.jpg",
+   "file": "source/kitchen/materials/worktops/VS203_ore-brown_PATINA.jpg"
+  },
+  {
+   "name": "VS204 ore.dark",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS204_ore-dark_PATINA.jpg",
+   "file": "source/kitchen/materials/worktops/VS204_ore-dark_PATINA.jpg"
+  },
+  {
+   "name": "VS202 ore.dim",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS202_ore-dim_PATINA.jpg",
+   "file": "source/kitchen/materials/worktops/VS202_ore-dim_PATINA.jpg"
+  },
+  {
+   "name": "VS069 black",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2018/08/vs069-black-patina.jpg",
+   "file": "source/kitchen/materials/worktops/vs069-black-patina.jpg"
+  },
+  {
+   "name": "VS205 ore.deep",
+   "collection": "PATINA",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS205_ore-deep_PATINA.jpg",
+   "file": "source/kitchen/materials/worktops/VS205_ore-deep_PATINA.jpg"
+  },
+  {
+   "name": "VS100 calizia.beige",
+   "collection": "SUMMER",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS100_calizia-beige_SUMMER.jpg",
+   "file": "source/kitchen/materials/worktops/VS100_calizia-beige_SUMMER.jpg"
+  },
+  {
+   "name": "VS161 new.bruno.marrone",
+   "collection": "SUMMER",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS161_new.bruno-marrone_SUMMER.jpg",
+   "file": "source/kitchen/materials/worktops/VS161_new.bruno-marrone_SUMMER.jpg"
+  },
+  {
+   "name": "VS135 calizia.negro",
+   "collection": "SUMMER",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS135_calizia-negro_SUMMER.jpg",
+   "file": "source/kitchen/materials/worktops/VS135_calizia-negro_SUMMER.jpg"
+  },
+  {
+   "name": "VS136 calizia.gris",
+   "collection": "SUMMER",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS136_calizia-gris_SUMMER.jpg",
+   "file": "source/kitchen/materials/worktops/VS136_calizia-gris_SUMMER.jpg"
+  },
+  {
+   "name": "VS339 bluestone",
+   "collection": "SUMMER",
+   "image": "https://www.boehm-interieur.com/wp-content/uploads/2017/02/VS339_SUMMER.jpg",
+   "file": "source/kitchen/materials/worktops/VS339_SUMMER.jpg"
+  }
+ ]
+}
