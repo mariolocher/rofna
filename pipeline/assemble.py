@@ -88,7 +88,7 @@ add_room('DT','Du/WC',wc,5.70)
 add_room('DT','Lounge',dtm&(1-wc)&(1-sv)&(1-rect_mask((0.3,7.0,2.6,8.9))),5.70,'Glass partitions read from plan lines (not dimensioned)')
 add_room('DT','Abstellraum',rect_mask((0.3,8.9,3.6,11.9)),5.70)
 ter=rect_mask((8.45,0.4,15.1,11.9))|rect_mask((3.6,8.9,8.45,11.9))
-add_room('DT','Dachterrasse',ter,5.70,'Largely under the roof; two roof cut-outs (4.16 m) open to the sky')
+add_room('DT','Dachterrasse',ter,5.70,'Largely under the roof; two roof cut-outs (4.50 m) open to the sky')
 # slabs: footprint per level
 fp={}
 for lv in ['UG','EG','OG','DG']:

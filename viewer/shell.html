@@ -62,6 +62,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .card .note{font-size:12.5px;color:var(--mute);margin-top:8px}
 .card .go{margin-top:10px;border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 12px;font-weight:600;font-size:13.5px}
 .card .x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:20px;color:var(--mute);width:34px;height:34px}
+.sun{padding:8px 0}.sun label{display:flex;justify-content:space-between;font-size:14px}.sun b{font-weight:650;font-variant-numeric:tabular-nums}.sun input{width:100%;margin:8px 0 0;accent-color:var(--ink)}
 .hud{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top,0px));background:var(--panel);border-radius:12px;padding:7px 12px;font-size:13px;display:none;white-space:nowrap}
 .hud b{font-weight:650}
 #joy{position:fixed;left:22px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:rgba(30,31,29,.28);border:1.5px solid rgba(255,255,255,.45);display:none;touch-action:none}
@@ -93,8 +94,18 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div class="row">Ceilings and upper floors<button class="sw" role="switch" data-k="ceilings" aria-checked="true" aria-label="Ceilings"></button></div>
   <div class="row">Roof<button class="sw" role="switch" data-k="roof" aria-checked="true" aria-label="Roof"></button></div>
   <div class="row">Evening light<button class="sw" role="switch" data-k="evening" aria-checked="false" aria-label="Evening light"></button></div>
+  <div class="row">Room lights by day<button class="sw" role="switch" data-k="lamps" aria-checked="true" aria-label="Room lights by day"></button></div>
+  <div class="row">Pink cherry tree<button class="sw" role="switch" data-k="treeP" aria-checked="true" aria-label="Pink cherry tree"></button></div>
+  <div class="row">White cherry tree<button class="sw" role="switch" data-k="treeW" aria-checked="true" aria-label="White cherry tree"></button></div>
+  <div class="row">Quality<div class="chips" data-k="quality"><button data-v="auto" aria-pressed="true">Auto</button><button data-v="high">High</button><button data-v="light">Light</button></div></div>
+  <h2>Sun</h2>
+  <div class="sun"><label for="sunDay">Date <b id="sunDayV"></b></label><input type="range" id="sunDay" min="1" max="365" step="1"></div>
+  <div class="sun"><label for="sunTime">Time <b id="sunTimeV"></b></label><input type="range" id="sunTime" min="5" max="22" step="0.25"></div>
+  <div class="row"><span id="sunInfo"></span><div class="chips" id="sunDays"><button data-d="172">21 June</button><button data-d="80">21 March</button><button data-d="355">21 Dec</button></div></div>
+  <p class="key">Orientation <span class="tag doc">Plan</span> from the north arrow: the valley side faces 238° (west-south-west). Mountains and neighbouring houses are not modelled, so the real sun arrives later and leaves earlier, especially in winter. A design aid, not a daylight study.</p>
   <h2>Material variants</h2>
   <div class="row">Oak floor<div class="chips" data-k="oak"><button data-v="smoked" aria-pressed="true">Smoked</button><button data-v="natural">Natural</button></div></div>
+  <div class="row">Cheminée in the OG living room<button class="sw" role="switch" data-k="chem" aria-checked="true" aria-label="Cheminée in the OG living room"></button></div>
   <div class="row">Kitchen fronts<div class="chips" data-k="fronts"><button data-v="greige" aria-pressed="true">Greige</button><button data-v="walnut">Walnut</button></div></div>
   <div class="row">Facade<div class="chips" data-k="facade"><button data-v="current" aria-pressed="true">Current</button><button data-v="white">White</button></div></div>
   <h2>Rooms</h2>
@@ -103,10 +114,12 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <ol class="oq">
     <li>Stair: the plans say “Treppe siehe Spezialplan”. The U-stair with 4 winders shown here is fitted into the documented 1.94 × 2.50 m stair box.</li>
     <li>Height datum: plans state ±0.00 = 923.35, the sections 923.65. Roof and terrain use 923.65.</li>
-    <li>No roof plan. Roof built from the sections: ridge +10.36, pitches 33.6° (valley) and 19.9° (slope), two 4.16 m cut-outs read from the south-west façade.</li>
+    <li>No roof plan. Roof built from the sections: ridge +10.36, pitches 33.6° (valley) and 19.9° (slope), two 4.50 m cut-outs per DT plan.</li>
     <li>DT and DG sheets are marked Vorabzug; DT fireplace position is marked “noch genau zu definieren”.</li>
-    <li>UG split level: the link between −6.45 and the −5.57 stair landing and −5.75 Keller/GIM is not drawn.</li>
+    <li>UG: steps, landing and floor heights follow the plan and section B-B. Window ug-4 in the GIM has no height in the plans; the height shown is assumed.</li>
     <li>Balcony outlines are simplified; documented areas (OG 59.31, DG 48.15 m²) are larger than modelled.</li>
+    <li>The DG balcony is shown at half the planned projection on the south-west side (your change, for more sun on the OG); the south-east side is 2.60 m. The corner posts stay in place and now stand clear of the slab; the engineer needs to confirm how the shorter slab is supported.</li>
+    <li>Sunlight uses the plan’s north arrow and real sun positions, but no mountains, neighbouring houses or blinds. Lamp positions and brightness are my assumption.</li>
     <li>Door leaves and swing directions are not modelled; openings and frames are.</li>
     <li>DT pool rim height and the glass partitions around the lounge are read from plan lines without dimensions.</li>
   </ol>
@@ -159,6 +172,15 @@ window.UI=(function(){
   more.onclick=()=>{ const o=!sheet.classList.contains('open'); sheet.classList.toggle('open',o); more.setAttribute('aria-expanded',o); more.textContent=o?'Close':'Layers'; };
   $$('.sw').forEach(s=>s.onclick=()=>{ const v=s.getAttribute('aria-checked')!=='true'; s.setAttribute('aria-checked',v); H.set(s.dataset.k,v); });
   $$('.chips').forEach(ch=>ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{ press([...ch.querySelectorAll('button')],b); H.set(ch.dataset.k,b.dataset.v); }));
+  // sun: date + local time; moving a slider leaves the fixed "Evening light" state
+  const sd=$('#sunDay'), st=$('#sunTime'), ev=$('.sw[data-k="evening"]'), DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+  function sunUI(){ const t=H.S.time, d=new Date(Date.UTC(2027,0,H.S.day)), p=H.sun();
+    sd.value=H.S.day; st.value=t; $('#sunDayV').textContent=d.getUTCDate()+' '+d.toLocaleString('en',{month:'long',timeZone:'UTC'}); $('#sunTimeV').textContent=Math.floor(t)+':'+String(Math.round(t%1*60)).padStart(2,'0');
+    $('#sunInfo').textContent=p.evening?'Evening light is on':p.alt<0?'Sun below the horizon':`Sun ${Math.round(p.alt)}° high, from ${DIR[Math.round(p.az/22.5)%16]}`;
+    $$('#sunDays button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===H.S.day)); }
+  function sunSet(k,v){ H.set(k,+v); H.set('evening',false); ev.setAttribute('aria-checked','false'); sunUI(); }
+  sd.oninput=()=>sunSet('day',sd.value); st.oninput=()=>sunSet('time',st.value);
+  $$('#sunDays button').forEach(b=>b.onclick=()=>sunSet('day',b.dataset.d)); ev.addEventListener('click',sunUI); sunUI();
   const rl=$('#rooms'); const seen=new Set();
   H.ORDER.slice().reverse().forEach(lv=>{
     const rs=H.M.rooms.filter(r=>r.level===lv && !/Lift|Schacht|Nische/.test(r.name)); if(!rs.length) return;

@@ -17,6 +17,7 @@ pipeline/  PDF -> data/model.json
   model.py     exterior openings (band scan of the 12.60×9.00 main block), room components, area match to plan BF values
   assemble.py  room names/finishes/levels (NAMES, BFD, finish()), slabs, garages, terraces, DT rooms, terrain grid
   extras.py    manual fixes (annex Geräteräume, stray UG bollards)
+  ug.py        UG split level, room names, doors (read by hand from plan + sections)
 viewer/    shell.html (UI, CSS, UI object) · app.js (engine) · design.js (furniture/fixtures via window.__buildDesign)
 tools/     build_html.py (inline -> dist) · screenshot.py · walk_test.py
 data/      model.json (viewer input), model_raw.json, previews/
@@ -39,21 +40,41 @@ Headless tests need Chromium with SwiftShader; set `CHROME=/path/to/chrome` if P
 
 ## Key modelled decisions (assumptions unless noted)
 - Stair: U-stair with 4 winders in box x 0.48–2.42, z 4.5–7.0, centre wall x 1.43–1.53 (plan says "Treppe siehe Spezialplan" – missing). `buildStair()` in app.js.
-- Roof: asymmetric gable, ridge along x at z 5.69, top +10.36; NE pitch 19.9°, SW 33.6° (documented pitches); cut-outs x 3.60–7.66 and 9.50–13.66 for z > 8.8. `RF` in app.js. Datum 923.65 (sections) vs 923.35 (plans) conflict unresolved.
+- Roof: asymmetric gable, ridge along x at z 5.69, top +10.36; NE pitch 19.9°, SW 33.6° (documented pitches); cut-outs x 3.70–8.20 and 9.70–14.20 (DT plan chain) for z > 8.8 (plan dashes them from z 7.56, the part above the lounge as "Dachöffnung Glas-Metall"; not modelled); glass railing only inside the cut-outs. `RF` in app.js. Datum 923.65 (sections) vs 923.35 (plans) conflict unresolved.
 - Window sills/heads from FST/FBR labels where matched, else defaults (see `HEAD` in model.py). Door leaves omitted; frames only.
 - DT windows (FST/FBR blank on DT) set in extras.py from the plan's width/height chain + elevations: dt-1 2× NE 4.00×0.50 sill 1.45; dt-5 NW 0.60×0.60 sill 1.50; dt-4 NW stair 3.03×1.90 sill 1.16 (2×2 panes); dt-3 lounge→terrace 4.50×2.635, 4 sliding panels. Openings may carry `mul` (mullion count) / `tr` (transom height). The fixed light above dt-3 (to ~3.24, SW elevation) and the "Dachöffnung Glas-Metall" are not modelled.
-- OG kitchen per plan + reference image: north run x 7.30–12.12 (K 7777 B, larder, Taj Mahal backsplash + walnut glass cabinets, oven column ESW 7010 / H 7840 / DGC 7840), island x 8.93–12.13 (3.20 m, owner) z 2.28–3.33 (KMDA 7876, brass sink/tap, LED plinth). FNS 4782 freezer in Spensa, black-steel glass door.
+- OG kitchen: sizes from the Holzin drawings (`source/kitchen/k_OG/Ansicht-*.pdf`, Grundriss): north run after Ansicht A, print 26.11.2026: x 7.40–12.20 (50 | 600 larder | 600 fridge | 19 | 3×760 niche with three glass flaps 1.52–2.04 | 2×600 ovens side by side | 51), top panel 2.07, wall free above, island x 9.00–12.20, z 2.40–3.60. Look of the whole room (green corner sofa, stone table, shell chairs, brass bar lamp, ceiling LED lines, sheer curtains, painting) after the owner's `kitchen_haupt_img.jpeg` (2026-12-19). Table direction as on the plan. Fireplace = switch `S.chem` (layers `chem`/`chemG`; flue, DT shaft and chimney `flue`/`fluecap`; always shown in Plan). FNS 4782 freezer in Spensa, light sliding door.
+- UG split level (`pipeline/ug.py`, runs last, repeatable): Gang −6.45, five steps z 7.04–6.00 up to the landing −5.57 (Treppenhaus), Keller door one step down to −5.75, GIM through the Keller. Openings may carry `base` (own floor height). Keller shelves/wine rack, gym equipment and the height of window ug-4 are assumptions.
+- OG Sep. WC after `source/bad_gast/Seamless White Wall Bathroom.png` (owner, 2026-12-25; replaces the earlier *Modern Minimalist Bathroom Retreat* look): 20 cm installation wall, WC x 0.90 and basin x ~1.95 per plan. Light warm stone-look porcelain 120×120 (`MAT.STONEG`, joints at x 1.25 / height 1.40) on the installation wall and floor, other walls white; fluted walnut floating vanity x 1.36–2.47 with cream stone top, round vessel basin, brushed bronze mixer/flush plate/hook/paper holder, round backlit mirror, LED under the vanity, textured painting on the W wall (`MAT.ARTW`), recessed downlight. Sizes/heights assumed.
+- Sill/lintel pieces in EG/OG/DG are flush with the inner wall face (`INNER` in app.js); the concrete recess is ~10 cm wider than each window (plan).
+- `S.lamps` = room lights by day (Designed only). Glow materials: `GLOWL` (LED line wash), `HALO` (round mirror), `SCONE` (wall light); soft shapes: `rbox`, `lathe`, `tube`, `surf` in design.js.
 - EG rental galley: KMDA 7676, H 7860, KFN 7844 C, G 27658.
 - Fireplaces: OG black 3-sided wood (closed side east = proposal); DT gas at sketched position (plan: location still open).
 
-- Look: exterior wall faces white render (`extFaceFn` in app.js), slab undersides outside the main block (balconies) timber `MAT.SOFFIT`, garage doors timber (assumed design). OG island runs flush to the east wall (x 12.15).
+- Look: exterior wall faces white render (`extFaceFn` in app.js), slab undersides outside the main block (balconies) timber `MAT.SOFFIT`, garage doors timber (assumed design). OG island runs flush to the east wall (x 12.20).
+- Cherry trees: one layer and switch each (`S.treeP` pink, `S.treeW` white); they cast shadows and dim the daylight only when shown.
+
+## Light (viewer/app.js)
+- Linear light + exposure + ACES; material colours stay authored as display colours. Exposure adapts in walk mode, outdoor areas seen from a room keep their own (`uExpO`).
+- Sun: `sunAt(day,time)` for Tomils, CET/CEST. Orientation from the plan's north arrows (site plan p.1, OG p.5): plan +x = bearing 148.2°, valley façade = 238.2° (`SITE.bx`). `S.day`/`S.time`; `S.evening` is a fixed dusk state. Default 21 April 15:00.
+- One sun shadow map (`sunMap`, redrawn only when sun/level/state changes). Glass layers (`glass` = building, `glassD` = furniture, hidden in Plan) cast none.
+- `bakeLight()` on load (~0.7 s): 0.4 m grid with sky visibility (64 directions), bounce and lamp light (every `MAT.EMIS`/`MAT.FIRE` surface is a lamp, blocked by walls in plan). New EMIS geometry lights the room automatically.
+- Contact shading (half-size SSAO on Retina) and `QL` quality steps; Auto steps down on slow devices.
+
+## Materials and reflections (viewer/app.js)
+- Patterns are computed in the fragment shader, no image textures. `n2(p,k)` / `fbm(p,k)`: `k` = pattern scale in cells per metre, used to fade detail below pixel size. **Never call `dFdx`/`fwidth` inside a material branch** (30x slower); use `PX`/`PU`, taken once in `main()`.
+- Roughness / reflectance / metal per material: the `ro,f0,me` line in `main()`. Relief via `hb` (height in metres), only for rough materials (relief + reflections gives dotted edges).
+- `MAT.WALH` = walnut with horizontal grain, `MAT.GLOSS` = black glass (ovens, hobs, TVs), `MAT.MIRROR` = mirror face (found by `collectMirrors()`).
+- `envUpdate()` = reflection image per room, `mirrorUpdate()` = planar image of the nearest mirror; both walk mode + High only. All passes go through `scene()`.
 
 ## Owner's specifications (source of truth for design layer)
 Flooring: hallways/stairs/bathrooms/terraces light beige-grey ceramic; rooms incl. living & kitchen smoked oak. Kitchen: follow plan, Miele offers in `source/`, Taj Mahal quartzite island, style of `ref_kitchen.png`. Bathrooms: colours of `ref_bathroom.jpeg` (limewash, travertine ivory, smoked walnut, matt black), walk-in showers, wall-hung WCs. GIM = home gym in dark colours. EG furnished as rental for one person, materials like OG.
 
+- DG balcony (owner, 2026-12-19): **SW side at half the plan projection** for more sun on the OG, 2.55 -> 1.275 m (edge z 10.275); **SE side 2.60 m** (edge x 15.20; briefly halved, then reverted by owner). `DGB` in app.js overrides the slabs/room from model.json. Corner posts unchanged (carry DT), now clear of the slab; support to be checked by the engineer.
+
 ## Known gaps / good next steps
-- Balcony outlines smaller than documented BF (OG 59.31, DG 48.15 m²). OG SE strip x 13.1–16.3, z 2.9–9.0 now added (1 m wider than DG per owner) in app.js (assumed, wraps the SE side); DG SE strip x 13.1–15.3, z 2.9–9.0 (assumed) added too.
-- UG −6.45 ↔ −5.57/−5.75 connection not drawn; several UG room names merged/uncertain (NAMES['UG']).
+- Balcony outlines smaller than documented BF (OG 59.31, DG 48.15 m²). OG SE strip x 13.1–16.3, z 2.9–9.0 now added (1 m wider than DG per owner) in app.js (assumed, wraps the SE side); DG SE strip (assumed) added too, now 2.60 m wide, see `DGB` above.
+- The three steel columns "Orso Ø159" at the OG windows (also on DT) are in the plan but not modelled.
 - Some interior "openings" are false positives from the gap scan (filtered: width > 1.35 m or inside stair box).
 - Needed from architect: stair special plan, roof plan, DT final (Vorabzug), datum confirmation.
 

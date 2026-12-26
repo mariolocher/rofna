@@ -1,0 +1,82 @@
+# Rofna house – 3D walkthrough
+
+Interactive, walkable 3D model of a planned multi-family house (Neubau MFH, Parz. 4248, Rofna, Tomils), reconstructed from the architect's ArchiCAD PDF plan set (29.08.2026, 1:100) and furnished with the owner's design choices. Output is one self-contained HTML file (`dist/rofna-house.html`) that runs in any browser and is also published as a claude.ai artifact.
+
+## Ground rules
+- **Do not invent architecture.** Geometry comes from the PDF vectors. Anything not in the plans must be labelled as an assumption in the UI (room-card tags *Plan / You / Assumed*, and the "Open questions" list in `viewer/shell.html`).
+- Two states must keep working: **Plan** (bare architecture) and **Designed** (finishes + furniture).
+- The viewer is **raw WebGL1, no three.js, no external scripts** (Google Fonts only). Keep it that way so the single HTML file stays self-contained and publishable. No `fetch` of local files – the model is inlined at build time.
+- The owner communicates in English; plan labels are Swiss German – keep room names as on the plans.
+
+## Layout
+```
+source/    plan set PDF, two Miele offers (OG main kitchen, EG rental kitchen), kitchen + bathroom reference images
+pipeline/  PDF -> data/model.json
+  build.py     extracts filled wall polygons by fill colour + window height labels (FST/FBR); defines constants
+  open.py      detects door/window gaps by scanning from wall ends
+  model.py     exterior openings (band scan of the 12.60×9.00 main block), room components, area match to plan BF values
+  assemble.py  room names/finishes/levels (NAMES, BFD, finish()), slabs, garages, terraces, DT rooms, terrain grid
+  extras.py    manual fixes (annex Geräteräume, stray UG bollards)
+viewer/    shell.html (UI, CSS, UI object) · app.js (engine) · design.js (furniture/fixtures via window.__buildDesign)
+tools/     build_html.py (inline -> dist) · screenshot.py · walk_test.py
+data/      model.json (viewer input), model_raw.json, previews/
+```
+Commands: `make all` (pipeline + html), `make html` (after editing viewer/*), `make shots`, `make test`.
+Headless tests need Chromium with SwiftShader; set `CHROME=/path/to/chrome` if Playwright's bundled one isn't installed. Screenshots are read via `canvas.toDataURL` (page screenshots time out under SwiftShader); `window.__paused=true` + `HOUSE.step()` renders single frames.
+
+## Coordinates and levels
+- Plan units: 1 m = 28.3465 pt. Origin = outer NW/NE corner of the main block (pt X0=180.685, Y0=239.658); all floor pages share it.
+- World: `x` = plan right, `z` = plan down (towards SW / street / valley), `y` = up, metres relative to OG ±0.00.
+- Main block 12.60 × 9.00 m outside; annex (Geräteraum) to x≈15.3; UG garages to z≈17.2; street at z≈19.
+
+| Level | FFL | Ceiling (underside next slab) |
+|---|---|---|
+| UG | −6.45 (Keller/GIM −5.75, stair landing −5.57) | −3.15 |
+| EG | −2.75 (rental unit) | −0.40 |
+| OG | ±0.00 (main living) | +2.40 |
+| DG | +2.82 (bedrooms) | +5.17 |
+| DT | +5.70 (lounge + roof terrace) | pitched roof |
+
+## Key modelled decisions (assumptions unless noted)
+- Stair: U-stair with 4 winders in box x 0.48–2.42, z 4.5–7.0, centre wall x 1.43–1.53 (plan says "Treppe siehe Spezialplan" – missing). `buildStair()` in app.js.
+- Roof: asymmetric gable, ridge along x at z 5.69, top +10.36; NE pitch 19.9°, SW 33.6° (documented pitches); cut-outs x 3.70–8.20 and 9.70–14.20 (DT plan chain) for z > 8.8 (plan dashes them from z 7.56, the part above the lounge as "Dachöffnung Glas-Metall"; not modelled); glass railing only inside the cut-outs. `RF` in app.js. Datum 923.65 (sections) vs 923.35 (plans) conflict unresolved.
+- Window sills/heads from FST/FBR labels where matched, else defaults (see `HEAD` in model.py). Door leaves omitted; frames only.
+- DT windows (FST/FBR blank on DT) set in extras.py from the plan's width/height chain + elevations: dt-1 2× NE 4.00×0.50 sill 1.45; dt-5 NW 0.60×0.60 sill 1.50; dt-4 NW stair 3.03×1.90 sill 1.16 (2×2 panes); dt-3 lounge→terrace 4.50×2.635, 4 sliding panels. Openings may carry `mul` (mullion count) / `tr` (transom height). The fixed light above dt-3 (to ~3.24, SW elevation) and the "Dachöffnung Glas-Metall" are not modelled.
+- OG kitchen: sizes from the Holzin drawings (`source/kitchen/k_OG/Ansicht-*.pdf`, Grundriss): north run x 7.40–12.20 (52 | 600 larder | 600 fridge | 3×765 niche with three glass flap cabinets | 2×600 ovens side by side | 53), island x 9.00–12.20, z 2.40–3.60. Look of the whole room (green corner sofa, stone table, shell chairs, brass bar lamp, ceiling LED lines, sheer curtains, painting) after the owner's `kitchen_haupt_img.jpeg` (2026-12-19). Table direction as on the plan. Fireplace kept (in plan, not in the picture). FNS 4782 freezer in Spensa, light sliding door.
+- OG Sep. WC after `source/bad_gast/Modern Minimalist Bathroom Retreat.png`: 20 cm installation wall, WC x 0.90 and basin x ~1.9 per plan; wall recess beside the window in the picture is not in the plan, so not built.
+- Sill/lintel pieces in EG/OG/DG are flush with the inner wall face (`INNER` in app.js); the concrete recess is ~10 cm wider than each window (plan).
+- `S.lamps` = room lights by day (Designed only). Glow materials: `GLOWL` (LED line wash), `HALO` (round mirror), `SCONE` (wall light); soft shapes: `rbox`, `lathe`, `tube`, `surf` in design.js.
+- EG rental galley: KMDA 7676, H 7860, KFN 7844 C, G 27658.
+- Fireplaces: OG black 3-sided wood (closed side east = proposal); DT gas at sketched position (plan: location still open).
+
+- Look: exterior wall faces white render (`extFaceFn` in app.js), slab undersides outside the main block (balconies) timber `MAT.SOFFIT`, garage doors timber (assumed design). OG island runs flush to the east wall (x 12.20).
+
+## Light (viewer/app.js)
+- Linear light + exposure + ACES; material colours stay authored as display colours. Exposure adapts in walk mode, outdoor areas seen from a room keep their own (`uExpO`).
+- Sun: `sunAt(day,time)` for Tomils, CET/CEST. Orientation from the plan's north arrows (site plan p.1, OG p.5): plan +x = bearing 148.2°, valley façade = 238.2° (`SITE.bx`). `S.day`/`S.time`; `S.evening` is a fixed dusk state. Default 21 April 15:00.
+- One sun shadow map (`sunMap`, redrawn only when sun/level/state changes). Glass layers (`glass` = building, `glassD` = furniture, hidden in Plan) cast none.
+- `bakeLight()` on load (~0.7 s): 0.4 m grid with sky visibility (64 directions), bounce and lamp light (every `MAT.EMIS`/`MAT.FIRE` surface is a lamp, blocked by walls in plan). New EMIS geometry lights the room automatically.
+- Contact shading (half-size SSAO on Retina) and `QL` quality steps; Auto steps down on slow devices.
+
+## Materials and reflections (viewer/app.js)
+- Patterns are computed in the fragment shader, no image textures. `n2(p,k)` / `fbm(p,k)`: `k` = pattern scale in cells per metre, used to fade detail below pixel size. **Never call `dFdx`/`fwidth` inside a material branch** (30x slower); use `PX`/`PU`, taken once in `main()`.
+- Roughness / reflectance / metal per material: the `ro,f0,me` line in `main()`. Relief via `hb` (height in metres), only for rough materials (relief + reflections gives dotted edges).
+- `MAT.WALH` = walnut with horizontal grain, `MAT.GLOSS` = black glass (ovens, hobs, TVs), `MAT.MIRROR` = mirror face (found by `collectMirrors()`).
+- `envUpdate()` = reflection image per room, `mirrorUpdate()` = planar image of the nearest mirror; both walk mode + High only. All passes go through `scene()`.
+
+## Owner's specifications (source of truth for design layer)
+Flooring: hallways/stairs/bathrooms/terraces light beige-grey ceramic; rooms incl. living & kitchen smoked oak. Kitchen: follow plan, Miele offers in `source/`, Taj Mahal quartzite island, style of `ref_kitchen.png`. Bathrooms: colours of `ref_bathroom.jpeg` (limewash, travertine ivory, smoked walnut, matt black), walk-in showers, wall-hung WCs. GIM = home gym in dark colours. EG furnished as rental for one person, materials like OG.
+
+- DG balcony (owner, 2026-12-19): **SW side at half the plan projection** for more sun on the OG, 2.55 -> 1.275 m (edge z 10.275); **SE side 2.60 m** (edge x 15.20; briefly halved, then reverted by owner). `DGB` in app.js overrides the slabs/room from model.json. Corner posts unchanged (carry DT), now clear of the slab; support to be checked by the engineer.
+
+## Known gaps / good next steps
+- Balcony outlines smaller than documented BF (OG 59.31, DG 48.15 m²). OG SE strip x 13.1–16.3, z 2.9–9.0 now added (1 m wider than DG per owner) in app.js (assumed, wraps the SE side); DG SE strip (assumed) added too, now 2.60 m wide, see `DGB` above.
+- UG −6.45 ↔ −5.57/−5.75 connection not drawn; several UG room names merged/uncertain (NAMES['UG']).
+- Some interior "openings" are false positives from the gap scan (filtered: width > 1.35 m or inside stair box).
+- Needed from architect: stair special plan, roof plan, DT final (Vorabzug), datum confirmation.
+
+## Kitchen studio (separate tool, `dist/kitchen-studio.html`)
+Restyle the two kitchens (OG main, EG rental galley) with LEICHT surfaces in 3D; own raw-WebGL1 engine, independent of the house viewer.
+- `studio/` engine.js (textured materials, 2 shadow-mapped lights, SSAO, tiled jittered `still()` export), kit.js (helpers), scene_og.js / scene_eg.js (geometry by material slot + UI roles), shell.html (UI).
+- `tools/scrape_materials.py` (boehm-interieur.com list + XXL-Keramik images) -> `data/leicht_materials.json`; `tools/extract_leicht_swatches.py` (official LEICHT Modern Style 2026 catalogue swatches) -> `data/leicht_swatches.json`; `tools/texsynth.py` + `tools/build_studio.py` -> seamless textures (synthesised; veined stone is mirror-tiled) and `dist/kitchen-studio.html`. `make studio`, `make studio-shots` (set `CHROME=` to an installed Chromium).
+- EG geometry from the Holzin plans in `source/kitchen/k_EG`; OG from `viewer/design.js` + `k_OG` renders. Fronts/worktop/etc. defaults are assumptions (see tasks/todo.md).
