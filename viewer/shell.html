@@ -168,7 +168,7 @@ window.UI=(function(){
   $$('.lift button').forEach(b=>b.onclick=()=>{ press($$('.lift button'),b); H.setLevel(b.dataset.l); UI.card(null); });
   window.setMode=function(m,keep){ press($$('#modeSeg button'),$(`#modeSeg [data-m="${m}"]`)); if(!keep) H.setMode(m); else H.S.mode=m;
     $('#joy').style.display=m==='walk'?'block':'none'; $('#hud').style.display=m==='walk'?'block':'none';
-    hint.textContent=m==='walk'?'Move with the pad or W A S D. Drag to look around. The lift buttons jump between floors.':'Drag to turn the house. Pinch or scroll to zoom. Tap a room for its data.';
+    hint.textContent=m==='walk'?'Move with the pad or W A S D. Drag to look around. The lift buttons jump between floors; standing at the lift door you arrive at the lift.':'Drag to turn the house. Pinch or scroll to zoom. Tap a room for its data.';
     hint.style.opacity=1; clearTimeout(window.__ht); window.__ht=setTimeout(()=>hint.style.opacity=0,4500); UI.card(null); };
   $$('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   $$('#stateSeg button').forEach(b=>b.onclick=()=>{ press($$('#stateSeg button'),b); H.set('design',b.dataset.d==='1'); });

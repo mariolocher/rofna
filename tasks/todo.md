@@ -302,3 +302,9 @@ no door leaves, razor-sharp edges, no skirting, bare windows. Owner also wants t
 
 # [x] Door leaves flat against the wall + switch (owner, 2026-12-26)
 - Leaves stood out into rooms and blocked views. Now: 90° only when the leaf lies along a side wall at the jamb, else 180° flat on the wall beside the door; no leaf where neither fits (9 doors, e.g. Spensa, DG Du/WC). Own layer `doors`, switch "Door leaves" in the panel; no sun shadow.
+
+# [x] Platform lift (owner, 2026-12-26)
+- From the plan: Plattform-Lift z.B. Cibes A5000-Semi, shaft 1.45 × 1.40 m south of the stair, door to the hallway, all levels UG-DT (pages 3-7 identical).
+- `pipeline/lift.py`: shaft room on all levels; lobby x 2.63-3.85 to the EG/OG Gang and DG Treppe/Gang; UG Gang without the shaft.
+- app.js: shaft panels, glass door (12 cm aluminium frame around a large pane, per owner) + handle + call button on every level, platform + control panel + handrail + light at the OG; door is a walk obstacle; level buttons at the lift door arrive at the lift.
+- Checked: renders og_lift/og_liftin/ug_lift/dg_lift, walk stops at the door, arrival on DG/UG at the lift, elsewhere default spawn, GL 0.

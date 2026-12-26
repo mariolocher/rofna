@@ -8,6 +8,7 @@ model:            ## PDF -> data/model.json (full pipeline)
 	$(PY) pipeline/extras.py
 	$(PY) pipeline/ug.py
 	$(PY) pipeline/dg.py
+	$(PY) pipeline/lift.py
 html:             ## inline model + viewer -> dist/rofna-house.html
 	$(PY) tools/build_html.py
 all: model html

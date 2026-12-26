@@ -337,6 +337,38 @@ stairInfo.UG=buildStair('UG','EG',-5.57);
 stairInfo.EG=buildStair('EG','OG',LV.EG.ffl);
 stairInfo.OG=buildStair('OG','DG',LV.OG.ffl);
 stairInfo.DG=buildStair('DG','DT',LV.DG.ffl);
+// platform lift (plan: "Plattform-Lift z.B. Cibes A5000-Semi", shaft 1.45 × 1.40 inside the concrete walls x 1.18-2.63, z 7.20-8.60, UG-DT).
+// Every level: light grey shaft panels, front at x 2.63 = fixed panel + hinged door (0.96 m, hinge south as on the plan) with a glass strip,
+// handle and lit call button. Platform parked at the OG. Look assumed. Shown in Plan and Designed.
+const LIFT={x0:1.18,z0:7.20,x1:2.63,z1:8.60,lobby:[3.25,7.90]};
+(function(){ const al=[0.70,0.71,0.72], pn=[0.84,0.85,0.85], X=LIFT.x1, dz0=7.62, dz1=8.58, dh=2.05;
+  for(const lv of ORDER){ const F=LV[lv].ffl, top=LV[lv].ceil??F+2.45, m=L(lv,'shell'), g=L(lv,'glass');
+    // shaft lining (N, W, S) and the front header above the door
+    m.box(LIFT.x0,F,LIFT.z0,LIFT.x1-0.04,top,LIFT.z0+0.012,pn,MAT.PLAIN); m.box(LIFT.x0,F,LIFT.z1-0.012,LIFT.x1-0.04,top,LIFT.z1,pn,MAT.PLAIN); m.box(LIFT.x0,F,LIFT.z0,LIFT.x0+0.012,top,LIFT.z1,pn,MAT.PLAIN);
+    if(lv==='DT') m.box(1.0,top,7.02,X,top+0.12,8.8,C.white,MAT.PLAS);                                          // shaft head
+    m.box(X-0.04,F+dh,LIFT.z0,X,top,LIFT.z1,pn,MAT.PLAIN);
+    // fixed panel with call station, frame posts
+    m.box(X-0.04,F,LIFT.z0,X,F+dh,dz0-0.02,pn,MAT.PLAIN);
+    m.box(X,F+0.95,7.33,X+0.012,F+1.25,7.47,al,MAT.BRASS); m.cyl(X+0.018,7.40,0.018,F+1.08,F+1.12,[0.20,0.20,0.21],MAT.BLACK,12);
+    m.box(X+0.012,F+1.085,7.39,X+0.016,F+1.115,7.41,[0.55,0.85,1.0],MAT.EMIS); // lit call button (cool blue ring)
+    for(const z of [dz0-0.02,dz1]) m.box(X-0.05,F,z,X+0.01,F+dh,z+0.02,al,MAT.BRASS); m.box(X-0.05,F+dh-0.02,dz0-0.02,X+0.01,F+dh,dz1+0.02,al,MAT.BRASS);
+    // door leaf: aluminium-grey frame (12 cm, owner 2026-12-26: more glass than the first strip, but the frame twice the 6 cm) around a large glass panel; handle near the free (north) edge
+    const ga=dz0+0.12, gb=dz1-0.12, gy0=F+0.14, gy1=F+dh-0.14;
+    m.box(X-0.035,F+0.01,dz0,X,F+dh-0.02,ga,al,MAT.BRASS); m.box(X-0.035,F+0.01,gb,X,F+dh-0.02,dz1,al,MAT.BRASS);
+    m.box(X-0.035,F+0.01,ga,X,gy0,gb,al,MAT.BRASS); m.box(X-0.035,gy1,ga,X,F+dh-0.02,gb,al,MAT.BRASS);
+    g.box(X-0.022,gy0,ga,X-0.012,gy1,gb,C.glass,MAT.GLASS);
+    m.box(X,F+0.85,dz0+0.06,X+0.045,F+0.87,dz0+0.08,al,MAT.BRASS); m.box(X,F+1.33,dz0+0.06,X+0.045,F+1.35,dz0+0.08,al,MAT.BRASS); m.box(X+0.03,F+0.85,dz0+0.055,X+0.05,F+1.35,dz0+0.085,al,MAT.BRASS);
+    segObst(lv,X,LIFT.z0,X,LIFT.z1);
+    if(lv!=='OG'){ m.box(LIFT.x0+0.012,F-0.02,LIFT.z0+0.012,X-0.04,F+0.004,LIFT.z1-0.012,[0.26,0.26,0.27],MAT.PLAIN); continue; } // empty shaft: dark pit / slab edge
+    // platform at the OG: rubber floor, edge, control panel on the S side (plan symbol), handrail on the W wall, shaft light
+    m.box(LIFT.x0+0.02,F-0.06,LIFT.z0+0.03,X-0.05,F+0.006,LIFT.z1-0.03,[0.22,0.22,0.23],MAT.RUB); m.box(X-0.08,F-0.06,LIFT.z0+0.03,X-0.05,F+0.008,LIFT.z1-0.03,[0.85,0.70,0.20],MAT.PLAIN);
+    m.box(1.78,F+0.80,LIFT.z1-0.045,2.08,F+1.30,LIFT.z1-0.012,al,MAT.BRASS);
+    [[1.86,1.18],[1.86,1.08],[1.86,0.98],[2.00,1.18]].forEach(([x,y],i)=>{ m.cyl(x,LIFT.z1-0.05,0.016,F+y-0.016,F+y+0.016,i===3?[0.75,0.12,0.10]:[0.30,0.30,0.31],MAT.BLACK,12); });
+    m.box(1.82,F+1.22,LIFT.z1-0.047,2.04,F+1.27,LIFT.z1-0.045,[0.55,0.85,1.0],MAT.EMIS);
+    m.box(LIFT.x0+0.012,F+0.88,7.45,LIFT.x0+0.06,F+0.92,8.35,al,MAT.BRASS); for(const z of [7.47,8.33]) m.box(LIFT.x0+0.012,F+0.86,z-0.01,LIFT.x0+0.06,F+0.92,z+0.01,al,MAT.BRASS);
+    m.cyl(1.90,7.90,0.10,top-0.012,top-0.002,[1.0,0.88,0.68],MAT.EMIS,20); m.cyl(1.90,7.90,0.115,top-0.008,top,[0.70,0.71,0.72],MAT.BRASS,20);
+  }
+})();
 // stairwell guard at DT
 (function(){ const m=L('DT','shell'); const h=5.70;
   m.box(ST.x0,h,ST.z0-0.02,ST.xm1,h+1.0,ST.z0+0.02,C.glass,MAT.GLASS); segObst('DT',ST.x0,ST.z0,ST.xm1,ST.z0);
@@ -1269,7 +1301,8 @@ function tap(x,y){
 // ---------- API for UI ----------
 window.HOUSE = {
   S, M, ORDER, LVNAME, CLEARH, FINNAME, stairInfo, triCount:()=>triCount,
-  setLevel(l){ S.level=l; if(S.mode==='walk' && l!=='all') this.goto(l); else if(S.mode==='orbit'){ const o=S.orbit; o.ty = l==='all'?-1.0:LV[l].ffl+0.5; if(l!=='all'&&o.pitch<0.6) o.pitch=0.9; } },
+  setLevel(l){ const w=S.walk, atLift=S.mode==='walk'&&w.x>LIFT.x1&&w.x<LIFT.x1+1.3&&w.z>LIFT.z0-0.1&&w.z<LIFT.z1+0.1;
+    S.level=l; if(S.mode==='walk' && l!=='all'){ if(atLift){ w.x=LIFT.lobby[0]; w.z=LIFT.lobby[1]; w.feet=LV[l].ffl; w.yaw=-Math.PI/2; w.pitch=-0.05; w.vy=0; } else this.goto(l); } else if(S.mode==='orbit'){ const o=S.orbit; o.ty = l==='all'?-1.0:LV[l].ffl+0.5; if(l!=='all'&&o.pitch<0.6) o.pitch=0.9; } },
   setMode(m){ S.mode=m; if(m==='walk'){ const l=S.level==='all'?'OG':S.level; this.goto(l); } hudRoom=undefined; },
   goto(l){ const s=START[l]; S.walk.x=s[0]; S.walk.z=s[1]; S.walk.feet=s[2]; S.walk.yaw=s[3]; S.walk.pitch=-0.05; S.walk.vy=0; },
   gotoRoom(r){ S.mode='walk'; let best=null,ba=0; for(const q of r.rects){const a=(q[2]-q[0])*(q[3]-q[1]); if(a>ba){ba=a;best=q;}}
