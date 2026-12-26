@@ -100,6 +100,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div class="row">Room lights by day<button class="sw" role="switch" data-k="lamps" aria-checked="true" aria-label="Room lights by day"></button></div>
   <div class="row">Pink cherry tree<button class="sw" role="switch" data-k="treeP" aria-checked="true" aria-label="Pink cherry tree"></button></div>
   <div class="row">White cherry tree<button class="sw" role="switch" data-k="treeW" aria-checked="true" aria-label="White cherry tree"></button></div>
+  <div class="row">Door leaves<button class="sw" role="switch" data-k="doors" aria-checked="true" aria-label="Door leaves"></button></div>
   <div class="row">Quality<div class="chips" data-k="quality"><button data-v="auto" aria-pressed="true">Auto</button><button data-v="high">High</button><button data-v="light">Light</button></div></div>
   <h2>Sun</h2>
   <div class="sun"><label for="sunDay">Date <b id="sunDayV"></b></label><input type="range" id="sunDay" min="1" max="365" step="1"></div>
@@ -123,7 +124,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <li>Balcony outlines are simplified; documented areas (OG 59.31, DG 48.15 m²) are larger than modelled.</li>
     <li>The DG balcony is back at the full planned projection (2.55 m) on the south-west side; the south-east side is 2.60 m (your change). The corner posts stand on the slab as drawn.</li>
     <li>Sunlight uses the plan’s north arrow, real sun positions and the real mountain skyline (swisstopo), but no blinds; neighbouring houses are blocks of assumed height and the landscape has no forest data (meadow, forest, rock and snow are drawn by height and slope). Lamp positions and brightness are my assumption.</li>
-    <li>Door leaves and swing directions are not in the plans. Leaves are shown open, swinging into the rooms where they fit: an assumption.</li>
+    <li>Door leaves and swing directions are not in the plans. Leaves are shown fully open, flat against a wall (90° along a side wall or 180° onto the wall beside the door); doors with no free wall get no leaf. An assumption; switch "Door leaves" hides them.</li>
     <li>DT pool rim height and the glass partitions around the lounge are read from plan lines without dimensions.</li>
   </ol>
   <h2>How to read the tags</h2>

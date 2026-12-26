@@ -697,26 +697,33 @@ sp.b(7.205,1.36,7.245,2.40,0.0,2.04,[0.93,0.92,0.90],MAT.PLAS); sp.b(7.245,1.46,
     table(t,10.30,6.10,12.30,7.10,0.74,[0.55,0.53,0.50],MAT.STONE); [10.7,11.3,11.9].forEach(x=>{chair(t,x,5.8,'s',[0.3,0.3,0.3]);chair(t,x,7.4,'n',[0.3,0.3,0.3]);});
   }
   // ================= door leaves (assumption: plan shows the openings, not the leaves) =================
-  // Each interior door 0.60-1.05 m gets a flush white leaf with a black lever, open at 90° against the wall. Of the four hinge/swing options the
-  // first one that hits no wall and no furniture wins, opening into a room rather than into a hallway.
+  // Each interior door 0.60-1.05 m gets a flush white leaf with a black lever, opened flat against a wall so it never stands in the view
+  // (owner 2026-12-26): either at 90° along a side wall right next to the opening, or swung 180° flat onto the wall face beside the opening.
+  // A leaf is only placed where it fits against wall without touching furniture or another opening; otherwise it is left out.
+  // Own layer 'doors' -> switch "Door leaves" (S.doors).
   { const {M}=K, inP=(p,pts)=>{ let c=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const a=pts[i],b=pts[j]; if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; };
     for(const lv of ['UG','EG','OG','DG','DT']){ const ffl=LV[lv].ffl, walls=M.walls[lv].map(w=>w.pts), rooms=M.rooms.filter(r=>r.level===lv), S=solidBoxes[lv], boxes=[];
       for(let i=0;i+3<S.length;i+=4){ const a=S[i],b=S[i+1]; if(a.length<4||b.length<4) continue; boxes.push([Math.min(a[0],a[2],b[2]),Math.min(a[1],b[1],b[3]),Math.max(a[0],a[2],b[2]),Math.max(a[1],b[1],b[3])]); }
       const roomAt=(x,z)=>rooms.find(r=>r.rects.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]));
-      const blocked=(x,z)=>walls.some(p=>inP([x,z],p))||boxes.some(q=>x>q[0]-0.02&&x<q[2]+0.02&&z>q[1]-0.02&&z<q[3]+0.02)||!roomAt(x,z);
-      const m=L(lv,'design');
+      const isWall=(x,z)=>walls.some(p=>inP([x,z],p));
+      const blocked=(x,z)=>isWall(x,z)||boxes.some(q=>x>q[0]-0.02&&x<q[2]+0.02&&z>q[1]-0.02&&z<q[3]+0.02)||!roomAt(x,z);
+      const m=L(lv,'doors'), P=(ax,u,v)=>ax?[u,v]:[v,u]; // u = along the opening, v = across the wall
       for(const o of M.openings[lv]){ if(o.ext) continue; const [x0,z0,x1,z1]=o.r, ax=(x1-x0)>=(z1-z0), W=ax?x1-x0:z1-z0; if(W<0.6||W>1.05) continue;
-        const y0=o.base===undefined?ffl:o.base, H=(o.base===undefined?2.00:o.head)-0.02, lw=W-0.07, t=0.04;
-        // options: side s (+1 = towards +z / +x), hinge at the low or high end
-        const opts=[]; for(const s of [1,-1]) for(const e of [0,1]){ const face=ax?(s>0?z1:z0):(s>0?x1:x0), hinge=ax?(e?x1-0.035:x0+0.035):(e?z1-0.035:z0+0.035), dir=e?-1:1;
-          const pts=[]; for(let k=1;k<=6;k++){ const r=lw*k/6; for(const q of [0.02,t+0.02]) pts.push(ax?[hinge+dir*q,face+s*r]:[face+s*r,hinge+dir*q]); }
-          const ok=!pts.some(([x,z])=>blocked(x,z)), into=roomAt(...(ax?[(x0+x1)/2,face+s*0.6]:[face+s*0.6,(z0+z1)/2])), hall=into&&/Gang|Treppe|Entrée|Eingang|Vorraum/.test(into.name);
-          opts.push({s,e,face,hinge,dir,score:(ok?10:0)+(hall?0:2)+(e?0:0.5)}); }
-        opts.sort((a,b)=>b.score-a.score); const b=opts[0]; if(b.score<10) continue;
-        const {s,face,hinge,dir}=b, A=ax?[hinge+dir*0.004,face]:[face,hinge+dir*0.004], B=ax?[hinge+dir*(0.004+t),face+s*lw]:[face+s*lw,hinge+dir*(0.004+t)];
+        const y0=o.base===undefined?ffl:o.base, H=(o.base===undefined?2.00:o.head)-0.02, lw=W-0.07, t=0.04, u0=ax?x0:z0, u1=ax?x1:z1;
+        const opts=[]; for(const s of [1,-1]) for(const e of [0,1]){ const face=ax?(s>0?z1:z0):(s>0?x1:x0), dir=e?-1:1, hinge=e?u1-0.035:u0+0.035, jamb=e?u1:u0;
+          const into=roomAt(...P(ax,(u0+u1)/2,face+s*0.6)), hall=into&&/Gang|Treppe|Entrée|Eingang|Vorraum/.test(into.name), bonus=(hall?0:2)+(e?0:0.5);
+          // A: 90°, leaf along a side wall that starts at the jamb (corner door)
+          { let ok=true; for(let k=1;k<=8&&ok;k++){ const v=face+s*(lw-0.005)*k/8; ok=!blocked(...P(ax,hinge+dir*(0.004+t/2),v))&&isWall(...P(ax,jamb-dir*0.06,v)); }
+            if(ok) opts.push({kind:'A',s,face,hinge,dir,score:20+bonus}); }
+          // B: 180°, leaf flat on the wall face beside the opening, on the hinge side
+          { let ok=true; for(let k=0;k<=8&&ok;k++){ const u=jamb-dir*(0.02+(lw-0.005)*k/8); ok=!blocked(...P(ax,u,face+s*(0.012+t/2)))&&isWall(...P(ax,u,face-s*0.05)); }
+            if(ok) opts.push({kind:'B',s,face,hinge,dir,jamb,score:10+bonus}); } }
+        if(!opts.length) continue; opts.sort((a,b)=>b.score-a.score); const b=opts[0], {s,face,dir}=b;
+        let A,B,lev; // leaf corners (plan) + lever: base point on the free edge, n = leaf normal (plan), g = direction back towards the hinge
+        if(b.kind==='A'){ A=P(ax,b.hinge+dir*0.004,face); B=P(ax,b.hinge+dir*(0.004+t),face+s*lw); const pu=b.hinge+dir*(0.004+t/2); lev={c:P(ax,pu,face+s*(lw-0.07)),n:P(ax,dir,0),half:t/2,g:P(ax,0,-s)}; }
+        else { const ua=b.jamb-dir*0.02, ub=ua-dir*lw; A=P(ax,ua,face+s*0.012); B=P(ax,ub,face+s*(0.012+t)); lev={c:P(ax,ub+dir*0.07,face+s*(0.012+t/2)),n:P(ax,0,s),half:t/2,g:P(ax,dir,0),one:true}; }
         rbox(m,[Math.min(A[0],B[0]),y0+0.01,Math.min(A[1],B[1])],[Math.max(A[0],B[0]),y0+H,Math.max(A[1],B[1])],0.004,[0.93,0.925,0.91],MAT.PLAIN,{seg:1});
-        // lever on both faces near the free edge, 1.05 m
-        const fe=face+s*(lw-0.07), hy=y0+1.05; [-1,1].forEach(k=>{ const off=k<0?-0.004:t+0.004, p=ax?[hinge+dir*(0.004+(k<0?0:t)),fe]:[fe,hinge+dir*(0.004+(k<0?0:t))], q=ax?[p[0]+dir*k*0.055,p[1]]:[p[0],p[1]+dir*k*0.055];
-          tube(m,[p[0],hy,p[1]],[q[0],hy,q[1]],0.009,0.009,[0.06,0.06,0.06],MAT.BLACK,8); const q2=ax?[q[0],q[1]-s*0.12]:[q[0]-s*0.12,q[1]]; tube(m,[q[0],hy,q[1]],[q2[0],hy,q2[1]],0.009,0.009,[0.06,0.06,0.06],MAT.BLACK,8); });
+        const hy=y0+1.05; (lev.one?[1]:[-1,1]).forEach(k=>{ const p=[lev.c[0]+lev.n[0]*k*lev.half,lev.c[1]+lev.n[1]*k*lev.half], q=[p[0]+lev.n[0]*k*0.055,p[1]+lev.n[1]*k*0.055], q2=[q[0]+lev.g[0]*0.12,q[1]+lev.g[1]*0.12];
+          tube(m,[p[0],hy,p[1]],[q[0],hy,q[1]],0.009,0.009,[0.06,0.06,0.06],MAT.BLACK,8); tube(m,[q[0],hy,q[1]],[q2[0],hy,q2[1]],0.009,0.009,[0.06,0.06,0.06],MAT.BLACK,8); });
       } } }
 };

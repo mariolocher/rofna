@@ -855,7 +855,7 @@ inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*
 let det=m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];det=1/det;return inv.map(v=>v*det);}
 
 // ---------- state ----------
-const S = { mode:'orbit', level:'all', design:true, ceilings:true, roof:true, evening:false, oak:'smoked', fronts:'greige', facade:'current', lamps:true, chem:true, treeP:true, treeW:true, photo:true,
+const S = { mode:'orbit', level:'all', design:true, ceilings:true, roof:true, evening:false, oak:'smoked', fronts:'greige', facade:'current', lamps:true, chem:true, treeP:true, treeW:true, doors:true, photo:true,
   day:111, time:15, quality:'auto', // 21 April 15:00 (the cherry trees are in blossom)
   orbit:{tx:7.3,ty:-1.0,tz:8.5,dist:36,yaw:-0.75,pitch:0.42},
   walk:{x:6.2,z:6.2,feet:0,yaw:0.9,pitch:-0.05,vy:0}, moveF:0, moveR:0, keys:{} };
@@ -875,6 +875,7 @@ function layerVisible(Ly){
   if((Ly.cat==='flue'||Ly.cat==='fluecap') && S.design && !S.chem) return false;
   if((Ly.cat==='chem'||Ly.cat==='chemG') && !(S.design&&S.chem)) return false;
   if((Ly.cat==='design'||Ly.cat==='glassD') && !S.design) return false; // glassD = glass of furniture and fittings
+  if(Ly.cat==='doors' && !(S.design&&S.doors)) return false; // door leaves (assumed), switch
   if(S.mode==='orbit'){
     if(S.level==='all'){ if((Ly.cat==='roofcap'||Ly.cat==='fluecap')) return S.roof; return true; }
     const li=ORDER.indexOf(S.level);
@@ -1014,7 +1015,7 @@ function bakeLight(){
       ok[id(i,j,k)]=v; } }
   // sky visibility: 64 directions, one small depth map each
   const ND=64, SZ=512, T=target(SZ,SZ), buf=new Uint8Array(SZ*SZ*4); if(!T.ok) throw new Error('no render target');
-  const B=[-3,-8,-3,18.5,12,23], list=casters(Ly=>Ly.cat!=='design'&&Ly.cat!=='chem'&&treeOn(Ly));
+  const B=[-3,-8,-3,18.5,12,23], list=casters(Ly=>Ly.cat!=='design'&&Ly.cat!=='doors'&&Ly.cat!=='chem'&&treeOn(Ly));
   const v0=new Float32Array(N), vx=new Float32Array(N), vy=new Float32Array(N), vz=new Float32Array(N);
   for(let q=0;q<ND;q++){ const dy=(q+0.5)/ND, rr=Math.sqrt(1-dy*dy), ph=q*2.399963, d=[rr*Math.cos(ph),dy,rr*Math.sin(ph)], D=dirMatrix(d,B), m=D.m, bias=0.10/D.d;
     depthPass(T,m,list); gl.bindFramebuffer(gl.FRAMEBUFFER,T.f); gl.readPixels(0,0,SZ,SZ,gl.RGBA,gl.UNSIGNED_BYTE,buf);
@@ -1105,7 +1106,7 @@ function envUpdate(L,vis,ex){
   if(inside){ const R=rm.rects, b=[Math.min(...R.map(q=>q[0])),Math.min(...R.map(q=>q[1])),Math.max(...R.map(q=>q[2])),Math.max(...R.map(q=>q[3]))], top=TOP[rm.level]??rm.ffl+3.6;
     p=[(b[0]+b[2])/2,rm.ffl+1.45,(b[1]+b[3])/2]; if(!R.some(q=>p[0]>q[0]+0.2&&p[0]<q[2]-0.2&&p[2]>q[1]+0.2&&p[2]<q[3]-0.2)){ const q=R.slice().sort((a,b)=>(b[2]-b[0])*(b[3]-b[1])-(a[2]-a[0])*(a[3]-a[1]))[0]; p[0]=(q[0]+q[2])/2; p[2]=(q[1]+q[3])/2; }
     ENV.b0=[b[0],rm.ffl,b[1]]; ENV.b1=[b[2],top,b[3]]; } else p=[Math.round(w.x/2)*2,Math.round(w.feet)+1.6,Math.round(w.z/2)*2];
-  const key=[p.map(v=>v.toFixed(2)),L.dir.map(v=>v.toFixed(3)),S.evening,S.lamps,S.chem,S.treeP,S.treeW,S.design,S.oak,S.fronts,S.facade,S.ceilings,S.roof].join(); ENV.on=inside?2:1; if(key===ENV.key) return; ENV.key=key;
+  const key=[p.map(v=>v.toFixed(2)),L.dir.map(v=>v.toFixed(3)),S.evening,S.lamps,S.chem,S.treeP,S.treeW,S.doors,S.design,S.oak,S.fronts,S.facade,S.ceilings,S.roof].join(); ENV.on=inside?2:1; if(key===ENV.key) return; ENV.key=key;
   if(!ENV.t) envInit(); const e=ex[0], F=[[1,0,0,0,-1,0],[-1,0,0,0,-1,0],[0,1,0,0,0,1],[0,-1,0,0,0,-1],[0,0,1,0,-1,0],[0,0,-1,0,-1,0]], pj=persp(Math.PI/2,1,0.05,400);
   gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_CUBE_MAP,null);
   for(let i=0;i<6;i++){ const f=F[i]; gl.bindFramebuffer(gl.FRAMEBUFFER,ENV.f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,ENV.t,0);
@@ -1163,7 +1164,7 @@ function draw(){
 const PBLIT=program(QVS,`precision mediump float;uniform sampler2D uT;uniform vec2 uRes;void main(){gl_FragColor=texture2D(uT,gl_FragCoord.xy/uRes);}`);
 const STILL={key:'',t:0,n:0,max:32,F:null,A:null,force:false};
 const halton=(i,b)=>{ let f=1,r=0; while(i>0){ f/=b; r+=f*(i%b); i=Math.floor(i/b); } return r; };
-function stillKey(){ return VP.map(v=>v.toFixed(5)).join()+JSON.stringify([S.design,S.level,S.evening,S.day,S.time,S.oak,S.fronts,S.facade,S.lamps,S.chem,S.treeP,S.treeW,S.ceilings,S.roof,S.quality,S.photo,cv.width,cv.height]); }
+function stillKey(){ return VP.map(v=>v.toFixed(5)).join()+JSON.stringify([S.design,S.level,S.evening,S.day,S.time,S.oak,S.fronts,S.facade,S.lamps,S.chem,S.treeP,S.treeW,S.doors,S.ceilings,S.roof,S.quality,S.photo,cv.width,cv.height]); }
 function stillFrame(L,vis,q,ex){ const w=cv.width,h=cv.height;
   if(!STILL.F||STILL.F.w!==w||STILL.F.h!==h){ if(STILL.F){ freeT(STILL.F); freeT(STILL.A); } STILL.F=target(w,h); STILL.A=target(w,h); STILL.n=0; }
   if(!STILL.F.ok||!STILL.A.ok){ S.photo=false; return; }

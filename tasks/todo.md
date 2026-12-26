@@ -299,3 +299,6 @@ no door leaves, razor-sharp edges, no skirting, bare windows. Owner also wants t
 - Misty forest prints in black frames: one on the end wall above the landing, two on the long wall; flush white door with black lever.
 - On the landing: olive-green vase with branches, two woven amber lanterns. Sizes/positions assumed and labelled.
 - Done: Eingang + Gang built as above; Haustür restyled (also visible in Plan, as before an assumed design). Notes with Plan/You/Assumed tags via `pipeline/dg.py`.
+
+# [x] Door leaves flat against the wall + switch (owner, 2026-12-26)
+- Leaves stood out into rooms and blocked views. Now: 90° only when the leaf lies along a side wall at the jamb, else 180° flat on the wall beside the door; no leaf where neither fits (9 doors, e.g. Spensa, DG Du/WC). Own layer `doors`, switch "Door leaves" in the panel; no sun shadow.
