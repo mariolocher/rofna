@@ -179,9 +179,9 @@ If swisstopo cannot be reached or lacks something, stop and tell the owner inste
 - [x] Write this plan to `tasks/todo.md`
 - [x] Stage 2: stone and wood -> shimmer -> surface feel -> reflections
 - [x] Stage 2 checks, docs, before/after images -> **pause for feedback**
-- [ ] Stage 3a: rounded furniture -> fire -> plants and trees -> DT strips -> check renders
-- [ ] Stage 3b: locate -> fetch -> terrain and horizon -> sun blocking -> neighbours
-- [ ] Final checks; update `CLAUDE.md`, open questions, `tasks/todo.md`; rebuild `dist/rofna-house.html`
+- [x] Stage 3a: rounded furniture -> fire -> plants and trees -> DT strips -> check renders
+- [x] Stage 3b: locate -> fetch -> terrain and horizon -> sun blocking -> neighbours
+- [x] Final checks; update `CLAUDE.md`, open questions, `tasks/todo.md`; rebuild `dist/rofna-house.html`
 
 ### Verification
 - **Renders** with headless Chrome from the stage 1 cameras, plus close-ups: island top, backsplash, shower wall, bathroom mirror, roof timber, sofa, fire, trees, and the view from the OG balcony to the valley. Compare with the reference images. Day and evening, Plan and Designed.
@@ -227,3 +227,75 @@ Kitchen studio, changes to the architecture or room layouts, photo-real path-tra
 - [x] Bronze flush plate, olive towel on bronze hook, olive vase with dry branch, amber soap bottle, bronze paper holder
 - [x] Textured beige/olive painting in a bronze frame on the W wall (new `MAT.ARTW`), round backlit mirror, recessed downlight; brass tube light and integrated basin removed
 - Assumed: tile joint positions, vanity height (top 0.84) and depth (0.50), mirror Ø 0.84, painting 0.60 × 0.95
+
+# House viewer: closer to real – stages 3a + 3b + DG offices (owner, 2026-12-26)
+
+### Context
+Review renders (26.12., 13 walk views) showed: OG living/kitchen, Sep. WC and gym look close to real; the rest falls behind.
+(1) the view out of every window (blocky cherry trees, stepped white terrain, empty sky, glass reflections so strong the glass looks frosted);
+(2) furniture outside the OG is plain boxes (beds, EG sofa/chairs, DT bench); (3) small giveaways: orange-box fire, stepped round-mirror edge,
+no door leaves, razor-sharp edges, no skirting, bare windows. Owner also wants two DG rooms changed to offices and wood in the DG hallway.
+
+### Owner changes (do first)
+1. **DG Zimmer 1 = office, male look.** Black desk in front of the larger window (W, z 1.28-2.86), sitter looks out; monitor, keyboard,
+   black leather office chair. Opposite (E) wall: anthracite wardrobe with glass doors (lit inside). Dark rug, desk lamp. Bed removed.
+2. **DG Zimmer 3 = office.** White desk with monitor in front of the S window door (looking to the valley; x 6.5-7.44 stays free to
+   the balcony). Opposite (N) wall, x 5.65-7.60: sofa in the OG living-room green `[0.19,0.315,0.215]`, same soft build. Bed removed.
+3. **DG Treppe/Gang floor = smoked oak** like the rooms (`assemble.py`, finish exception for DG only). Stair treads stay ceramic.
+   Update owner spec in `CLAUDE.md` (hallways ceramic, except DG Gang).
+
+### Stage 3a: furniture, details, fire, trees
+4. Soft furniture with the existing `rbox`/`lathe` helpers: `bed()` (mattress, duvet, pillows, upholstered headboard), `sofa()` (seat + back
+   cushions, arms), `chair()` (rounded seat/back), table/desk tops with rounded edges. Same footprints and `solid()` -> walking unchanged.
+5. Rounded edges on kitchen worktops/fronts where cheap; **skirting** (6 cm, wall colour) along room walls on oak floors.
+6. **Curtains** (sheer, `MAT.SHEER`) at the large DG/EG windows; bedside lamps, throw, books, towels – few, proposals.
+7. **Fire** (OG + DT): logs + animated see-through flames (`MAT.FIRE` shader uses time), gentle flicker of the fire light.
+8. **Door leaves**: open at ~90°, at the plan door gaps (interior, 2.00 m), oak veneer leaf + black lever. Assumption, labelled.
+9. **Round mirrors** as a real disc (no stacked slices) -> smooth edge. **Downlight pools** (soft cone on walls) if cheap.
+10. **Cherry trees**: branching trunk + rounded blossom clusters (no cubes), same position/size.
+11. **DT lounge**: warm LED strips along the roof edges (`MAT.EMIS`, lights the room via `bakeLight`), soft sofa.
+
+### Stage 3b: real surroundings (swisstopo, approved 2026-12-19)
+12. `tools/fetch_terrain.py`: locate via swisstopo address search (Rofna 8/10, Tomils), place with site-plan dims + north arrow;
+    heights via the swisstopo profile service: polar rays (360 x up to ~20 km) + fine near grid (~300 m). Cache in `data/cache/`.
+    -> `data/surroundings.json`, inlined by `build_html.py`. Only public address/coordinates are sent.
+13. Viewer: landscape mesh (meadow/forest/rock by height + slope, distance haze), blended into the plan terrain; skyline per direction
+    -> sun hidden behind mountains; sun-in/out times in the panel; "© swisstopo" credit. If data unavailable: stop and report.
+14. Neighbouring houses: plain light blocks from the site plan, assumed heights, labelled; cast shadows.
+15. **Glass**: lower reflection on window glass so the outside is visible (keep a light Fresnel).
+
+### Stage 4: photo still
+16. When the camera rests (walk + orbit): accumulate jittered frames (sub-pixel AA, soft sun, SSAO rotation), ~32 frames; "Save image" button.
+
+### Verification
+- Re-render the 13 review views (`/private/tmp/.../rooms.mjs` -> to be added as `tools/room_shots.mjs`) + exterior; compare before/after.
+- Walk test: stair 0.00, DG railings, furniture footprints, doors passable. No GL/console errors; Plan + Designed; day + evening.
+- Speed: High < 10 ms/frame; file size stays reasonable (< ~2 MB).
+
+### Order of work
+- [x] Plan (this section)
+- [x] 1-3 owner changes -> renders
+- [x] 4-11 stage 3a -> renders
+- [x] 12-15 stage 3b -> renders
+- [x] 16 photo still
+- [x] Checks, CLAUDE.md, open questions, rebuild dist
+
+### Review stage 3 (2026-12-26)
+- Done: 1-8, 10-16 and the owner changes; renders in `data/previews/r3_after_*` (before: `r3_before_*`).
+- Not done: downlight light pools (9, second half); `MAT.SHEER` not needed (curtains use fabric drape).
+- Landscape: swisstopo fit 21.36 px/m, residual max 4.7 m; plan vs swisstopo ground differs 0.4-2.6 m at the plan border (blended). Neighbour heights assumed, no land-use data (meadow/forest/rock from height + slope).
+- Fixed on the way: far-terrain ridges rendered black (shader flipped the normal on back faces; terrain now uses the unflipped normal); orbit camera could go below the real slope (clamped); near/plan terrain seam (fan triangulation on the plan border).
+- Checks: stair 0.00, DG rooms + balcony reachable, GL errors 0, photo still 16 frames OK. File 0.52 MB, ~380k triangles.
+
+# [x] UG Eingang after `source/ug_eingang/visualization_eingang.jpeg` (owner, 2026-12-26)
+- Long wall: full-height walnut wardrobe (flush doors, black recessed grip) + open niche with shelf, LED under the shelf, coat hooks, upholstered bench over drawers.
+- Opposite wall: floating cream sideboard with LED wash below, round backlit mirror (slim bronze rim), mushroom table lamp, stone vase with olive branches, bowl, books.
+- Light beige large-format ceramic floor, warm white walls, downlights in a row; entrance door walnut with tall black bar handle and narrow side lights (as far as the plan allows).
+- Plan geometry rules; sizes assumed and labelled.
+
+# [x] UG Gang after `source/ug_eingang/visualization_gang.jpeg` (owner, 2026-12-26)
+- White walls, light beige large-format ceramic floor + the five steps up to the landing (as on the plan, ug.py), white skirting.
+- Spiral crystal chandelier (round ceiling disc, strands of glass beads in a helix) above the steps; downlights in a row.
+- Misty forest prints in black frames: one on the end wall above the landing, two on the long wall; flush white door with black lever.
+- On the landing: olive-green vase with branches, two woven amber lanterns. Sizes/positions assumed and labelled.
+- Done: Eingang + Gang built as above; Haustür restyled (also visible in Plan, as before an assumed design). Notes with Plan/You/Assumed tags via `pipeline/dg.py`.

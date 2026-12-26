@@ -6,7 +6,7 @@ const LV = {}; M.levels.forEach(l => LV[l.n] = l);
 const LVNAME = {UG:'Untergeschoss',EG:'Erdgeschoss',OG:'Obergeschoss',DG:'Dachgeschoss',DT:'Dachterrasse'};
 const TOP = {UG:-3.15, EG:-0.40, OG:2.40, DG:5.17, DT:null};
 const CLEARH = {UG:'3.30 (2.60 at −5.75)',EG:'2.35',OG:'2.40',DG:'2.35',DT:'pitched roof'};
-const MAT = {PLAIN:0,OAK:1,CER:2,TRAV:3,TAJ:4,GLASS:5,WAL:6,PLAS:7,ROOF:8,CONC:9,GRASS:10,WATER:11,EMIS:12,FRONT:13,RENDER:14,STONE:15,RUB:16,BLACK:17,BRASS:18,FIRE:19,SOFFIT:20,FLOORA:21,FABRIC:22,FACADE:23,VERB:24,GRAVEL:25,GRANITE:26,GLOW:27,SLATE:28,GRANB:29,WALH:30,GLOSS:31,MIRROR:32,GLOWL:33,HALO:34,SHEER:35,ART:36,STONEG:37,SCONE:38,ARTW:39}; // WALH = walnut, grain along the horizontal;
+const MAT = {PLAIN:0,OAK:1,CER:2,TRAV:3,TAJ:4,GLASS:5,WAL:6,PLAS:7,ROOF:8,CONC:9,GRASS:10,WATER:11,EMIS:12,FRONT:13,RENDER:14,STONE:15,RUB:16,BLACK:17,BRASS:18,FIRE:19,SOFFIT:20,FLOORA:21,FABRIC:22,FACADE:23,VERB:24,GRAVEL:25,GRANITE:26,GLOW:27,SLATE:28,GRANB:29,WALH:30,GLOSS:31,MIRROR:32,GLOWL:33,HALO:34,SHEER:35,ART:36,STONEG:37,SCONE:38,ARTW:39,FLAME:40,BLOS:41,BLOSW:42,TERR:43}; // WALH = walnut, grain along the horizontal;
 const C = {
   plaster:[0.93,0.92,0.90], render:[0.96,0.96,0.95], conc:[0.68,0.67,0.65], black:[0.10,0.10,0.10], brass:[0.80,0.64,0.38],
   walnut:[0.30,0.20,0.14], trav:[0.84,0.78,0.68], taj:[0.86,0.82,0.75], cer:[0.80,0.78,0.74], glass:[0.70,0.82,0.86],
@@ -161,16 +161,14 @@ for(const lv of ['EG','OG','DG']){
 // slabs
 const BLD=[-0.45,-0.45,13.1,9.0]; // main block incl. insulation; slab area outside it gets a wooden soffit
 M.slabs.OG.push([15.3,1.3,16.15,11.55]); M.slabs.OG.push([13.1,2.9,15.3,9.0]); // OG terrace wraps the SE side (BF 59.31 m² > drawn outline), ~1 m wider than the DG one (owner, from OG plan) – assumed extent
-// DG balconies (owner, 2026-12-19): SW side at HALF the plan projection (2.55 -> 1.275 m, more sun for the OG); SE side 2.60 m from the facade.
+// DG balconies: SW side at the full plan projection 2.55 m (owner 2026-12-26, reverting the halving of 2026-12-19); SE side 2.60 m from the facade.
 // DG slabs/rails/room all derive from DGB.
-const DGB={zs:9.0+2.55/2, xe:12.6+2.60};
+const DGB={zs:9.0+2.55, xe:12.6+2.60};
 M.slabs.DG=M.slabs.DG.map(r=>[r[0],r[1],Math.min(r[2],DGB.xe),Math.min(r[3],DGB.zs)]).filter(r=>r[3]-r[1]>1e-4);
 M.slabs.DG.push([13.1,2.9,DGB.xe,9.0],[12.6,9.0,DGB.xe,DGB.zs]); // SE strip + SE corner – assumed outline
 M.rooms.filter(r=>r.level==='DG'&&r.name==='Balkon').forEach(r=>{
   r.rects=r.rects.map(q=>[q[0],q[1],q[2],Math.min(q[3],DGB.zs)]); r.area=r.rects.reduce((a,q)=>a+(q[2]-q[0])*(q[3]-q[1]),0);
-  r.note='<span class="tag usr">You</span> South-west projection halved to 1.28 m (plan 2.56 m) so the OG gets more sun; south-east side 2.60 m. Area shown is the south-west strip. Slab support to be checked by the engineer.'; });
-// corner posts stay (they carry the DT terrace) but now stand clear of the DG slab: close the slab-thickness gap between OG and DG post
-for(const x of [0,14.85]) L('DG','shell').box(x,TOP.OG,11.11,x+0.25,LV.DG.ffl-0.12,11.36,C.white,MAT.FACADE);
+  r.note='<span class="tag doc">Plan</span> south-west projection 2.55 m as drawn (halved for a while, back to full width per owner 2026-12-26). <span class="tag usr">You</span> south-east side 2.60 m. Area shown is the south-west strip.'; });
 for(const lv of ORDER){
   const ffl=LV[lv].ffl, prev=ORDER[ORDER.indexOf(lv)-1];
   const bot = prev ? TOP[prev] : ffl-0.40;
@@ -204,6 +202,24 @@ M.rooms.forEach((r,i)=>{
     }
   }
 });
+// skirting (Designed): 6 cm white board on every wall face that borders a room with oak or hallway ceramic; cut at door and window gaps, not in bathrooms,
+// the gym, the stair box or outdoor areas (proposal)
+for(const lv of ORDER){
+  const rooms=M.rooms.filter(r=>r.level===lv&&(r.finish==='oak'||r.finish==='ceramic')&&!EXTROOM.test(r.name)&&!/GIM|Lift|Schacht/.test(r.name)), ops=M.openings[lv].map(o=>o.r), d=L(lv,'design');
+  const roomAt=(x,z)=>rooms.find(r=>r.rects.some(q=>x>q[0]-0.02&&x<q[2]+0.02&&z>q[1]-0.02&&z<q[3]+0.02));
+  for(const w of M.walls[lv]){ const P=w.pts; if(P.length>12) continue; // round columns
+    for(let i=0;i+1<P.length;i++){ const a=P[i], b=P[i+1], dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz); if(l<0.25) continue;
+      const ux=dx/l, uz=dz/l; if(Math.abs(ux)>0.02&&Math.abs(uz)>0.02) continue; let nx=-uz, nz=ux; const mx=(a[0]+b[0])/2, mz=(a[1]+b[1])/2; if(inPoly([mx+nx*0.03,mz+nz*0.03],P)){nx=-nx;nz=-nz;}
+      const r=roomAt(mx+nx*0.09,mz+nz*0.09); if(!r) continue; if(mx+nx*0.09>ST.x0&&mx+nx*0.09<ST.x1&&mz+nz*0.09>ST.z0&&mz+nz*0.09<ST.z1) continue;
+      // free intervals along the edge (t in metres), minus openings
+      let iv=[[0.0,l]];
+      for(const o of ops){ const e=0.03, ts=[]; for(let k=0;k<=40;k++){ const t=l*k/40, x=a[0]+ux*t+nx*0.01, z=a[1]+uz*t+nz*0.01; if(x>o[0]-e&&x<o[2]+e&&z>o[1]-e&&z<o[3]+e) ts.push(t); }
+        if(ts.length){ const s=Math.min(...ts)-l/40, f=Math.max(...ts)+l/40; iv=iv.flatMap(([p,q])=>f<=p||s>=q?[[p,q]]:[[p,Math.max(p,s)],[Math.min(q,f),q]]).filter(([p,q])=>q-p>0.08); } }
+      const y=r.ffl, t=0.012;
+      for(const [p,q] of iv){ const A=[a[0]+ux*p,a[1]+uz*p], B=[a[0]+ux*q,a[1]+uz*q], o=[nx*t,nz*t];
+        d.box(Math.min(A[0],B[0],A[0]+o[0],B[0]+o[0]),y,Math.min(A[1],B[1],A[1]+o[1],B[1]+o[1]),Math.max(A[0],B[0],A[0]+o[0],B[0]+o[0]),y+0.06,Math.max(A[1],B[1],A[1]+o[1],B[1]+o[1]),C.white,MAT.PLAS); }
+    } }
+}
 
 // openings
 const INNER={N:0.44,S:8.60,W:0.45,E:12.20}; // inner faces of the main block's outer walls
@@ -245,14 +261,13 @@ for(const lv of ORDER){
       rectObst(lv,x0,zm-0.03,x1,zm+0.03); continue;
     }
     if(lv==='UG' && z0>16.5 && x0>1.5 && x1<4.2){ // Haustür (UG Eingang, plan ug-2): dark timber pivot-style door with vertical bar handle + glass sidelights (ref. eingangstuer.jpeg)
-      const g=L(lv,'glass'), f=L(lv,'shell'), zm=(z0+z1)/2, dx0=x0+(x1-x0-1.0)/2, dx1=dx0+1.0, hd=ffl+head-ffl, bk=[0.10,0.09,0.09], wd=[0.27,0.17,0.11];
+      const g=L(lv,'glass'), f=L(lv,'shell'), zm=(z0+z1)/2, dx0=x0+(x1-x0-1.0)/2, dx1=dx0+1.0, bk=[0.20,0.16,0.12];
       const fr=(a,b,c,d)=>f.box(a,c,zm-0.045,b,d,zm+0.045,bk,MAT.BLACK);
       g.box(x0,ffl+0.02,zm-0.01,dx0,head-0.04,zm+0.01,C.glass,MAT.GLASS); g.box(dx1,ffl+0.02,zm-0.01,x1,head-0.04,zm+0.01,C.glass,MAT.GLASS);
       fr(x0,x0+0.05,ffl,head); fr(x1-0.05,x1,ffl,head); fr(x0,x1,head-0.05,head); fr(dx0-0.03,dx0+0.02,ffl,head); fr(dx1-0.02,dx1+0.03,ffl,head); fr(x0,x1,ffl,ffl+0.03);
-      f.box(dx0+0.02,ffl+0.03,zm-0.04,dx1-0.02,head-0.05,zm+0.04,wd,MAT.WAL);                       // door leaf
-      [0.55,1.10,1.62].forEach(y=>f.box(dx0+0.02,ffl+y-0.006,zm+0.04,dx1-0.02,ffl+y+0.006,zm+0.043,[0.08,0.06,0.05],MAT.BLACK)); // panel grooves
-      f.box(dx1-0.20,ffl+0.85,zm+0.04,dx1-0.17,ffl+1.95,zm+0.06,[0.20,0.13,0.09],MAT.BRASS);        // vertical bar handle
-      f.box(dx1-0.20,ffl+0.85,zm+0.06,dx1-0.17,ffl+0.88,zm+0.10,[0.20,0.13,0.09],MAT.BRASS); f.box(dx1-0.20,ffl+1.92,zm+0.06,dx1-0.17,ffl+1.95,zm+0.10,[0.20,0.13,0.09],MAT.BRASS);
+      f.box(dx0+0.02,ffl+0.03,zm-0.04,dx1-0.02,head-0.05,zm+0.04,[0.44,0.27,0.15],MAT.WAL);         // flush walnut leaf (ref. visualization_eingang.jpeg)
+      for(const sd of [-1,1]){ const z=zm+sd*0.04, o=sd*0.055; f.box(dx1-0.20,ffl+0.70,Math.min(z,z+o),dx1-0.18,ffl+1.90,Math.max(z,z+o)-sd*0.03,[0.05,0.045,0.04],MAT.BLACK); // long black bar handle on both faces
+        f.box(dx1-0.20,ffl+0.70,Math.min(z,z+o),dx1-0.18,ffl+0.72,Math.max(z,z+o),[0.05,0.045,0.04],MAT.BLACK); f.box(dx1-0.20,ffl+1.88,Math.min(z,z+o),dx1-0.18,ffl+1.90,Math.max(z,z+o),[0.05,0.045,0.04],MAT.BLACK); }
       continue;
     }
     const g=L(lv,'glass'), f=L(lv,'shell');
@@ -438,27 +453,74 @@ function terrainH(x,z){
 })();
 
 // Blossoming cherry tree east of the house, upper (north) quarter, on the neighbouring land (ref. cherry-blossom.jpg; position/size assumed)
-function blossomTree(tx,tz,pink,seed,sc,cat){ const m=L('site',cat), // own layer per tree: switches treeP / treeW
-   gy=(terrainH(tx,tz)??-1.05);
-  const h=(n)=>{ const v=Math.sin((n+seed)*127.1+311.7)*43758.5453; return v-Math.floor(v); };
-  const bark=[0.20,0.15,0.13];
-  function tube(a,b,r0,r1){ const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], l=Math.hypot(...d), u=d.map(v=>v/l);
-    let t=Math.abs(u[1])<0.9?[0,1,0]:[1,0,0]; const p1=[u[1]*t[2]-u[2]*t[1],u[2]*t[0]-u[0]*t[2],u[0]*t[1]-u[1]*t[0]], n1=Math.hypot(...p1), e1=p1.map(v=>v/n1);
-    const e2=[u[1]*e1[2]-u[2]*e1[1],u[2]*e1[0]-u[0]*e1[2],u[0]*e1[1]-u[1]*e1[0]];
-    const ring=(c,r)=>[[1,0],[0,1],[-1,0],[0,-1]].map(([x,y])=>[c[0]+(e1[0]*x+e2[0]*y)*r,c[1]+(e1[1]*x+e2[1]*y)*r,c[2]+(e1[2]*x+e2[2]*y)*r]);
-    const A=ring(a,r0), B=ring(b,r1); for(let i=0;i<4;i++){ const j=(i+1)%4; m.quad(A[i],A[j],B[j],B[i],bark,MAT.PLAIN); } }
-  const T=[tx,gy,tz], top=[tx+0.10,gy+2.3,tz-0.05];
-  tube(T,top,0.22,0.15);
-  const limbs=[[1.0,0.3,2.9,0.5],[-0.9,0.5,2.8,-0.3],[0.2,1.3,3.1,0.6],[-0.4,-1.2,3.2,-0.6],[1.6,-0.4,3.7,0.3],[-1.5,-0.1,3.6,-0.5],[0.6,0.9,4.2,-0.9],[-0.5,0.8,4.4,0.7]]; // [dx,dz,top y,...] main limbs from the fork
-  limbs.forEach(([dx,dz,ty],i)=>{ const e=[top[0]+dx*1.5,gy+ty+1.1,top[2]+dz*1.5]; tube(top,e,0.11,0.05); const mid=[(top[0]+e[0])/2,(top[1]+e[1])/2,(top[2]+e[2])/2];
-    tube(mid,[mid[0]+dx*0.9,e[1]+0.5,mid[2]-dz*0.8],0.05,0.025); });
-  const cx=top[0], cz=top[2], cy=gy+4.7;
-  for(let i=0;i<260;i++){ const u=h(i+1)*6.283, v=(h(i+400)-0.5)*2, rr=Math.sqrt(Math.max(0,1-v*v))*(0.35+0.65*Math.pow(h(i+800),0.5)),
-      x=cx+Math.cos(u)*rr*3.0, z=cz+Math.sin(u)*rr*2.8, y=cy+v*1.9-0.3*rr*rr*2, r=0.26+0.26*h(i+1200), c=pink[Math.floor(h(i+1600)*4)%4], k=0.94+0.12*h(i+2000);
-    [[r*0.75,0],[r,0.13],[r*0.75,0.26]].forEach(([rad,dy])=>m.cyl(x,z,rad,y+dy,y+dy+0.14,[c[0]*k,c[1]*k,c[2]*k],MAT.FABRIC,8)); }
+function blossomTree(tx,tz,white,seed,cat){ const m=L('site',cat); // own layer per tree: switches treeP / treeW. Branching trunk + blossom clusters on cut-out cards (MAT.BLOS/BLOSW)
+  const gy=(terrainH(tx,tz)??-1.05), h=(n)=>{ const v=Math.sin((n+seed)*127.1+311.7)*43758.5453; return v-Math.floor(v); }; let hc=0; const r=()=>h(++hc*1.37);
+  const bark=[0.21,0.16,0.14], tips=[];
+  function tube(a,b,r0,r1){ const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], l=Math.hypot(...d), u=d.map(v=>v/l), t=Math.abs(u[1])<0.9?[0,1,0]:[1,0,0];
+    const p1=[u[1]*t[2]-u[2]*t[1],u[2]*t[0]-u[0]*t[2],u[0]*t[1]-u[1]*t[0]], n1=Math.hypot(...p1), e1=p1.map(v=>v/n1), e2=[u[1]*e1[2]-u[2]*e1[1],u[2]*e1[0]-u[0]*e1[2],u[0]*e1[1]-u[1]*e1[0]], N=r0>0.06?10:6;
+    const ring=(c,rr)=>Array.from({length:N},(_,i)=>{ const x=Math.cos(i/N*6.2832), y=Math.sin(i/N*6.2832), n=[e1[0]*x+e2[0]*y,e1[1]*x+e2[1]*y,e1[2]*x+e2[2]*y]; return [[c[0]+n[0]*rr,c[1]+n[1]*rr,c[2]+n[2]*rr],n]; });
+    const A=ring(a,r0), B=ring(b,r1); for(let i=0;i<N;i++){ const j=(i+1)%N; [[A,i],[A,j],[B,j],[A,i],[B,j],[B,i]].forEach(([R,k])=>m.v(R[k][0],R[k][1],bark,MAT.PLAIN)); } }
+  // branch: grows along dir, bends slightly towards the light, forks 2-3 times per level
+  function branch(p,dir,len,rad,depth){ const bend=[dir[0]*0.85,dir[1]*0.85+0.22,dir[2]*0.85], l=Math.hypot(...bend), d=bend.map(v=>v/l), mid=[p[0]+dir[0]*len*0.5,p[1]+dir[1]*len*0.5,p[2]+dir[2]*len*0.5], e=[mid[0]+d[0]*len*0.5,mid[1]+d[1]*len*0.5,mid[2]+d[2]*len*0.5];
+    tube(p,mid,rad,rad*0.85); tube(mid,e,rad*0.85,rad*0.7); if(depth>=2) tips.push(mid);
+    if(depth>=4){ tips.push(e); return; }
+    const n=depth<1?3:2+(r()<0.5?1:0); for(let i=0;i<n;i++){ const a=r()*6.2832, s=0.45+0.35*r(); let q=[d[0]+Math.cos(a)*s,d[1]*0.8+0.15,d[2]+Math.sin(a)*s]; const k=Math.hypot(...q); q=q.map(v=>v/k);
+      branch(e,q,len*(0.62+0.18*r()),rad*0.62,depth+1); } }
+  const fork=[tx+0.10,gy+2.2,tz-0.05]; tube([tx,gy,tz],[tx+0.04,gy+1.2,tz],0.22,0.18); tube([tx+0.04,gy+1.2,tz],fork,0.18,0.15);
+  for(let i=0;i<5;i++){ const a=i/5*6.2832+seed, d=[Math.cos(a)*0.75,0.62,Math.sin(a)*0.70], k=Math.hypot(...d); branch(fork,d.map(v=>v/k),1.35+0.3*r(),0.10,1); }
+  // blossom: clusters of crossed cards around the twig points; normals point away from the crown centre (soft, volumetric shading)
+  const cc=[fork[0],gy+4.6,fork[2]], mat=white?MAT.BLOS+1:MAT.BLOS;
+  tips.forEach((t,ti)=>{ const n=4+Math.floor(r()*4); for(let i=0;i<n;i++){ const c=[t[0]+(r()-0.5)*0.55,t[1]+(r()-0.3)*0.4,t[2]+(r()-0.5)*0.55], s=0.13+0.07*r(), a=r()*3.1416, b=(r()-0.5)*1.2;
+      let nn=[c[0]-cc[0],(c[1]-cc[1])*1.3+0.8,c[2]-cc[2]]; const k=Math.hypot(...nn); nn=nn.map(v=>v/k);
+      for(const q of [0,1.5708]){ const ux=Math.cos(a+q)*s, uz=Math.sin(a+q)*s, vy=s*Math.cos(b), vx=-Math.sin(b)*s*Math.sin(a+q), vz=Math.sin(b)*s*Math.cos(a+q);
+        const P=[[c[0]-ux-vx,c[1]-vy,c[2]-uz-vz],[c[0]+ux-vx,c[1]-vy,c[2]+uz-vz],[c[0]+ux+vx,c[1]+vy,c[2]+uz+vz],[c[0]-ux+vx,c[1]+vy,c[2]-uz+vz]];
+        [0,1,2,0,2,3].forEach(j=>m.v(P[j],nn,c,mat)); } } });
 }
-blossomTree(19.6,2.6,[[0.94,0.66,0.79],[0.88,0.53,0.71],[0.97,0.78,0.86],[0.82,0.46,0.66]],0,1,'treeP');
-blossomTree(23.2,7.6,[[0.99,0.98,0.97],[0.94,0.92,0.93],[1.0,0.97,0.98],[0.90,0.89,0.91]],37,1,'treeW'); // second tree further down the slope and further east, white blossom
+blossomTree(19.6,2.6,false,0,'treeP');
+blossomTree(23.2,7.6,true,37,'treeW'); // second tree further down the slope and further east, white blossom
+
+// ---------- real surroundings (swisstopo, tools/fetch_terrain.py): slope around the plot, valley + mountains, neighbouring houses ----------
+const SUR=window.SURR||null; let FAR=null;
+const PB={x0:-10,x1:25,z0:-10,z1:23}; // extent of the plan-based terrain
+function nearH(x,z){ const n=SUR.near, fi=Math.max(0,Math.min(n.nx-1.001,(x-n.x0)/n.dx)), fj=Math.max(0,Math.min(n.nz-1.001,(z-n.z0)/n.dz)), i=Math.floor(fi), j=Math.floor(fj), u=fi-i, v=fj-j, H=n.h;
+  return (H[j][i]*(1-u)+H[j][i+1]*u)*(1-v)+(H[j+1][i]*(1-u)+H[j+1][i+1]*u)*v; }
+function landH(x,z){ // swisstopo height, blended into the plan terrain over 30 m from its border
+  const cx=Math.max(PB.x0,Math.min(PB.x1,x)), cz=Math.max(PB.z0,Math.min(PB.z1,z)), d=Math.hypot(x-cx,z-cz), hs=nearH(x,z), hp=terrainH(cx,cz);
+  if(hp===null||hp===undefined) return hs; const t=Math.min(1,d/30); return hp+(hs-hp)*t*t*(3-2*t); }
+let skyAt=()=>-90;
+if(SUR){
+  const n=SUR.near, m=L('site','land'), g=[0.42,0.50,0.30], eps=1e-6;
+  const onB=(a,b)=>(Math.abs(a[0]-b[0])<eps&&(Math.abs(a[0]-PB.x0)<eps||Math.abs(a[0]-PB.x1)<eps)&&Math.max(a[1],b[1])<=PB.z1+eps&&Math.min(a[1],b[1])>=PB.z0-eps)||
+                   (Math.abs(a[1]-b[1])<eps&&(Math.abs(a[1]-PB.z0)<eps||Math.abs(a[1]-PB.z1)<eps)&&Math.max(a[0],b[0])<=PB.x1+eps&&Math.min(a[0],b[0])>=PB.x0-eps);
+  const xe0=n.x0+eps, xe1=n.x0+(n.nx-1)*n.dx-eps, ze0=n.z0+eps, ze1=n.z0+(n.nz-1)*n.dz-eps;
+  const P3=(x,z)=>[x,landH(x,z)-((x<xe0||x>xe1||z<ze0||z>ze1)?12:0),z]; // outer edge tucked under the coarser valley mesh
+  for(let j=0;j<n.nz-1;j++) for(let i=0;i<n.nx-1;i++){ const x0=n.x0+i*n.dx, x1=x0+n.dx, z0=n.z0+j*n.dz, z1=z0+n.dz;
+    if(x0>=PB.x0-eps&&x1<=PB.x1+eps&&z0>=PB.z0-eps&&z1<=PB.z1+eps) continue;
+    const C4=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+    if(!C4.some((c,k)=>onB(c,C4[(k+1)%4]))){ m.quad(P3(x0,z0),P3(x1,z0),P3(x1,z1),P3(x0,z1),g,MAT.GRASS); continue; }
+    // perimeter, edges on the plan border sampled at 0.5 m so they follow the plan terrain exactly; fan from the cell centre
+    const per=[]; C4.forEach((c,k)=>{ const d=C4[(k+1)%4], N=onB(c,d)?Math.round(Math.hypot(d[0]-c[0],d[1]-c[1])/0.5):1; for(let q=0;q<N;q++) per.push(P3(c[0]+(d[0]-c[0])*q/N,c[1]+(d[1]-c[1])*q/N)); });
+    const ctr=P3((x0+x1)/2,(z0+z1)/2); for(let k=0;k<per.length;k++) m.tri(ctr,per[(k+1)%per.length],per[k],g,MAT.GRASS); }
+  // Rofna street continued along the plot (about +-80 m; the real road bends further away)
+  const st=L('site','land'); for(const [a,b] of [[-80,PB.x0],[PB.x1,90]]) for(let x=a;x<b-1e-6;x+=5){ const x1=Math.min(b,x+5), y0=(xx)=>landH(xx,21.1)+0.06;
+    st.quad([x,y0(x),19.2],[x1,y0(x1),19.2],[x1,y0(x1),23],[x,y0(x),23],[0.36,0.36,0.37],MAT.CONC); }
+  // neighbouring houses: outlines from the site plan, plain light blocks 7.5 m high (height assumed)
+  const nb=L('site','nbr');
+  for(const P of SUR.buildings){ if(P.length<3) continue; const cx=P.reduce((s,p)=>s+p[0],0)/P.length, cz=P.reduce((s,p)=>s+p[1],0)/P.length; if(cx>-4&&cx<18&&cz>-4&&cz<19) continue;
+    const g0=Math.min(...P.map(p=>landH(p[0],p[1])))-0.3; let pts=P.map(p=>[p[0],p[1]]); let A=0; for(let k=0;k<pts.length;k++){ const a=pts[k],b=pts[(k+1)%pts.length]; A+=a[0]*b[1]-b[0]*a[1]; } if(A<0) pts=pts.reverse();
+    nb.prism(pts,g0-1.0,g0+7.0,[0.88,0.87,0.85],MAT.RENDER);
+    if(pts.length===4){ const e=[0,1,2,3].map(k=>Math.hypot(pts[(k+1)%4][0]-pts[k][0],pts[(k+1)%4][1]-pts[k][1])), k=e[0]+e[2]>=e[1]+e[3]?0:1, A0=pts[k],A1=pts[k+1],B1=pts[(k+2)%4],B0=pts[(k+3)%4], mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+      const r0=mid(A0,B0), r1=mid(A1,B1), y=g0+7.0, yr=y+Math.min(e[(k+1)%4],e[(k+3)%4])*0.35, rc=[0.32,0.31,0.30], P=(p,h)=>[p[0],h,p[1]];
+      nb.quad(P(A0,y),P(A1,y),P(r1,yr),P(r0,yr),rc,MAT.ROOF); nb.quad(P(B1,y),P(B0,y),P(r0,yr),P(r1,yr),rc,MAT.ROOF); nb.tri(P(A0,y),P(r0,yr),P(B0,y),[0.88,0.87,0.85],MAT.RENDER); nb.tri(P(A1,y),P(B1,y),P(r1,yr),[0.88,0.87,0.85],MAT.RENDER); } }
+  // valley and mountains: polar mesh from 240 rays (drawn first with its own depth range, see scene())
+  const R=SUR.rays, NR=R.n, NI=R.r.length, f=new MB(), V=(k,i)=>{ const a=2*Math.PI*((k%NR+NR)%NR)/NR, r=R.r[i]; return [R.c[0]+Math.cos(a)*r,R.h[(k%NR+NR)%NR][i],R.c[1]+Math.sin(a)*r]; };
+  const nrm=(k,i)=>{ const a=V(k+1,i),b=V(k-1,i),c=V(k,Math.min(NI-1,i+1)),d=V(k,Math.max(0,i-1)); const u=[a[0]-b[0],a[1]-b[1],a[2]-b[2]], v=[c[0]-d[0],c[1]-d[1],c[2]-d[2]];
+    let N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]; if(N[1]<0) N=N.map(q=>-q); const l=Math.hypot(...N); return N.map(q=>q/l); };
+  const vtx=(k,i)=>{ const p=V(k,i), N=nrm(k,i); f.v(p,N,[(p[1]+SUR.datum)/1000,1-N[1],0],MAT.TERR); };
+  for(let k=0;k<NR;k++) for(let i=0;i<NI-1;i++){ vtx(k,i); vtx(k+1,i); vtx(k+1,i+1); vtx(k,i); vtx(k+1,i+1); vtx(k,i+1); }
+  const arr=new Float32Array(f.a); FAR={count:arr.length/10,vbo:null,arr};
+  skyAt=(dir)=>{ const a=Math.atan2(dir[2],dir[0]), t=((a/(2*Math.PI))*NR+NR)%NR, k=Math.floor(t), u=t-k; return SUR.sky[k]*(1-u)+SUR.sky[(k+1)%NR]*u; };
+}
 
 
 // Corner planter left of the entrance door with a small olive-type tree, low grasses and two uplights (ref. garage_baum.jpeg; position/size assumed)
@@ -487,7 +549,7 @@ blossomTree(23.2,7.6,[[0.99,0.98,0.97],[0.94,0.92,0.93],[1.0,0.97,0.98],[0.90,0.
 })();
 
 // ---------- design layer: interiors (proposals unless noted) ----------
-window.__buildDesign && window.__buildDesign({L,MB,C,MAT,LV,TOP,solidBoxes,obstacles,rectObst,segObst});
+window.__buildDesign && window.__buildDesign({L,MB,C,MAT,LV,TOP,solidBoxes,obstacles,rectObst,segObst,M,dtTop:dtWallTop});
 
 const noteFor=(lv,n,t)=>M.rooms.forEach(r=>{ if(r.level===lv&&r.name===n) r.note=t; });
 noteFor('OG','Wohnen/Küche/Essen','<span class="tag usr">You</span> Furnished after your picture (kitchen_haupt_img.jpeg); kitchen sizes from the Holzin drawings (Ansicht A of 26.11.2026). <span class="tag asm">Assumed</span> sizes of sofa, table, lamp, painting and light lines. The fireplace is in the plan but not in the picture.');
@@ -524,7 +586,7 @@ vec3 skyCol(vec3 d){float h=max(d.y,0.0);vec3 c=mix(uHor,uZen,pow(h,0.45));if(d.
 `;
 const FS=`precision highp float;varying vec3 vP;varying vec3 vN;varying vec3 vC;varying float vM;
 uniform vec3 uEye;uniform vec3 uSky;uniform vec3 uGnd;uniform vec3 uRoom;uniform vec3 uLamp;
-uniform vec3 uOak;uniform vec3 uFront;uniform vec3 uPlas;uniform vec3 uFacade;uniform float uEve;uniform float uLit;uniform float uTime;uniform float uFogD;uniform float uCut;
+uniform vec3 uOak;uniform vec3 uFront;uniform vec3 uPlas;uniform vec3 uFacade;uniform float uEve;uniform float uLit;uniform float uTime;uniform float uFogD;uniform float uCut;uniform float uSnow;
 uniform sampler2D uSh;uniform mat4 uShM;uniform float uShN;uniform float uShT;uniform float uShOn;
 uniform sampler2D uVa;uniform sampler2D uVb;uniform vec3 uV0;uniform vec3 uVN;uniform float uVCols;uniform float uVRows;uniform float uVs;uniform float uVOn;
 uniform sampler2D uAO;uniform vec2 uRes;uniform float uAOn;
@@ -632,7 +694,17 @@ void main(){
  else if(m==29){c=vC*(0.72+0.55*n2(uv*260.0,260.0))*(0.9+0.2*fbm(uv*8.0,8.0));c+=vec3(0.07)*step(0.92,n2(uv*420.0,420.0));spec=0.12;} // black granite (honed, fine grain)
  else if(m==27||m==38){unlit=true;vec2 d=vP.xy-vC.xy;float ay=abs(d.y);float hw=0.05+0.42*ay;float k=clamp(1.0-abs(d.x)/hw,0.0,1.0);k=k*k*(3.0-2.0*k);float f=exp(-ay*1.5)*smoothstep(0.10,0.16,ay);c=vec3(1.0,0.78,0.46);if(m==38){em=1.7/uExp;c=vec3(1.0,0.86,0.68);}alpha=(m==27?uEve:min(1.0,1.5*uLit))*0.75*k*f;} // wall-light cone (evening only), vC = lamp x,y
  else if(m==33){unlit=true;float e=vC.y<0.5?vP.y:(vC.y<1.5?vP.x:vP.z);float d=abs(e-vC.x);em=1.5/uExp;c=vec3(1.0,0.80,0.57);alpha=min(1.0,1.8*uLit)*vC.z*(0.70*exp(-d*8.0)+0.42*exp(-d*2.6))*smoothstep(0.9,0.6,d);} // light washing a wall or ceiling from an LED line; vC = line position, axis (0 y, 1 x, 2 z), strength
- else if(m==34){unlit=true;float d=max(length(vP.xy-vC.xy)-vC.z,0.0);em=1.9/uExp;c=vec3(1.0,0.83,0.62);alpha=min(1.0,1.4*uLit)*(0.75*exp(-d*22.0)+0.25*exp(-d*6.0))*smoothstep(0.42,0.2,d);} // halo of a backlit round mirror; vC = centre x,y + radius
+ else if(m==43){unlit=true;float alt=vC.x,sl=vC.y;vec2 q=vP.xz;float n=n2r(q/650.0)*0.6+n2r(q/170.0+3.7)*0.4; // landscape: meadow, forest, alpine grass, rock, snow (by height, slope, season); own sun + sky light
+  vec3 g=mix(vec3(0.44,0.52,0.29),vec3(0.52,0.55,0.33),n2r(q/90.0));float fo=smoothstep(0.40,0.52,n+0.35*sl)*smoothstep(0.80,1.0,alt)*(1.0-smoothstep(1.80,2.05,alt));
+  c=mix(g,vec3(0.15,0.23,0.13)*(0.75+0.5*n2r(q/14.0)),fo);c=mix(c,vec3(0.50,0.49,0.37),smoothstep(2.0,2.3,alt)*(1.0-fo));c=mix(c,vec3(0.50,0.48,0.45),clamp(smoothstep(0.50,0.72,sl)+smoothstep(2.4,2.8,alt)*smoothstep(0.25,0.45,sl),0.0,1.0));
+  c=mix(c,vec3(0.94,0.95,0.98),smoothstep(uSnow-0.08,uSnow+0.08,alt+0.25*(n-0.5))*(1.0-smoothstep(0.62,0.80,sl)));
+  vec3 Nt=normalize(vN);vec3 lt=uSunC*max(dot(Nt,uSun),0.0)+uSky*(0.45+0.45*Nt.y)+uGnd*0.25;c=pow(pow(c,vec3(2.2))*lt*0.92,vec3(1.0/2.2));}
+ else if(m==41||m==42){vec3 d=vP-vC;vec3 q=vP*24.0;float n=0.55*n2r(q.xy+q.z*1.7)+0.45*n2r(q.zy*1.3+vec2(3.1,7.7));float k=n-length(d)*3.2;if(k<0.06)discard; // blossom cluster on a card; vC = card centre
+  vec3 pk=m==41?mix(vec3(0.80,0.42,0.60),vec3(0.98,0.80,0.88),n):mix(vec3(0.86,0.84,0.86),vec3(1.0,0.99,0.98),n);c=mix(pk*0.72,pk,smoothstep(0.06,0.35,k));}
+ else if(m==40){unlit=true;vec3 d=vP-vC;float h=length(d.xz),v=d.y/0.40;vec2 p=vec2(h*7.0+vC.x*13.0+vC.z*7.0,v*2.6-uTime*1.9);float n=0.5*n2r(p)+0.3*n2r(p*2.1+17.0)+0.2*n2r(p*4.3+5.0); // flame tongue on crossed cards; vC = base centre
+  float w=0.085*pow(max(1.0-v,0.0),0.8)*(0.65+0.7*n)+0.012;float k=smoothstep(w,w*0.25,h)*smoothstep(-0.06,0.08,v)*smoothstep(1.0,0.45,v+0.35*(n-0.5));
+  c=mix(vec3(0.95,0.22,0.03),vec3(1.0,0.78,0.38),smoothstep(0.65,0.05,v)*smoothstep(w,w*0.2,h));c=mix(c,vec3(0.25,0.35,1.0),0.35*smoothstep(0.12,0.0,v)*smoothstep(w*0.5,0.0,h));em=1.7/max(uExp,0.2);alpha=clamp(k*1.1,0.0,0.95);}
+ else if(m==34){unlit=true;float d=max(length((vC.z<0.0?vP.zy:vP.xy)-vC.xy)-abs(vC.z),0.0);em=1.9/uExp;c=vec3(1.0,0.83,0.62);alpha=min(1.0,1.4*uLit)*(0.75*exp(-d*22.0)+0.25*exp(-d*6.0))*smoothstep(0.42,0.2,d);} // halo of a backlit round mirror; vC = centre x,y + radius
  else if(m==35){c=vC;float fz=abs(dot(N,V));alpha=mix(0.98,0.86,fz)*(0.96+0.04*n2(uv*vec2(500.0,40.0),vec2(500.0,40.0)));} // sheer curtain, denser where the folds turn away
  else if(m==36){vec2 q=vec2((vC.x-vP.z)/2.0,(vP.y-vC.y));vec2 w=vec2(fbm(q*2.2+3.0,2.2),fbm(q*2.2+19.0,2.2))-0.5; // abstract painting, 2.0 x 1.0 m (kitchen_haupt_img.jpeg): cream swirl, green and oxblood bands, gold seams
    float sw=length((q-vec2(0.62,0.66))*vec2(1.5,1.0)+0.25*w),st=0.5+0.5*sin(sw*30.0+6.0*fbm(q*5.0,5.0));c=mix(vec3(0.86,0.78,0.64),vec3(0.95,0.90,0.79),st);c=mix(c,vec3(0.74,0.60,0.42),0.6*smoothstep(0.40,0.75,fbm(q*3.0+7.0,3.0)*0.7+sw*0.35));
@@ -695,7 +767,7 @@ void main(){
 #endif
    vec4 k=ro*vec4(-1.0,-0.0275,-0.572,0.022)+vec4(1.0,0.0425,1.04,-0.04);float k4=min(k.x*k.x,exp2(-9.28*NV))*k.x+k.y;vec2 AB=vec2(-1.04,1.04)*k4+k.zw;
    if(m==32)col=ev*c;else if(m!=5)col+=ev*(F0*AB.x+AB.y)*mix(1.0,ao,0.8)*(m==1?0.65:1.0);
-   else{float F=0.6*(0.04+0.96*pow(1.0-NV,5.0));alpha=clamp(0.03+F,0.0,0.85);col=(ev*F+sp)/max(alpha,0.01);}
+   else{float F=0.6*(0.015+0.985*pow(1.0-NV,5.0));alpha=clamp(0.03+F,0.0,0.85);col=(ev*F+sp)/max(alpha,0.01);}
   }
  }
  float d=length(uEye-vP);float fg=1.0-exp(-max(d-14.0,0.0)*uFogD);if(m!=27)col=mix(col,uHor,fg*0.8);
@@ -749,6 +821,7 @@ const lampSrc=collectLamps(), mirrors=collectMirrors();
 let triCount=0;
 for(const k in layers){ const Ly=layers[k]; const arr=new Float32Array(Ly.mb.a); Ly.count=arr.length/10; triCount+=Ly.count/3;
   Ly.vbo=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,Ly.vbo); gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW); Ly.mb=null; }
+if(FAR){ FAR.vbo=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,FAR.vbo); gl.bufferData(gl.ARRAY_BUFFER,FAR.arr,gl.STATIC_DRAW); triCount+=FAR.count/3; FAR.arr=null; }
 function bindLayer(Ly){ gl.bindBuffer(gl.ARRAY_BUFFER,Ly.vbo); const s=40;
   gl.enableVertexAttribArray(A.P);gl.vertexAttribPointer(A.P,3,gl.FLOAT,false,s,0);
   gl.enableVertexAttribArray(A.N);gl.vertexAttribPointer(A.N,3,gl.FLOAT,false,s,12);
@@ -782,7 +855,7 @@ inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*
 let det=m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];det=1/det;return inv.map(v=>v*det);}
 
 // ---------- state ----------
-const S = { mode:'orbit', level:'all', design:true, ceilings:true, roof:true, evening:false, oak:'smoked', fronts:'greige', facade:'current', lamps:true, chem:true, treeP:true, treeW:true,
+const S = { mode:'orbit', level:'all', design:true, ceilings:true, roof:true, evening:false, oak:'smoked', fronts:'greige', facade:'current', lamps:true, chem:true, treeP:true, treeW:true, photo:true,
   day:111, time:15, quality:'auto', // 21 April 15:00 (the cherry trees are in blossom)
   orbit:{tx:7.3,ty:-1.0,tz:8.5,dist:36,yaw:-0.75,pitch:0.42},
   walk:{x:6.2,z:6.2,feet:0,yaw:0.9,pitch:-0.05,vy:0}, moveF:0, moveR:0, keys:{} };
@@ -851,16 +924,17 @@ let autoQ=0;
 function qLevel(){ return S.quality==='high'?0:S.quality==='light'?QL.length-1:autoQ; }
 function resize(){ dpr=Math.min(window.devicePixelRatio||1,QL[qLevel()].dpr); W=cv.clientWidth; H=cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
 window.addEventListener('resize',resize); resize();
-let VP=null, VP_F=2, eyeP=[0,0,0]; // VP_F = 1/tan(fov/2)
+let VP=null, VPF=null, VP_F=2, eyeP=[0,0,0]; // VP_F = 1/tan(fov/2)
 function camera(){
   const asp=W/H;
   if(S.mode==='orbit'){
     const o=S.orbit; const e=[o.tx+o.dist*Math.cos(o.pitch)*Math.sin(o.yaw), o.ty+o.dist*Math.sin(o.pitch), o.tz+o.dist*Math.cos(o.pitch)*Math.cos(o.yaw)];
-    eyeP=e; VP_F=1/Math.tan(0.45); VP=mul(persp(0.9,asp,0.2,600),lookAt(e,[o.tx,o.ty,o.tz],[0,1,0]));
+    if(SUR){ const g=landH(e[0],e[2])+1.5; if(e[1]<g) e[1]=g; } // stay above the real slope
+    eyeP=e; VP_F=1/Math.tan(0.45); VP=mul(persp(0.9,asp,0.2,600),lookAt(e,[o.tx,o.ty,o.tz],[0,1,0])); VPF=mul(persp(0.9,asp,150,90000),lookAt(e,[o.tx,o.ty,o.tz],[0,1,0]));
   } else {
     const w=S.walk; const e=[w.x,w.feet+1.62,w.z];
     const f=[-Math.sin(w.yaw)*Math.cos(w.pitch),Math.sin(w.pitch),-Math.cos(w.yaw)*Math.cos(w.pitch)];
-    eyeP=e; VP_F=1/Math.tan((asp<1?1.25:1.05)/2); VP=mul(persp(asp<1?1.25:1.05,asp,0.05,400),lookAt(e,[e[0]+f[0],e[1]+f[1],e[2]+f[2]],[0,1,0]));
+    eyeP=e; VP_F=1/Math.tan((asp<1?1.25:1.05)/2); VP=mul(persp(asp<1?1.25:1.05,asp,0.05,400),lookAt(e,[e[0]+f[0],e[1]+f[1],e[2]+f[2]],[0,1,0])); VPF=mul(persp(asp<1?1.25:1.05,asp,150,90000),lookAt(e,[e[0]+f[0],e[1]+f[1],e[2]+f[2]],[0,1,0]));
   }
 }
 const t0=performance.now();
@@ -879,11 +953,12 @@ function sunAt(day,time){ // day of year + local clock time (CET/CEST) -> altitu
   return {alt:alt/RAD,az:(az/RAD+360)%360};
 }
 function sunDirOf(p){ const c=Math.cos(p.alt*RAD); return [c*Math.cos((p.az-SITE.bx)*RAD),Math.sin(p.alt*RAD),c*Math.cos((p.az-SITE.bx-90)*RAD)]; }
-function sunInfo(){ return S.evening?{alt:-6,az:290,evening:true}:sunAt(S.day,S.time); }
+function sunInfo(){ if(S.evening) return {alt:-6,az:290,evening:true}; const p=sunAt(S.day,S.time); if(SUR){ p.sky=skyAt(sunDirOf(p)); p.hidden=p.alt>0&&p.alt<p.sky; } return p; }
+function sunWindow(day){ if(!SUR) return null; let a=null,b=null; for(let t=3;t<=22;t+=1/12){ const p=sunAt(day,t), v=p.alt>skyAt(sunDirOf(p)); if(v&&a===null) a=t; if(v) b=t; } return {from:a,to:b}; } // direct sun on the site, behind the mountains
 const ss=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 const mix3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 function lightState(){
-  const p=sunInfo(), day=ss(-7,9,p.alt), low=1-ss(2,24,p.alt), up=ss(-0.5,4,p.alt);
+  const p=sunInfo(), day=ss(-7,9,p.alt), low=1-ss(2,24,p.alt), up=ss(-0.5,4,p.alt)*(p.sky===undefined?1:ss(-0.4,0.4,p.alt-p.sky)); // mountains block the direct sun
   const sunC=mix3([3.5,3.25,2.85],[2.6,1.45,0.65],low).map(v=>v*up);
   return {p,dir:sunDirOf(p),up,day,eve:1-ss(-4,5,p.alt),sunC,
     zen:mix3([0.012,0.022,0.065],[0.34,0.62,1.25],day), hor:mix3(mix3([0.03,0.045,0.10],[0.95,0.55,0.32],ss(-4,2,p.alt)),[1.25,1.45,1.65],ss(-1,14,p.alt)),
@@ -909,7 +984,7 @@ function dirMatrix(dir,B){
 function depthPass(T,M,list){ gl.bindFramebuffer(gl.FRAMEBUFFER,T.f); gl.viewport(0,0,T.w,T.h); gl.clearColor(1,1,1,1); gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.useProgram(PSH.p); gl.uniformMatrix4fv(PSH.u.uVP,false,M);
   for(const Ly of list){ bindLayer(Ly); gl.drawArrays(gl.TRIANGLES,0,Ly.count); } gl.bindFramebuffer(gl.FRAMEBUFFER,null); }
-const casters=f=>Object.keys(layers).map(k=>layers[k]).filter(Ly=>Ly.count&&!isGlass(Ly)&&f(Ly));
+const casters=f=>Object.keys(layers).map(k=>layers[k]).filter(Ly=>Ly.count&&!isGlass(Ly)&&Ly.cat!=='land'&&f(Ly));
 
 // ---------- light volume (sky visibility, bounce, lamps on a 0.4 m grid) ----------
 const VG={s:0.4,o:[-2.2,-6.9,-2.2],n:[49,46,61],cols:7,ok:false,ms:0}; VG.rows=Math.ceil(VG.n[1]/VG.cols);
@@ -995,7 +1070,7 @@ function aoPass(vis,iv,focal){
   if(!AOT.every(t=>t.ok)) return false;
   gl.viewport(0,0,w,h); gl.bindFramebuffer(gl.FRAMEBUFFER,AOT[0].f); gl.clearColor(0.5,0.5,1,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.useProgram(PN.p); gl.uniformMatrix4fv(PN.u.uVP,false,VP); gl.uniform3fv(PN.u.uEye,eyeP);
-  for(const Ly of vis) if(!isGlass(Ly)){ bindLayer(Ly); gl.drawArrays(gl.TRIANGLES,0,Ly.count); }
+  for(const Ly of vis) if(!isGlass(Ly)&&!/^tree/.test(Ly.cat)){ bindLayer(Ly); gl.drawArrays(gl.TRIANGLES,0,Ly.count); } // tree blossom cards are cut out in the main shader only
   gl.disable(gl.DEPTH_TEST);
   const pass=(P,t,f)=>{ gl.bindFramebuffer(gl.FRAMEBUFFER,t.f); gl.useProgram(P.p); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,AOT[0].t); gl.uniform1i(P.u.uN,4); gl.uniform2f(P.u.uRes,w,h); gl.uniformMatrix4fv(P.u.uIVP,false,iv); gl.uniform3fv(P.u.uEye,eyeP); f(P.u); quad(); };
   pass(PAO,AOT[1],u=>{ gl.uniform1f(u.uR,S.mode==='walk'?0.45:0.9); gl.uniform1f(u.uFocal,focal/sc); });
@@ -1053,7 +1128,7 @@ function scene(L,vis,o){
   gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.useProgram(PSKY.p); common(PSKY.u); gl.uniformMatrix4fv(PSKY.u.uIVP,false,iv); quad(); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
   const P=PMAIN[o.prog], U=P.u; gl.useProgram(P.p); common(U);
   gl.uniformMatrix4fv(U.uVP,false,o.vp); gl.uniform3fv(U.uSky,L.sky); gl.uniform3fv(U.uGnd,L.gnd); gl.uniform3fv(U.uRoom,L.room);
-  gl.uniform3fv(U.uLamp,[0.49+0.02*L.eve,0.385-0.025*L.eve,0.285-0.065*L.eve].map(v=>v*L.lampK)); gl.uniform1f(U.uFogD,S.mode==='walk'?0.004:0.0022); gl.uniform1f(U.uCut,cut);
+  gl.uniform3fv(U.uLamp,[0.49+0.02*L.eve,0.385-0.025*L.eve,0.285-0.065*L.eve].map(v=>v*L.lampK)); gl.uniform1f(U.uFogD,SUR?0.00005:(S.mode==='walk'?0.004:0.0022)); gl.uniform1f(U.uSnow,1.95-1.0*Math.cos(2*Math.PI*(S.day-20)/365)); gl.uniform1f(U.uCut,cut);
   gl.uniform3fv(U.uOak,OAK[S.oak]); gl.uniform3fv(U.uFront,FRONTS[S.fronts]); gl.uniform3fv(U.uFacade,FACADE[S.facade]);
   gl.uniform3fv(U.uPlas,S.design?[0.90,0.87,0.83]:[0.94,0.94,0.93]); gl.uniform1f(U.uEve,L.eve); gl.uniform1f(U.uLit,L.lampK); gl.uniform1f(U.uTime,(performance.now()-t0)/1000); if(U.uPx) gl.uniform1f(U.uPx,2/(VP_F*o.h));
   const tex=(u,i,t)=>{ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t||null); gl.uniform1i(u,i); };
@@ -1063,6 +1138,7 @@ function scene(L,vis,o){
   if(U.uClip) gl.uniform4fv(U.uClip,o.clip||NOCLIP);
   if(U.uEnv){ gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_CUBE_MAP,ENV.t||null); gl.uniform1i(U.uEnv,6); gl.uniform1f(U.uEnvOn,ENV.t?ENV.on:0); gl.uniform1f(U.uEnvK,ENV.k); gl.uniform3fv(U.uEnvP,ENV.p); gl.uniform3fv(U.uBx0,ENV.b0); gl.uniform3fv(U.uBx1,ENV.b1);
     tex(U.uMirT,5,MIR.on?MIR.T.t:null); gl.uniform4fv(U.uMir,MIR.pl); gl.uniform1f(U.uEnvM,MIR.k); }
+  if(o.vpFar&&FAR&&FAR.vbo){ gl.uniformMatrix4fv(U.uVP,false,o.vpFar); bindLayer(FAR); gl.drawArrays(gl.TRIANGLES,0,FAR.count); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.uVP,false,o.vp); } // valley + mountains: own depth range
   for(const Ly of vis){ if(isGlass(Ly)) continue; bindLayer(Ly); gl.drawArrays(gl.TRIANGLES,0,Ly.count); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
   for(const Ly of vis){ if(!isGlass(Ly)) continue; bindLayer(Ly); gl.drawArrays(gl.TRIANGLES,0,Ly.count); }
@@ -1076,9 +1152,35 @@ function draw(){
   const vis=[]; for(const k in layers){ const Ly=layers[k]; if(Ly.count && layerVisible(Ly)) vis.push(Ly); }
   if(q.refl){ envUpdate(L,vis,ex); mirrorUpdate(L,vis,ex); }
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true);
+  // photo still: once the view rests, jittered frames are added up (smooth edges, soft sun shadow); shown from the 6th frame, stops after 32
+  const key=stillKey(), now=performance.now(); if(key!==STILL.key){ STILL.key=key; STILL.t=now; STILL.n=0; }
+  if(S.photo&&(STILL.force||now-STILL.t>450)&&STILL.n>=6){ if(STILL.n<STILL.max) stillFrame(L,vis,q,ex); blitStill(); return; }
   const ao=q.ao&&aoPass(vis,inv(VP),VP_F*cv.height/2);
-  scene(L,vis,{prog:q.prog,vp:VP,eye:eyeP,w:cv.width,h:cv.height,ex,ao});
+  scene(L,vis,{prog:q.prog,vp:VP,vpFar:VPF,eye:eyeP,w:cv.width,h:cv.height,ex,ao});
+  if(S.photo&&(STILL.force||now-STILL.t>450)&&STILL.n<STILL.max) stillFrame(L,vis,q,ex);
 }
+// ---------- photo still ----------
+const PBLIT=program(QVS,`precision mediump float;uniform sampler2D uT;uniform vec2 uRes;void main(){gl_FragColor=texture2D(uT,gl_FragCoord.xy/uRes);}`);
+const STILL={key:'',t:0,n:0,max:32,F:null,A:null,force:false};
+const halton=(i,b)=>{ let f=1,r=0; while(i>0){ f/=b; r+=f*(i%b); i=Math.floor(i/b); } return r; };
+function stillKey(){ return VP.map(v=>v.toFixed(5)).join()+JSON.stringify([S.design,S.level,S.evening,S.day,S.time,S.oak,S.fronts,S.facade,S.lamps,S.chem,S.treeP,S.treeW,S.ceilings,S.roof,S.quality,S.photo,cv.width,cv.height]); }
+function stillFrame(L,vis,q,ex){ const w=cv.width,h=cv.height;
+  if(!STILL.F||STILL.F.w!==w||STILL.F.h!==h){ if(STILL.F){ freeT(STILL.F); freeT(STILL.A); } STILL.F=target(w,h); STILL.A=target(w,h); STILL.n=0; }
+  if(!STILL.F.ok||!STILL.A.ok){ S.photo=false; return; }
+  const k=STILL.n, J=[1,0,0,0,0,1,0,0,0,0,1,0,(halton(k+1,2)-0.5)*2/w,(halton(k+1,3)-0.5)*2/h,0,1], vp0=VP;
+  // soft sun: the direction wanders inside a 0.6 deg disc
+  const a=halton(k+1,5)*6.2832, r=Math.sqrt(halton(k+1,7))*0.0105, d=L.dir, u=Math.abs(d[1])<0.9?[0,1,0]:[1,0,0], e1=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]], l1=Math.hypot(...e1), e2=[d[1]*e1[2]-d[2]*e1[1],d[2]*e1[0]-d[0]*e1[2],d[0]*e1[1]-d[1]*e1[0]];
+  if(k>0&&L.up>0){ const nd=[0,1,2].map(i=>d[i]+(e1[i]/l1*Math.cos(a)+e2[i]/l1*Math.sin(a))*r), nl=Math.hypot(...nd); L.dir=nd.map(v=>v/nl); sunMap(L); }
+  VP=mul(J,vp0); const ao=q.ao&&aoPass(vis,inv(VP),VP_F*h/2);
+  scene(L,vis,{prog:q.prog,vp:VP,vpFar:mul(J,VPF),eye:eyeP,w,h,ex,ao,fbo:STILL.F.f}); VP=vp0;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,STILL.A.f); gl.viewport(0,0,w,h); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.useProgram(PBLIT.p);
+  gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,STILL.F.t); gl.uniform1i(PBLIT.u.uT,4); gl.uniform2f(PBLIT.u.uRes,w,h);
+  if(k>0){ gl.enable(gl.BLEND); gl.blendColor(0,0,0,1/(k+1)); gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA); } quad(); gl.disable(gl.BLEND);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); STILL.n++; }
+function blitStill(){ gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.disable(gl.DEPTH_TEST); gl.useProgram(PBLIT.p);
+  gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,STILL.A.t); gl.uniform1i(PBLIT.u.uT,4); gl.uniform2f(PBLIT.u.uRes,cv.width,cv.height); quad(); gl.enable(gl.DEPTH_TEST); }
+function saveImage(){ STILL.force=true; for(let i=0;i<40&&STILL.n<STILL.max;i++) draw(); draw(); STILL.force=false;
+  const a=document.createElement('a'); a.download='rofna-'+(S.mode==='walk'?levelOfFeet(S.walk.feet):'house')+'.png'; a.href=cv.toDataURL('image/png'); a.click(); }
 let slow=0, nFrames=0;
 function autoQuality(ms){ // Auto only: after a warm-up, step down when most frames of a 60-frame window miss ~30 fps
   if(window.__paused||S.quality!=='auto'||autoQ>=QL.length-1||document.hidden||ms>400) return;
@@ -1172,7 +1274,7 @@ window.HOUSE = {
   gotoRoom(r){ S.mode='walk'; let best=null,ba=0; for(const q of r.rects){const a=(q[2]-q[0])*(q[3]-q[1]); if(a>ba){ba=a;best=q;}}
     S.walk.x=(best[0]+best[2])/2; S.walk.z=(best[1]+best[3])/2; S.walk.feet=r.ffl; S.walk.vy=0; S.level=r.level; hudRoom=undefined; },
   set(k,v){ S[k]=v; if(k==='quality'){ autoQ=0; resize(); } if(k==='chem'||k==='treeP'||k==='treeW') baked=false; },
-  sun:()=>sunInfo(), lightInfo,
+  sun:()=>sunInfo(), sunWindow, lightInfo, saveImage, still(n){ STILL.force=true; for(let i=0;i<(n||32)+2;i++) draw(); STILL.force=false; return STILL.n; },
   step(){ lastT=performance.now()-16; update(); }
 };
 window.__startLoop=()=>{ requestAnimationFrame(update); };

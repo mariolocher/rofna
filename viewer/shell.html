@@ -60,6 +60,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .doc{background:rgba(64,120,80,.16);color:#2f6a3f}.usr{background:rgba(168,131,79,.2);color:#7a5a2c}.asm{background:rgba(160,70,50,.15);color:#8a3a28}
 @media (prefers-color-scheme: dark){.doc{color:#8fd0a0}.usr{color:#e0bd88}.asm{color:#f0a08c}}
 .card .note{font-size:12.5px;color:var(--mute);margin-top:8px}
+#saveImg{border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:7px 11px;font-weight:600;font-size:13px}
 .card .go{margin-top:10px;border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 12px;font-weight:600;font-size:13.5px}
 .card .x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:20px;color:var(--mute);width:34px;height:34px}
 .sun{padding:8px 0}.sun label{display:flex;justify-content:space-between;font-size:14px}.sun b{font-weight:650;font-variant-numeric:tabular-nums}.sun input{width:100%;margin:8px 0 0;accent-color:var(--ink)}
@@ -94,6 +95,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div class="row">Ceilings and upper floors<button class="sw" role="switch" data-k="ceilings" aria-checked="true" aria-label="Ceilings"></button></div>
   <div class="row">Roof<button class="sw" role="switch" data-k="roof" aria-checked="true" aria-label="Roof"></button></div>
   <div class="row">Evening light<button class="sw" role="switch" data-k="evening" aria-checked="false" aria-label="Evening light"></button></div>
+  <div class="row">Smooth still when the view rests<button class="sw" role="switch" data-k="photo" aria-checked="true" aria-label="Smooth still when the view rests"></button></div>
+  <div class="row">Picture of this view<button class="go" id="saveImg">Save image</button></div>
   <div class="row">Room lights by day<button class="sw" role="switch" data-k="lamps" aria-checked="true" aria-label="Room lights by day"></button></div>
   <div class="row">Pink cherry tree<button class="sw" role="switch" data-k="treeP" aria-checked="true" aria-label="Pink cherry tree"></button></div>
   <div class="row">White cherry tree<button class="sw" role="switch" data-k="treeW" aria-checked="true" aria-label="White cherry tree"></button></div>
@@ -102,7 +105,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   <div class="sun"><label for="sunDay">Date <b id="sunDayV"></b></label><input type="range" id="sunDay" min="1" max="365" step="1"></div>
   <div class="sun"><label for="sunTime">Time <b id="sunTimeV"></b></label><input type="range" id="sunTime" min="5" max="22" step="0.25"></div>
   <div class="row"><span id="sunInfo"></span><div class="chips" id="sunDays"><button data-d="172">21 June</button><button data-d="80">21 March</button><button data-d="355">21 Dec</button></div></div>
-  <p class="key">Orientation <span class="tag doc">Plan</span> from the north arrow: the valley side faces 238° (west-south-west). Mountains and neighbouring houses are not modelled, so the real sun arrives later and leaves earlier, especially in winter. A design aid, not a daylight study.</p>
+  <p class="key">Orientation <span class="tag doc">Plan</span> from the north arrow: the valley side faces 238° (west-south-west). Terrain, valley and mountains up to 30 km are real heights from swisstopo, so the sun disappears behind the real skyline <span class="tag doc">swisstopo</span>; the house was placed by matching the neighbouring addresses to the site plan (± about 3 m). Neighbouring houses are plain blocks with an assumed height <span class="tag asm">Assumed</span>. A design aid, not a daylight study.<br><small>Heights © swisstopo (swissALTI3D, DHM25)</small></p>
   <h2>Material variants</h2>
   <div class="row">Oak floor<div class="chips" data-k="oak"><button data-v="smoked" aria-pressed="true">Smoked</button><button data-v="natural">Natural</button></div></div>
   <div class="row">Cheminée in the OG living room<button class="sw" role="switch" data-k="chem" aria-checked="true" aria-label="Cheminée in the OG living room"></button></div>
@@ -118,15 +121,15 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
     <li>DT and DG sheets are marked Vorabzug; DT fireplace position is marked “noch genau zu definieren”.</li>
     <li>UG: steps, landing and floor heights follow the plan and section B-B. Window ug-4 in the GIM has no height in the plans; the height shown is assumed.</li>
     <li>Balcony outlines are simplified; documented areas (OG 59.31, DG 48.15 m²) are larger than modelled.</li>
-    <li>The DG balcony is shown at half the planned projection on the south-west side (your change, for more sun on the OG); the south-east side is 2.60 m. The corner posts stay in place and now stand clear of the slab; the engineer needs to confirm how the shorter slab is supported.</li>
-    <li>Sunlight uses the plan’s north arrow and real sun positions, but no mountains, neighbouring houses or blinds. Lamp positions and brightness are my assumption.</li>
-    <li>Door leaves and swing directions are not modelled; openings and frames are.</li>
+    <li>The DG balcony is back at the full planned projection (2.55 m) on the south-west side; the south-east side is 2.60 m (your change). The corner posts stand on the slab as drawn.</li>
+    <li>Sunlight uses the plan’s north arrow, real sun positions and the real mountain skyline (swisstopo), but no blinds; neighbouring houses are blocks of assumed height and the landscape has no forest data (meadow, forest, rock and snow are drawn by height and slope). Lamp positions and brightness are my assumption.</li>
+    <li>Door leaves and swing directions are not in the plans. Leaves are shown open, swinging into the rooms where they fit: an assumption.</li>
     <li>DT pool rim height and the glass partitions around the lounge are read from plan lines without dimensions.</li>
   </ol>
   <h2>How to read the tags</h2>
   <p class="key"><span class="tag doc">Plan</span> read from the plan set · <span class="tag usr">You</span> specified by you · <span class="tag asm">Assumed</span> my assumption or design proposal</p>
 </section>
-<script>window.MODEL=__MODEL__;</script>
+<script>window.MODEL=__MODEL__;window.SURR=__SURR__;</script>
 <script>
 window.UI=(function(){
   const card=document.getElementById('card'), hud=document.getElementById('hud');
@@ -176,7 +179,8 @@ window.UI=(function(){
   const sd=$('#sunDay'), st=$('#sunTime'), ev=$('.sw[data-k="evening"]'), DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   function sunUI(){ const t=H.S.time, d=new Date(Date.UTC(2027,0,H.S.day)), p=H.sun();
     sd.value=H.S.day; st.value=t; $('#sunDayV').textContent=d.getUTCDate()+' '+d.toLocaleString('en',{month:'long',timeZone:'UTC'}); $('#sunTimeV').textContent=Math.floor(t)+':'+String(Math.round(t%1*60)).padStart(2,'0');
-    $('#sunInfo').textContent=p.evening?'Evening light is on':p.alt<0?'Sun below the horizon':`Sun ${Math.round(p.alt)}° high, from ${DIR[Math.round(p.az/22.5)%16]}`;
+    const fm=t=>t==null?'–':Math.floor(t)+':'+String(Math.round(t%1*60)).padStart(2,'0'), w=H.sunWindow&&H.sunWindow(H.S.day);
+    $('#sunInfo').textContent=(p.evening?'Evening light is on':p.alt<0?'Sun below the horizon':p.hidden?`Sun behind the mountains (${Math.round(p.alt)}° high, ridge ${Math.round(p.sky)}°)`:`Sun ${Math.round(p.alt)}° high, from ${DIR[Math.round(p.az/22.5)%16]}`)+(w&&w.from!=null?` · direct sun on the site ${fm(w.from)}–${fm(w.to)}`:'');
     $$('#sunDays button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===H.S.day)); }
   function sunSet(k,v){ H.set(k,+v); H.set('evening',false); ev.setAttribute('aria-checked','false'); sunUI(); }
   sd.oninput=()=>sunSet('day',sd.value); st.oninput=()=>sunSet('time',st.value);
@@ -189,6 +193,7 @@ window.UI=(function(){
       const b=document.createElement('button'); b.innerHTML=`<span>${r.name}</span><small>${r.bf!=null?r.bf.toFixed(2)+' m²':''}</small>`;
       b.onclick=()=>{ sheet.classList.remove('open'); more.textContent='Layers'; UI.card(r); }; rl.appendChild(b); });
   });
+  $('#saveImg').onclick=()=>H.saveImage();
   window.__startLoop();
 })();
 </script>

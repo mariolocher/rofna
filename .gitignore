@@ -2,3 +2,4 @@ data/*.pkl
 data/previews/
 __pycache__/
 .DS_Store
+data/cache/
